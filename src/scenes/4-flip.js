@@ -28,8 +28,14 @@ const LINKS = [
   ['email', 'mailto:hello@example.com'],
 ];
 
-// stop-motion keyframes: pick the frame for t in 0..1 (no tweening between frames)
-const kf = (arr, t) => arr[Math.min(arr.length - 1, Math.floor(Math.max(0, t) * (arr.length - 1) + 1e-6))];
+// keyframes for t in 0..1, smoothly interpolated between frames (60fps, no stepping)
+const kf = (arr, t) => {
+  const x = Math.min(1, Math.max(0, t)) * (arr.length - 1);
+  const i = Math.min(arr.length - 2, Math.floor(x));
+  const f = x - i, e = f * f * (3 - 2 * f);
+  const a = arr[i], b = arr[i + 1];
+  return Array.isArray(a) ? a.map((v, k) => v + (b[k] - v) * e) : a + (b - a) * e;
+};
 
 // per-letter flip: 180° (upside down) → a few drawn frames → upright, with a small hop
 const FLIP_A = [180, 180, 132, 70, -16, 7, 0];
@@ -223,17 +229,14 @@ export default {
   tick(time, ctx) {
     const S = ctx.s;
     if (!S) return;
-    // twinkle at 8fps for the stop-motion feel
-    const q = Math.floor(time * 8);
+    // smooth twinkle, every frame
     for (const s of S.twk) {
-      if (s.q === q) continue;
-      s.q = q;
-      const v = 0.5 + 0.5 * Math.sin((q / 8) * s.w + s.ph);
-      s.el.style.opacity = (s.base * (0.25 + 0.75 * v * v)).toFixed(2);
+      const v = 0.5 + 0.5 * Math.sin(time * s.w + s.ph);
+      s.el.style.opacity = (s.base * (0.25 + 0.75 * v * v)).toFixed(3);
     }
-    // a very slight idle sway once settled (stepped, 10fps)
-    const sw = S.settled ? Math.sin(Math.floor(time * 10) / 10 * 1.9) * 1.6 : 0;
-    if (sw !== S.lastSway) { S.lastSway = sw; S.sway.style.transform = `perspective(1600px) rotateX(${sw.toFixed(2)}deg)`; }
+    // a very slight idle sway once settled (continuous)
+    const sw = S.settled ? Math.sin(time * 1.9) * 1.6 : 0;
+    if (sw !== S.lastSway) { S.lastSway = sw; S.sway.style.transform = `perspective(1600px) rotateX(${sw.toFixed(3)}deg)`; }
     // block cursor blinks once the line is typed
     const on = Math.floor(time / 0.53) % 2 === 0;
     if (on !== S.cursorOn) {

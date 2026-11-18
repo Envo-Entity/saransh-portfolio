@@ -112,7 +112,7 @@ export default {
     const G = s.G;
     if (!G) return;
     s.p = p;
-    const { seg, steps, easeInOut } = ctx.utils;
+    const { seg, easeInOut } = ctx.utils;
     const u = G.u;
     const ease2 = (t) => t * t;
 
@@ -121,35 +121,35 @@ export default {
 
     // floor text: lines step down + out one after another
     s.lines.forEach((l, i) => {
-      const t = steps(seg(p, 0.1 + i * 0.03, 0.2 + i * 0.03), 5);
+      const t = easeInOut(seg(p, 0.1 + i * 0.03, 0.2 + i * 0.03));
       l.style.opacity = 1 - t;
       l.style.transform = `translateY(${t * 0.8 * u}px)`;
     });
-    const cf = 1 - steps(seg(p, 0.14, 0.26), 4);
+    const cf = 1 - seg(p, 0.14, 0.26);
     s.cornerL.style.opacity = cf;
     s.cornerR.style.opacity = cf;
 
-    // wordmark drifts up (slow parallax); paddle rises faster, in stop-motion steps
+    // wordmark drifts up (slow parallax); paddle rises faster
     const wt = ease2(seg(p, 0.14, 0.56));
     s.word.style.transform = `translate3d(0, ${-wt * G.wordOut}px, 0)`;
-    const pt = steps(ease2(seg(p, 0.16, 0.44)), 12);
+    const pt = easeInOut(seg(p, 0.16, 0.44));
     s.paddle.wrap.style.transform = `translate3d(0, ${-pt * G.paddleOut}px, 0) rotate(${pt * 4}deg)`;
 
-    // Saransh walks off left: stepped x + 4-frame bob, like a puppet moved frame by frame
+    // Saransh walks off left: smooth glide with a gentle walking bob (continuous, 60fps)
     const wk = seg(p, 0.14, 0.5);
-    const N = 14;
-    const k = Math.ceil(wk * N);
-    const BOB = [0, -1.1, -0.2, -0.8];      // u: contact, up, down, up
-    const TILT = [0, -2.2, 0, 1.6];          // deg
-    const bob = k === 0 ? 0 : BOB[k % 4] * u;
-    const tilt = k === 0 ? 0 : TILT[k % 4] - 2;
-    s.hero.wrap.style.transform = `translate3d(${-(k / N) * G.walk}px, 0, 0)`;
-    s.hero.img.style.transform = `translateY(${bob}px) rotate(${tilt}deg)`;
-    s.heroWall.style.transform = `translate(${G.heroWallDx}px, ${G.heroWallDy + bob}px) rotate(${tilt}deg)`;
+    const N = 7;                                   // strides across the walk
+    const phase = wk * N * Math.PI;
+    const bob = -Math.abs(Math.sin(phase)) * 0.9 * u;
+    const lean = Math.min(1, wk * 6) * (1 - Math.max(0, (wk - 0.85) / 0.15));
+    const tilt = Math.sin(phase * 2) * 0.9 - 2 * lean;
+    s.hero.wrap.style.transform = `translate3d(${-easeInOut(wk) * G.walk}px, 0, 0)`;
+    s.hero.img.style.transform = `translate3d(0, ${bob}px, 0) rotate(${tilt}deg)`;
+    s.heroWall.style.transform = `translate3d(${G.heroWallDx}px, ${G.heroWallDy + bob}px, 0) rotate(${tilt}deg)`;
     // the contact shadow tightens a touch when he's in the air
-    s.heroFloor.style.setProperty('--so', bob < 0 ? 0.3 : 0.42);
-    s.contact.style.transform = `scale(${1 + bob / (8 * u)})`;
-    s.contact.style.opacity = bob < 0 ? 0.7 : 1;
+    const air = -bob / (0.9 * u || 1);             // 0 on the floor .. 1 at the top of a stride
+    s.heroFloor.style.setProperty('--so', (0.42 - 0.12 * air).toFixed(3));
+    s.contact.style.transform = `scale(${(1 - 0.12 * air).toFixed(3)})`;
+    s.contact.style.opacity = (1 - 0.3 * air).toFixed(3);
 
     // camera dolly into the CRT: scale around the screen centre until it covers the viewport
     const d = easeInOut(seg(p, 0.47, 0.93));

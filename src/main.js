@@ -7,6 +7,7 @@ import './styles/base.css';
 import { loadManifest } from './core/assets.js';
 import { createFilm } from './core/film.js';
 import { createMenu } from './core/menu.js';
+import { createWatch } from './core/watch.js';
 import { SCENES, LENGTH_VH } from './scenes/index.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -18,4 +19,5 @@ if (reduced) {
   await loadManifest();
   const film = createFilm({ scenes: SCENES, lengthVh: LENGTH_VH });
   createMenu(film);
+  createWatch(film);
 }

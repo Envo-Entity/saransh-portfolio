@@ -277,7 +277,7 @@ export default {
 
     // ---------- the one number ----------
     let st = 0;
-    T.travel.forEach(([a, b], i) => { st += Math.round(L.N * easeInOut(seg(p, a, b))); });
+    T.travel.forEach(([a, b]) => { st += L.N * easeInOut(seg(p, a, b)); });   // continuous: smooth crank
     const B = st * L.stepB;
     const th = -st * 15;                                  // crank + big gear, degrees
     const thR = th * Math.PI / 180;
@@ -305,13 +305,14 @@ export default {
     T.hits.forEach((h, i) => {
       const f = p - h;
       if (f < 0 || f >= 0.016) return;
-      const fr = Math.floor(f / 0.004);
+      const t = f / 0.016;                                   // 0..1 through the hit, smooth
       const hit = L.items[i].hit;
       hitIdx = i;
-      if (fr === 0) { press = hit; squash = 0.985; shake = 0.16; objSquash = 0.9; }
-      else if (fr === 1) { press = hit + 1; squash = 0.99; shake = -0.12; objSquash = 0.9; }
-      else if (fr === 2) { press = lerp(hit, PRESS_REST, 0.5); squash = 0.996; shake = 0.05; objSquash = 0.96; }
-      else { press = PRESS_REST + 6; }
+      const down = t < 0.3 ? easeInOut(t / 0.3) : t < 0.55 ? 1 : 1 - easeInOut((t - 0.55) / 0.45);
+      press = lerp(PRESS_REST, hit, down);
+      squash = 1 - 0.015 * down;
+      shake = 0.14 * Math.sin(t * Math.PI * 6) * (1 - t);
+      objSquash = 1 - 0.1 * down;
     });
     set(s.cab, 'transform', `translate(${u(shake * (L.cabW / 54))}, ${u(cabY)}) scaleY(${squash})`);
     set(s.press, 'transform', `translateY(${u(press * L.k)})`);

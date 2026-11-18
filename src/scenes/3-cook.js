@@ -196,7 +196,7 @@ export default {
     }
     const sy = 1 + d * 0.045, sx = 1 - d * 0.025;
     // stirring: a slow stepped sway driven by p (8 frames per stir)
-    const stir = Math.sin(Math.floor(p * 96) / 8 * Math.PI * 2);
+    const stir = Math.sin(p * 12 * Math.PI * 2);   // continuous stir sway
     const stirX = stir * 7;
     const rot = stir * 0.5;
     const chefT = `translate3d(calc(var(--c) * ${stirX.toFixed(1)}), calc(var(--c) * ${rise.toFixed(1)}), 0) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;

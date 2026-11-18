@@ -139,7 +139,7 @@ html.no-film .read h2 { font-family: var(--f-serif); font-style: italic; font-we
   border-radius: 18px; padding: 18px 10px 12px;
   box-shadow: 0 18px 50px rgb(0 0 0 / .35);
   transform: translateY(-8px) scale(.98); opacity: 0;
-  transition: transform .25s steps(4), opacity .2s;
+  transition: transform .25s var(--ease-out), opacity .2s;
 }
 .menu.is-open .menu__card { transform: none; opacity: 1; }
 .menu__head { font-size: 12px; opacity: .6; padding: 0 12px 8px; }
@@ -156,3 +156,23 @@ html.no-film .read h2 { font-family: var(--f-serif); font-style: italic; font-we
 .menu__text { font-size: 12px; margin-top: 6px; opacity: .75; }
 .pill:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 html.no-film .read a { color: var(--cream); text-decoration-color: var(--orange); text-underline-offset: 4px; }
+
+/* ---------- watch (auto-play) ---------- */
+.watch {
+  all: unset; cursor: pointer; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 15px/1 var(--f-grot); color: var(--cream);
+  padding: 12px 6px;
+}
+.watch__icon { /* play triangle; becomes two pause bars while playing */
+  width: 0; height: 0;
+  border-left: 9px solid var(--orange);
+  border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent;
+}
+.watch.is-playing .watch__icon {
+  width: 9px; height: 11px; border: 0;
+  background: linear-gradient(to right, var(--orange) 0 3px, transparent 3px 6px, var(--orange) 6px 9px);
+}
+.watch:hover span:last-child { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.watch:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
+@media (max-width: 767px) { .nav__right { gap: 10px; } .watch { font-size: 14px; } }
