@@ -52,6 +52,7 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
 .nav__right { display: flex; align-items: center; gap: 18px; }
 .nav__crumb { font-size: 12px; opacity: .8; }
 .nav__crumb:empty { display: none; }
+@media (max-width: 767px) { .nav__crumb { display: none; } }
 .pill {
   font: 600 15px/1 var(--f-grot);
   color: var(--ink); background: var(--mint);
