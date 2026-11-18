@@ -1,2 +1,181 @@
-/* Scene: The machine — every selector must start with .scene--machine */
-.scene--machine {}
+/* Scene: The machine — every selector starts with .scene--machine
+   Rig units: --mu (desktop = var(--u), mobile = 1vw). The rig's origin is placed so that
+   rig y = --hy lands on the horizon. */
+.scene--machine {
+  --mu: var(--u);
+  --rig-left: calc((100vw - var(--frame-w)) / 2);
+  --hy: 48.75;
+}
+
+/* ---------------- copy ---------------- */
+.scene--machine .m-copy {
+  position: absolute; z-index: 20;
+  left: calc(var(--rig-left) + var(--u) * 4);
+  top: calc(var(--u) * 7.2);
+  color: var(--cream);
+}
+.scene--machine .m-title {
+  margin: 0;
+  font: 800 calc(var(--u) * 6) / 0.95 var(--f-grot);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.scene--machine .m-title .w { opacity: 0; will-change: transform; }
+.scene--machine .m-title__dot {
+  display: inline-block;
+  width: 0.19em; height: 0.19em; margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.scene--machine .m-aside {
+  margin: 0.35em 0 0;
+  font: italic 400 calc(var(--u) * 3) / 1.1 var(--f-serif);
+  color: var(--cream);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.scene--machine .m-cards {
+  position: absolute; z-index: 20;
+  left: calc(var(--rig-left) + var(--u) * 4);
+  top: calc(var(--u) * 18.4);
+  width: calc(var(--u) * 33);
+  font: 400 calc(var(--u) * 1.22) / 1.45 var(--f-mono);
+  color: var(--cream);
+}
+.scene--machine .m-card {
+  position: absolute; left: 0; top: 0; width: 100%;
+  opacity: 0;
+  padding-top: 0.9em;
+  border-top: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+}
+.scene--machine .m-card__name {
+  font: 800 2.5em / 1 var(--f-grot);
+  letter-spacing: -0.035em;
+  margin-bottom: 0.35em;
+}
+.scene--machine .m-card__line { opacity: 0.95; }
+.scene--machine .m-card__meta { opacity: 0.68; font-size: 0.9em; margin-top: 0.15em; }
+.scene--machine .m-card__meta .m-now { color: var(--orange); font-weight: 700; opacity: 1; }
+.scene--machine .m-card--now .m-card__meta { opacity: 0.85; }
+.scene--machine .m-card__stamp {
+  position: absolute; right: 0.2em; top: 1.25em;
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+.scene--machine .m-card__stamp span {
+  display: inline-block;
+  padding: 0.18em 0.55em 0.12em;
+  border: 2px solid currentColor;
+  border-radius: 0.3em;
+  font: 700 1.25em / 1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  mix-blend-mode: screen;
+}
+.scene--machine .m-card--now .m-card__stamp span { color: var(--orange); mix-blend-mode: normal; }
+
+/* ---------------- rig ---------------- */
+.scene--machine .m-rig {
+  position: absolute; z-index: 10;
+  left: var(--rig-left);
+  top: calc(var(--horizon) - var(--mu) * var(--hy));
+  width: 0; height: 0;
+  opacity: 0;
+}
+.scene--machine .m-rig > * { position: absolute; will-change: transform; }
+
+.scene--machine .m-bench {
+  z-index: 1;
+  left: calc(var(--rig-left) * -1);
+  width: 100vw;
+  object-fit: cover;
+  filter: drop-shadow(0 calc(var(--mu) * 0.8) calc(var(--mu) * 1) rgba(0, 0, 0, 0.28));
+}
+
+.scene--machine .m-belt-shadow {
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(10px);
+  border-radius: 40%;
+}
+.scene--machine .m-belt { z-index: 2; overflow: hidden; }
+.scene--machine .m-belt__strip {
+  position: absolute; left: 0; top: 0; height: 100%;
+  background-repeat: repeat-x;
+  will-change: transform;
+}
+
+.scene--machine .m-obj-shadow {
+  z-index: 3;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+.scene--machine .m-obj { z-index: 3; opacity: 0; }
+.scene--machine .m-obj__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(calc(var(--mu) * 0.3) calc(var(--mu) * -0.1) calc(var(--mu) * 0.4) rgba(0, 0, 0, 0.25));
+}
+.scene--machine .m-seal-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 190, 120, 0.95), rgba(255, 90, 31, 0.55) 45%, rgba(255, 90, 31, 0) 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.scene--machine .m-cab { z-index: 4; transform-origin: 50% 98.9%; }
+.scene--machine .m-cab > *,
+.scene--machine .m-cab__shadow img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene--machine .m-cab__shadow {
+  filter: brightness(0) blur(18px);
+  opacity: 0.26;
+  transform: translate(calc(var(--mu) * 2.2), calc(var(--mu) * -1));
+}
+.scene--machine .m-cab__press { will-change: transform; }
+
+.scene--machine .m-gear,
+.scene--machine .m-crank {
+  filter: drop-shadow(calc(var(--mu) * 0.5) calc(var(--mu) * 0.4) calc(var(--mu) * 0.5) rgba(0, 0, 0, 0.32));
+}
+.scene--machine .m-gear--big { z-index: 6; }
+.scene--machine .m-gear--small { z-index: 6; }
+.scene--machine .m-axle {
+  z-index: 5; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #f0d48a, #b08a3a 45%, #5e4718 100%);
+  box-shadow: inset 0 0 0 2px rgba(60, 40, 10, 0.5);
+}
+.scene--machine .m-crank { z-index: 7; }
+
+.scene--machine .m-hand {
+  z-index: 8;
+  filter: drop-shadow(calc(var(--mu) * 0.6) calc(var(--mu) * 0.7) calc(var(--mu) * 0.6) rgba(0, 0, 0, 0.3));
+}
+.scene--machine .m-hand__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene--machine .m-hand__sleeve { position: absolute; top: 0; height: 100%; background-repeat: no-repeat; }
+
+.scene--machine .m-plane {
+  z-index: 9; opacity: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(calc(var(--mu) * 0.6) calc(var(--mu) * 0.8) calc(var(--mu) * 0.6) rgba(0, 0, 0, 0.25));
+}
+
+/* ---------------- mobile ---------------- */
+@media (max-width: 767px) {
+  .scene--machine { --mu: 1vw; --rig-left: 0px; --hy: 168.8; }
+  .scene--machine .m-copy { left: 20px; top: 92px; }
+  .scene--machine .m-title { font-size: 31px; }
+  .scene--machine .m-aside { font-size: 20px; margin-top: 6px; }
+  .scene--machine .m-cards {
+    left: 20px; right: 20px; width: auto; top: auto;
+    bottom: calc(100vh - var(--horizon) + (168.8 - 95) * 1vw);
+    font-size: 12px;
+  }
+  .scene--machine .m-card { top: auto; bottom: 0; }
+  .scene--machine .m-card__name { font-size: 2.3em; }
+  .scene--machine .m-card__stamp { top: 1.1em; }
+  .scene--machine .m-cab__shadow { filter: brightness(0) blur(8px); }
+}
