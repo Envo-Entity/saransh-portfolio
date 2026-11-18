@@ -8,11 +8,13 @@ import cook from './3-cook.js';
 import flip from './4-flip.js';
 
 export const SCENES = [
-  { module: room,    range: [0.00, 0.15], pad: [0, 0.03] },
-  { module: route,   range: [0.15, 0.35], pad: [0.02, 0.02] },
-  { module: machine, range: [0.35, 0.65], pad: [0.02, 0.02] },
-  { module: cook,    range: [0.65, 0.85], pad: [0.02, 0.02] },
-  { module: flip,    range: [0.85, 1.00], pad: [0.02, 0] },
+  // Ranges overlap slightly at machine→cook and cook→flip so one set is still
+  // stepping out while the next pops in: the film never rests on an empty wall.
+  { module: room,    range: [0.00, 0.13],  pad: [0, 0.02] },
+  { module: route,   range: [0.13, 0.31],  pad: [0.02, 0.02] },
+  { module: machine, range: [0.31, 0.585], pad: [0.02, 0.01] },
+  { module: cook,    range: [0.572, 0.79], pad: [0.01, 0.01] },
+  { module: flip,    range: [0.78, 1.00],  pad: [0.01, 0] },
 ];
 
-export const LENGTH_VH = 14; // total scroll length in viewport heights
+export const LENGTH_VH = 16; // total scroll length in viewport heights

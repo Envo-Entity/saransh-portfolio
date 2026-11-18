@@ -73,7 +73,7 @@ export function createFilm({ scenes, lengthVh = 12 }) {
         if (e.tl.duration() > 0) e.tl.progress(p);
         e.mod.update?.(p, e.ctx, raw);
       }
-      if (g >= a && g < b) current = e;
+      if (g >= a && (g < b || b >= 1)) current = e;
     }
     if (crumb) crumb.textContent = current?.mod.crumb || '';
     if (hud) hud.textContent = `g ${g.toFixed(3)} · ${current ? `${current.mod.id} p ${clamp((g - current.range[0]) / (current.range[1] - current.range[0])).toFixed(3)}` : '—'}`;

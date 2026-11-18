@@ -123,3 +123,36 @@ html.no-film .read h2 { font-family: var(--f-serif); font-style: italic; font-we
   font: 12px/1.4 var(--f-mono); color: #fff; background: rgba(0,0,0,.6);
   padding: 6px 10px; border-radius: 6px; pointer-events: none;
 }
+
+/* ---------- index menu ---------- */
+.menu {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; justify-content: flex-end; align-items: flex-start;
+  padding: 76px clamp(16px, 3vw, 44px) 0;
+  background: rgb(14 20 36 / 0);
+  visibility: hidden; transition: background .25s, visibility 0s .25s;
+}
+.menu.is-open { visibility: visible; background: rgb(14 20 36 / .35); transition: background .25s; }
+.menu__card {
+  width: min(320px, 100%);
+  background: var(--cream); color: var(--ink);
+  border-radius: 18px; padding: 18px 10px 12px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / .35);
+  transform: translateY(-8px) scale(.98); opacity: 0;
+  transition: transform .25s steps(4), opacity .2s;
+}
+.menu.is-open .menu__card { transform: none; opacity: 1; }
+.menu__head { font-size: 12px; opacity: .6; padding: 0 12px 8px; }
+.menu__list { list-style: none; margin: 0; padding: 0; }
+.menu__list button, .menu__text {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; align-items: baseline; gap: 14px; width: 100%;
+  padding: 10px 12px; border-radius: 10px;
+}
+.menu__list button { font: 600 22px/1.1 var(--f-grot); letter-spacing: -0.02em; }
+.menu__list button .mono { font-size: 12px; font-weight: 400; color: var(--orange); }
+.menu__list button:hover, .menu__list button:focus-visible,
+.menu__text:hover, .menu__text:focus-visible { background: rgb(15 90 69 / .1); }
+.menu__text { font-size: 12px; margin-top: 6px; opacity: .75; }
+.pill:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+html.no-film .read a { color: var(--cream); text-decoration-color: var(--orange); text-underline-offset: 4px; }

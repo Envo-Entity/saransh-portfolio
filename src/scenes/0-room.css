@@ -21,7 +21,8 @@
 
 /* ---------- props ---------- */
 .scene--room .rm-paddle { z-index: 2; will-change: transform; transform-origin: 50% 100%; }
-.scene--room .rm-crt { position: absolute; z-index: 3; will-change: transform; }
+/* no will-change here: lets Chrome re-rasterise the screen text crisply as the dive scales it up */
+.scene--room .rm-crt { position: absolute; z-index: 3; }
 .scene--room .rm-hero { z-index: 4; will-change: transform; }
 .scene--room .rm-hero .cut { transform-origin: 50% 98%; }
 .scene--room .rm-hero .cut-shadow--wall { transform-origin: 50% 98%; }

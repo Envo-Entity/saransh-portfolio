@@ -92,7 +92,10 @@ export default {
     img.src = a.src; img.alt = ''; img.width = a.w; img.height = a.h; img.decoding = 'async';
     img.className = 'fl-img';
     sway.appendChild(img); swing.appendChild(sway); man.appendChild(swing);
-    rig.append(bar, man);
+    // a second copy of the bar drawn IN FRONT of him, with gaps where his legs hook
+    // over it: hides the photo's own (slightly different) bar so the seam disappears
+    const barFront = el('div', 'fl-bar fl-bar--front');
+    rig.append(bar, man, barFront);
 
     // ---------- headline: every letter starts upside down ----------
     const head = el('div', 'fl-head');

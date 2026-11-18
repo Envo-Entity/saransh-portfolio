@@ -72,6 +72,22 @@
     rgb(23 21 20) 81%, rgb(21 20 18) 87%, rgb(23 22 21) 94%, rgb(26 26 27) 100%);
   box-shadow: 0 0.5vh 1.2vh rgb(0 0 0 / .35);
 }
+.scene--flip .fl-bar--front {
+  /* legs cross the bar at x 232–400 and 586–764 of the 996px image (measured) */
+  --fl-ml: calc(var(--fl-mcx) - var(--fl-mh) * 0.3199 + 2vw);
+  --fl-mw: calc(var(--fl-mh) * 0.6397);
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right,
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2329), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2329),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4016), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4016),
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.5884), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.5884),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7671), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7671));
+          mask-image: linear-gradient(to right,
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2329), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2329),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4016), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4016),
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.5884), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.5884),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7671), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7671));
+}
 .scene--flip .fl-man {
   position: absolute;
   top: var(--fl-mtop);
