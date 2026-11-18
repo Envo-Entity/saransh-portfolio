@@ -1,2 +1,183 @@
-/* Scene: Let me cook — every selector must start with .scene--cook */
-.scene--cook {}
+/* Scene: Let me cook. Every selector starts with .scene--cook.
+   The set is one box in counter-image pixels: 1 px of counter.webp = var(--c). */
+.scene--cook {
+  --sw: calc(var(--u) * 35);
+  --c: calc(var(--sw) / 1496);
+  --frame-left: calc((100vw - var(--frame-w)) / 2);
+}
+
+/* ---------- the set ---------- */
+.scene--cook .ck-set {
+  position: absolute;
+  width: var(--sw);
+  height: calc(var(--c) * 951);
+  left: calc(var(--frame-left) + var(--u) * 38.5);
+  bottom: calc(100vh - var(--horizon) - var(--u) * 11.7);
+  will-change: transform;
+}
+.scene--cook .ck-fill {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+.scene--cook .ck-counter,
+.scene--cook .ck-mouth,
+.scene--cook .ck-chefclip { position: absolute; inset: 0; }
+
+/* chef: 756x1492 at 1.15 counter-px/px, waist cut at counter y 221 (behind the top) */
+.scene--cook .ck-chef {
+  position: absolute;
+  left: calc(var(--c) * 22);
+  bottom: calc(var(--c) * 730);
+  width: calc(var(--c) * 869.4);
+  height: calc(var(--c) * 1715.8);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+/* lets him rise from behind the counter without showing under it */
+.scene--cook .ck-chefclip { clip-path: polygon(-60% -300%, 160% -300%, 160% 93.5%, -60% 93.5%); }
+
+/* the pot's dark interior (measured: centre 393,37  radii 237x31) */
+.scene--cook .ck-mouth { clip-path: ellipse(15.8% 3.3% at 26.27% 3.9%); }
+/* just the spoon handle below his lower fist */
+.scene--cook .ck-spoonband { clip-path: polygon(35.9% 85.5%, 41.8% 85.5%, 51% 100%, 45.3% 100%); }
+
+/* ---------- shadows (light from the upper left) ---------- */
+.scene--cook .ck-shadows {
+  position: absolute; inset: 0;
+  clip-path: inset(0 0 calc(100vh - var(--horizon)) 0);
+}
+.scene--cook .ck-set--shadow { translate: calc(var(--u) * 2.2) calc(var(--u) * 0.9); }
+.scene--cook .ck-shadowimg { filter: brightness(0) blur(14px); opacity: .2; }
+/* contact shadow under the feet + a soft spill to the lower right */
+/* contact shadow: dark at the feet, a soft spill to the lower right (light: upper left) */
+.scene--cook .ck-floorshadow {
+  position: absolute;
+  left: 0; right: -10%; bottom: -2.2%; height: 8%;
+  background:
+    radial-gradient(closest-side, rgba(25, 30, 20, .5), rgba(25, 30, 20, 0)) 30% 50% / 96% 46% no-repeat,
+    radial-gradient(closest-side, rgba(25, 30, 20, .2), rgba(25, 30, 20, 0)) 100% 55% / 100% 100% no-repeat;
+  filter: blur(4px);
+}
+
+/* ---------- jars: 1490x1007 at .52, bases on the counter top at y 300 ---------- */
+.scene--cook .ck-jars {
+  position: absolute;
+  left: calc(var(--c) * 700);
+  bottom: calc(var(--c) * 660.8);
+  width: calc(var(--c) * 774.8);
+  height: calc(var(--c) * 523.6);
+  will-change: transform;
+}
+.scene--cook .ck-jarshadows {
+  position: absolute; left: 0; right: -4%; bottom: -3%; height: 8%;
+  background:
+    radial-gradient(closest-side, rgba(60, 35, 10, .45), transparent) 2% 50% / 30% 100% no-repeat,
+    radial-gradient(closest-side, rgba(60, 35, 10, .45), transparent) 33% 50% / 37% 100% no-repeat,
+    radial-gradient(closest-side, rgba(60, 35, 10, .45), transparent) 72% 50% / 34% 100% no-repeat;
+  filter: blur(3px);
+  translate: 2% 0;
+}
+.scene--cook .ck-cork {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.scene--cook .ck-corkimg { position: absolute; max-width: none; display: block; }
+.scene--cook .ck-label {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(11px, calc(var(--c) * 40));
+  line-height: 1;
+  letter-spacing: .01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---------- steam ---------- */
+.scene--cook .ck-steam { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.scene--cook .ck-puff {
+  position: absolute;
+  left: calc(var(--c) * -110); top: calc(var(--c) * -110);
+  width: calc(var(--c) * 240); height: calc(var(--c) * 240);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(250, 247, 240, .7), rgba(250, 247, 240, .32) 45%, rgba(250, 247, 240, 0));
+  filter: blur(3px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ---------- words made of steam ---------- */
+.scene--cook .ck-say {
+  position: absolute;
+  left: calc(var(--frame-left) + var(--u) * 6);
+  top: calc(var(--u) * 10.5);
+  width: calc(var(--u) * 29);
+  --ck-vx: calc(var(--u) * 28);
+  --ck-vy: calc(var(--u) * 24);
+}
+.scene--cook .ck-line {
+  position: absolute; left: 0; top: 0; width: 100%;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--u) * 4.6);
+  line-height: 1.02;
+  letter-spacing: -.005em;
+  color: var(--cream);
+  text-shadow: 0 0 .4em rgba(255, 255, 255, .12);
+  visibility: hidden;
+}
+.scene--cook .ck-w {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  will-change: transform, filter, opacity;
+}
+
+/* ---------- terminal line on the sand ---------- */
+.scene--cook .ck-term {
+  position: absolute;
+  left: calc(var(--frame-left) + var(--u) * 6);
+  top: calc(var(--horizon) + var(--u) * 4.2);
+  width: calc(var(--u) * 29);
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: max(12px, calc(var(--u) * 1.05));
+  line-height: 1.65;
+  color: var(--ink);
+  opacity: 0;
+}
+.scene--cook .ck-caret { color: var(--orange); font-weight: 700; }
+.scene--cook .ck-cursor {
+  display: inline-block;
+  width: .6em; height: 1.05em;
+  margin-left: .15em;
+  vertical-align: -.18em;
+  background: var(--orange);
+  animation: ck-blink 1.05s steps(1) infinite;
+}
+@keyframes ck-blink { 50% { opacity: 0; } }
+
+/* ---------- mobile: its own layout ---------- */
+@media (max-width: 767px) {
+  .scene--cook { --sw: 95vw; }
+  .scene--cook .ck-set { left: 2.5vw; bottom: 7vh; }
+  .scene--cook .ck-say {
+    left: 6vw; top: 88px; width: 86vw;
+    --ck-vx: -6vw;
+    --ck-vy: 52vh;
+  }
+  .scene--cook .ck-line { font-size: 30px; line-height: 1.05; }
+  .scene--cook .ck-term {
+    left: 5vw; width: 90vw;
+    top: auto; bottom: 1.4vh;
+    font-size: 11px; line-height: 1.55;
+  }
+  .scene--cook .ck-label { font-size: 12px; }
+  .scene--cook .ck-shadowimg { filter: brightness(0) blur(8px); }
+}
