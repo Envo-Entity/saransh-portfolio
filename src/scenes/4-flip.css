@@ -1,2 +1,210 @@
-/* Scene: Upside down — every selector must start with .scene--flip */
-.scene--flip {}
+/* Scene 4 · Upside down. Every selector starts with .scene--flip */
+
+.scene--flip {
+  /* the frame's top-left corner, in viewport terms */
+  --fl-fx: calc((100vw - var(--frame-w)) / 2);
+  /* Saransh: height, centre x, top of the image */
+  --fl-mh: 70vh;
+  --fl-mcx: 70vw;
+  --fl-mtop: 4.5vh;
+  /* the bar inside the image: rows 183–225 of 1557 (measured, alpha > 50%) */
+  --fl-bar-top: calc(var(--fl-mtop) + var(--fl-mh) * 0.1177);
+  --fl-bar-h: calc(var(--fl-mh) * 0.0270);
+}
+
+/* ---------- night ---------- */
+.scene--flip .fl-night {
+  position: absolute; inset: 0; z-index: 1;
+  background: var(--night);
+  opacity: 0;
+}
+.scene--flip .fl-floor {
+  position: absolute; inset: var(--horizon) 0 0 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--night) 93%, var(--floor) 7%) 0,
+    color-mix(in srgb, var(--night) 97%, var(--floor) 3%) 100%);
+}
+.scene--flip .fl-floor::before { /* the seam: a faint line where the floor meets the night */
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: color-mix(in srgb, var(--cream) 14%, transparent);
+}
+.scene--flip .fl-pool { /* a warm pool of light on the floor under him */
+  position: absolute;
+  left: calc(var(--fl-mcx) - 24vh); width: 48vh;
+  top: calc(var(--horizon) - 1vh); height: 9vh;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--floor) 20%, transparent), transparent);
+  opacity: 0;
+}
+.scene--flip .fl-pool--end { left: 25vw; width: 50vw; height: 12vh; top: calc(var(--horizon) - 1.5vh); }
+.scene--flip .fl-star {
+  position: absolute; border-radius: 50%;
+  background: var(--cream);
+  translate: -50% -50%;
+}
+.scene--flip .fl-star--big { /* four-point sparkle */
+  background: none; border-radius: 0;
+}
+.scene--flip .fl-star--big::before,
+.scene--flip .fl-star--big::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  background: var(--cream); border-radius: 2px;
+  translate: -50% -50%;
+}
+.scene--flip .fl-star--big::before { width: 100%; height: 2px; }
+.scene--flip .fl-star--big::after { width: 2px; height: 100%; }
+
+/* ---------- the rig ---------- */
+.scene--flip .fl-rig {
+  position: absolute; inset: 0; z-index: 3;
+  opacity: 0;
+  will-change: transform;
+}
+/* the bar runs the full width of the stage, at the image bar's exact y and thickness */
+.scene--flip .fl-bar {
+  position: absolute; left: -2vw; right: -2vw;
+  top: var(--fl-bar-top); height: var(--fl-bar-h);
+  /* sampled from the photo's bar, top to bottom (no token can match a photograph) */
+  background: linear-gradient(to bottom,
+    rgb(59 57 57) 0%, rgb(49 47 47) 6%, rgb(51 49 51) 12%, rgb(72 70 72) 19%,
+    rgb(92 91 94) 25%, rgb(104 104 107) 31%, rgb(90 90 92) 37%, rgb(63 63 64) 44%,
+    rgb(44 44 44) 50%, rgb(29 29 29) 56%, rgb(27 25 25) 62%, rgb(26 23 23) 75%,
+    rgb(23 21 20) 81%, rgb(21 20 18) 87%, rgb(23 22 21) 94%, rgb(26 26 27) 100%);
+  box-shadow: 0 0.5vh 1.2vh rgb(0 0 0 / .35);
+}
+.scene--flip .fl-man {
+  position: absolute;
+  top: var(--fl-mtop);
+  left: calc(var(--fl-mcx) - var(--fl-mh) * 0.3199);
+  height: var(--fl-mh);
+  aspect-ratio: 996 / 1557;
+}
+.scene--flip .fl-swing,
+.scene--flip .fl-sway {
+  position: absolute; inset: 0;
+  transform-origin: 50% 13.1%; /* the bar's centre line */
+}
+.scene--flip .fl-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+
+/* ---------- headline ---------- */
+.scene--flip .fl-head {
+  position: absolute; z-index: 4;
+  left: calc(var(--fl-fx) + var(--u) * 6);
+  top: 21vh;
+  font-family: var(--f-grot);
+  font-weight: 700;
+  font-size: calc(var(--u) * 6.4);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+}
+.scene--flip .fl-line { white-space: nowrap; opacity: 0; }
+.scene--flip .fl-word { display: inline-block; white-space: nowrap; }
+.scene--flip .fl-head .ch {
+  transform-origin: 50% 58%;
+  transform: rotate(180deg);
+}
+.scene--flip .fl-aside {
+  position: absolute; z-index: 4;
+  left: calc(var(--fl-fx) + var(--u) * 24);
+  top: calc(21vh + var(--u) * 6.4 * 3.15);
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: calc(var(--u) * 4.4);
+  color: var(--orange);
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+
+/* ---------- finale ---------- */
+.scene--flip .fl-end {
+  position: absolute; z-index: 5; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-bottom: 14vh;
+  opacity: 0;
+}
+.scene--flip .fl-wm {
+  font-size: calc(var(--u) * 13);
+  color: var(--cream);
+}
+.scene--flip .fl-wm__a,
+.scene--flip .fl-wm__b {
+  display: inline-block;
+  /* letters rise from a line: clip only the bottom edge */
+  clip-path: inset(-60% -20% 0 -20%);
+  padding-bottom: .06em;
+}
+.scene--flip .fl-wm .ch { transform: translateY(118%); }
+.scene--flip .fl-wm__dot { opacity: 0; transform-origin: 50% 100%; }
+.scene--flip .fl-term {
+  margin-top: calc(var(--u) * 4.2);
+  font-family: var(--f-mono); font-weight: 400;
+  font-size: calc(var(--u) * 1.7);
+  color: var(--cream);
+  white-space: pre;
+  display: flex; align-items: center;
+  min-height: 1.4em;
+}
+.scene--flip .fl-cursor {
+  display: inline-block;
+  width: .62em; height: 1.15em;
+  margin-left: .12em;
+  background: var(--orange);
+  opacity: 0;
+}
+.scene--flip .fl-links {
+  margin-top: calc(var(--u) * 2.4);
+  display: flex; align-items: center; gap: .1em;
+  font-family: var(--f-mono);
+  font-size: calc(var(--u) * 1.15);
+  color: color-mix(in srgb, var(--cream) 70%, transparent);
+  visibility: hidden;
+}
+.scene--flip .fl-sep { opacity: 0; padding: 0 .5em; }
+.scene--flip .fl-link {
+  position: relative;
+  display: inline-flex; align-items: center;
+  min-height: 32px; padding: 0 .3em;
+  color: inherit; text-decoration: none;
+  opacity: 0;
+  transition: color .15s;
+}
+.scene--flip .fl-link::after {
+  content: ''; position: absolute; left: .3em; right: .3em; bottom: 6px; height: 2px;
+  background: var(--orange);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .25s var(--ease-out);
+}
+.scene--flip .fl-link:hover,
+.scene--flip .fl-link:focus-visible { color: var(--cream); }
+.scene--flip .fl-link:hover::after,
+.scene--flip .fl-link:focus-visible::after { transform: scaleX(1); }
+.scene--flip .fl-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  .scene--flip {
+    --fl-mh: 55vh;
+    --fl-mcx: 50vw;
+    --fl-mtop: 27vh;
+  }
+  .scene--flip .fl-head {
+    left: 20px; right: 20px; top: 12vh;
+    font-size: 32px;
+  }
+  .scene--flip .fl-aside {
+    left: 0; right: 0; top: auto; bottom: 7vh;
+    text-align: center;
+    font-size: 34px;
+    transform-origin: 50% 100%;
+  }
+  .scene--flip .fl-pool { left: calc(var(--fl-mcx) - 30vw); width: 60vw; }
+  .scene--flip .fl-pool--end { left: 10vw; width: 80vw; }
+  .scene--flip .fl-wm { font-size: 20vw; }
+  .scene--flip .fl-term { font-size: 13px; margin-top: 28px; }
+  .scene--flip .fl-links { font-size: 14px; margin-top: 14px; }
+  .scene--flip .fl-link { min-height: 44px; padding: 0 .5em; }
+  .scene--flip .fl-link::after { bottom: 10px; left: .5em; right: .5em; }
+}
