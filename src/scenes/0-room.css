@@ -1,2 +1,147 @@
 /* Scene: The room — every selector must start with .scene--room */
-.scene--room {}
+
+/* ---------- wordmark ---------- */
+.scene--room .rm-word {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+.scene--room .rm-word__mark {
+  margin: 0;
+  color: var(--cream);
+  font-size: 100px;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-shadow: 0 0.02em 0.06em rgba(0, 0, 0, 0.12);
+}
+.scene--room .rm-word__mark em { padding-left: 0.02em; }
+
+/* ---------- props ---------- */
+.scene--room .rm-paddle { z-index: 2; will-change: transform; transform-origin: 50% 100%; }
+.scene--room .rm-crt { position: absolute; z-index: 3; will-change: transform; }
+.scene--room .rm-hero { z-index: 4; will-change: transform; }
+.scene--room .rm-hero .cut { transform-origin: 50% 98%; }
+.scene--room .rm-hero .cut-shadow--wall { transform-origin: 50% 98%; }
+.scene--room .rm-contact {
+  position: absolute;
+  left: 6%; right: 0%; bottom: -1.9%;
+  height: 3.8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(27, 29, 28, 0.85), rgba(27, 29, 28, 0.4) 50%, transparent);
+  filter: blur(1.5px);
+}
+
+/* ---------- CRT screen overlay ---------- */
+.scene--room .rm-screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 9% / 11%;
+  background:
+    radial-gradient(120% 110% at 48% 42%, rgba(201, 245, 217, 0.09) 0%, rgba(201, 245, 217, 0.03) 45%, transparent 75%),
+    var(--ink);
+  box-shadow:
+    inset 0 0 0.9em rgba(0, 0, 0, 0.85),
+    inset 0 0 0.15em rgba(0, 0, 0, 0.9);
+  cursor: text;
+}
+/* scanlines + a soft glass highlight */
+.scene--room .rm-screen::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.scene--room .rm-screen::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 40% at 30% 18%, rgba(255, 255, 255, 0.07), transparent 70%);
+  pointer-events: none;
+}
+.scene--room .rm-screen__txt {
+  position: absolute;
+  left: 9%; right: 7%; top: 12%;
+  font: 500 1em/1.35 var(--f-mono);
+  color: var(--phosphor);
+  white-space: pre-wrap;
+  word-break: break-all;
+  text-shadow: 0 0 0.35em rgba(201, 245, 217, 0.55);
+  letter-spacing: 0.01em;
+}
+.scene--room .rm-screen__ps { color: var(--phosphor); opacity: 0.7; }
+.scene--room .rm-screen__cur {
+  display: inline-block;
+  width: 0.6em; height: 1.05em;
+  margin-left: 0.08em;
+  vertical-align: -0.18em;
+  background: var(--orange);
+  box-shadow: 0 0 0.4em rgba(255, 90, 31, 0.6);
+}
+
+/* ---------- floor text ---------- */
+.scene--room .rm-floor {
+  position: absolute;
+  z-index: 5;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 24);
+  top: calc(var(--horizon) + var(--u) * 3.4);
+  font-size: max(11px, calc(var(--u) * 0.92));
+  line-height: 2.25;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+.scene--room .rm-floor__l { margin: 0; white-space: nowrap; will-change: transform; }
+.scene--room .rm-floor__l b { color: var(--orange); font-weight: 400; margin-right: 0.9em; }
+
+/* ---------- corners + hint ---------- */
+.scene--room .rm-corner {
+  position: absolute;
+  z-index: 5;
+  bottom: max(18px, 3.6vh);
+  font-size: max(10px, calc(var(--u) * 0.76));
+  letter-spacing: 0.32em;
+  color: var(--ink);
+}
+.scene--room .rm-corner--l { left: max(16px, 3vw); }
+.scene--room .rm-corner--r { right: max(16px, 3vw); letter-spacing: 0.32em; margin-right: -0.32em; }
+.scene--room .rm-hint {
+  position: absolute;
+  z-index: 5;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 76);
+  top: calc(var(--horizon) + var(--u) * 9.6);
+  font-size: max(9px, calc(var(--u) * 0.66));
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+/* ---------- hand-off: inside the monitor ---------- */
+.scene--room .rm-panel {
+  position: absolute; inset: 0;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 45%, rgba(201, 245, 217, 0.05), transparent 70%),
+    var(--ink);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  .scene--room .rm-floor {
+    left: 16px;
+    top: auto;
+    bottom: calc(max(18px, 3.6vh) + 22px);
+    font-size: 9.5px;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+    z-index: 6;
+  }
+  .scene--room .rm-floor__l b { margin-right: 0.6em; }
+  .scene--room .rm-crt { z-index: 5; }
+  .scene--room .rm-corner { font-size: 9px; letter-spacing: 0.24em; }
+  .scene--room .rm-corner--r { margin-right: -0.24em; }
+  .scene--room .rm-hint { left: auto; right: 16px; top: auto; bottom: calc(max(18px, 3.6vh) + 22px + 3.4em); font-size: 8.5px; }
+}

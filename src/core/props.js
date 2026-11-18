@@ -62,7 +62,9 @@ export function prop(parent, id, opts = {}) {
       s.style.setProperty('--sb', `${o.blur ?? 16}px`);
     } else {
       // flattened, skewed contact shadow on the floor
-      s.style.transform = `translate(${U(o.dx ?? 3)}, 0) scaleY(${o.flat ?? 0.12}) skewX(-48deg)`;
+      // flatten first (rightmost), then skew: keeps tall props from casting a long streak
+      s.style.transformOrigin = '50% 100%';
+      s.style.transform = `translate(${U(o.dx ?? 3)}, 0) skewX(-48deg) scaleY(${o.flat ?? 0.12})`;
       s.style.setProperty('--so', o.opacity ?? 0.35);
       s.style.setProperty('--sb', `${o.blur ?? 10}px`);
     }
