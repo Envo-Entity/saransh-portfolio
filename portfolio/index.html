@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivansh Sharma · AI Product Engineer</title>
+<meta name="description" content="Shivansh Sharma builds and ships AI-powered apps end to end: React Native, Next.js, TypeScript, Supabase. AI MVPs in weeks, not months.">
+<meta property="og:title" content="Shivansh Sharma · AI Product Engineer">
+<meta property="og:description" content="Every line on this spectrum is something I shipped. The dashed one is yours.">
+<meta property="og:image" content="https://www.shivansh.pro/shivansh-og.webp">
+<meta name="theme-color" content="#141416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400;600&family=Barlow:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0d; --char:#141416; --ash:#1b1b1e; --graph:#222226; --hair:#38383d; --hair2:#4a4a50;
+  --bone:#ebe6d8; --bone2:#c2bdaf; --mute:#94907f;
+  --v405:#a274ff; --v436:#6d78ff; --v486:#38cdef; --v546:#74db62; --v589:#ffd43c; --v615:#ff8c2e; --v656:#ff4a3a;
+  --nav:196px;
+  --display:"Antonio","Arial Narrow",sans-serif;
+  --text:"Barlow","Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--char);color:var(--bone);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--v589);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--hair);border:3px solid var(--ink)}
+html{scrollbar-color:var(--hair) var(--ink);scrollbar-width:thin}
+a{color:inherit}
+:focus-visible{outline:1px dashed var(--bone);outline-offset:4px}
+img,video{display:block;max-width:100%;height:auto}
+.lab{font:400 12px/1.4 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}
+.num{font-variant-numeric:tabular-nums}
+.arrow{width:22px;height:10px;flex:none;stroke:currentColor;fill:none;stroke-width:1.25}
+
+/* ---------- rail nav ---------- */
+.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);border-right:1px solid var(--hair);background:var(--char);z-index:20;display:flex;flex-direction:column;padding:30px 0 26px}
+.nav__name{display:block;padding:0 26px 0 50px;font:400 15px/1.5 var(--display);letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.nav__rail{position:absolute;left:30px;top:96px;bottom:84px;width:1px;background:var(--hair)}
+.nav__rail::before,.nav__rail::after{content:"";position:absolute;left:-3px;width:7px;height:7px;border:1px solid var(--hair2);border-radius:50%;background:var(--char)}
+.nav__rail::before{top:-8px}.nav__rail::after{bottom:-8px}
+.nav ol{list-style:none;margin:62px 0 0;padding:0;display:flex;flex-direction:column;gap:34px;position:relative}
+.nav li a{position:relative;display:block;padding-left:50px;text-decoration:none}
+.nav li a .t{display:block;font:400 13px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.nav li a .s{display:block;font:400 11px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.nav li a::before{content:"";position:absolute;left:24px;top:2px;width:13px;height:7px;border-top:1px solid var(--c)}
+.nav li a::after{content:"";position:absolute;left:24px;top:16px;width:9px;height:0;border-top:1px solid var(--hair2)}
+.nav li a.dash::before{border-top-style:dashed}
+.nav li a.is-on::before{border-top-width:2px;box-shadow:0 -1px 0 0 var(--c)}
+.nav li a.is-on .t{color:var(--bone)}
+.nav li a .t{color:var(--bone2)}
+.nav li a:hover .t{color:var(--bone)}
+.nav__foot{margin-top:auto;padding:0 20px 0 50px}
+.nav__foot a{display:block;font:400 12px/1.6 var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--bone2)}
+.nav__foot a:hover{color:var(--bone)}
+
+.top{display:none}
+main{margin-left:var(--nav)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);min-height:min(100svh,920px);border-bottom:1px solid var(--hair)}
+.hero__copy{padding:clamp(40px,8vh,96px) clamp(28px,3.4vw,56px) 48px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{margin:0;font:300 clamp(56px,6.4vw,6rem)/.94 var(--display);text-transform:uppercase;letter-spacing:.005em;color:var(--bone);text-wrap:balance}
+.hero h1 em{font-style:normal;text-decoration:underline 1px var(--v589);text-underline-offset:.12em;text-decoration-thickness:1px}
+.hero__lede{margin:30px 0 0;max-width:34ch;font-size:clamp(17px,1.3vw,19px);line-height:1.6;color:var(--bone2)}
+.hero__lede b{font-weight:500;color:var(--bone)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:22px;padding:15px 20px 15px 26px;border:1px solid var(--bone2);text-decoration:none;font:400 14px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--bone);background:transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
+.btn::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;border-left:1px solid var(--c,var(--bone))}
+.btn--pending{border-style:dashed;--c:var(--v656)}
+.btn--pending::before{border-left-style:dashed}
+.btn:hover{background:var(--bone);color:var(--ink);border-style:solid}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn .arrow{transition:transform .3s var(--ease)}
+.btn--quiet{border-color:var(--hair2);--c:var(--hair2)}
+.hero__addr{margin:18px 0 0;font-size:14.5px;color:var(--mute)}
+.hero__addr a{color:var(--bone2);text-underline-offset:3px;text-decoration-color:var(--hair2)}
+.hero__addr a:hover{color:var(--bone)}
+
+/* spectrum */
+.spec{position:relative;border-left:1px solid var(--hair);display:flex;flex-direction:column;min-height:540px}
+.spec__field{position:relative;flex:1;overflow:hidden;background:#0f0f11}
+.spec__field canvas{position:absolute;inset:0;width:100%;height:100%}
+.ln{position:absolute;top:0;bottom:0;left:calc(var(--x) * 1%);width:28px;margin-left:-14px;text-decoration:none;outline-offset:-2px;z-index:2}
+.ln i{position:absolute;left:13px;transform-origin:bottom;width:1px;background:var(--c);top:var(--t,0%);bottom:0;transition:opacity .35s var(--ease),transform .35s var(--ease);transform-origin:center;box-shadow:0 0 6px 0 color-mix(in srgb,var(--c) 70%,transparent),0 0 22px 2px color-mix(in srgb,var(--c) 22%,transparent)}
+.ln i + i{left:19px}
+.ln--half i{top:50%}
+.ln--dash i{background:none;box-shadow:none;border-left:1px dashed var(--c)}
+.ln .nm{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:400 11px/1 var(--display);letter-spacing:.12em;color:var(--bone2);background:#0f0f11;padding:3px 2px}
+.ln .who{position:absolute;top:16px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:400 12px/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--bone);white-space:nowrap;text-shadow:0 0 8px #000;background:#0f0f11cc;padding:6px 1px}
+.ln--half .who{top:auto;bottom:calc(50% + 10px)}
+.spec.is-hover .ln:not(.is-on) i{opacity:.28}
+.spec.is-hover .ln:not(.is-on) .who{opacity:.4}
+.ln.is-on i{transform:scaleX(2)}
+.plate{position:absolute;z-index:5;left:4%;right:4%;top:4%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;background-color:var(--ash);border:1px solid var(--hair2);padding:16px;pointer-events:none;clip-path:inset(0 calc(100% - var(--px,50%)) 0 calc(var(--px,50%) - 1px));opacity:0;transition:clip-path .55s var(--ease),opacity .2s}
+.plate.is-on{clip-path:inset(0 0 0 0);opacity:1}
+.plate.nomedia{grid-template-columns:1fr;right:auto;width:min(420px,70%)}
+.grain,.mat,.prose,.plate{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mat{background-color:var(--graph);border:1px solid var(--hair2);padding:10px}
+.mat img,.mat video{width:100%;height:auto;display:block}
+.plate .mat{padding:8px}
+.plate .mat img,.plate .mat video{width:100%;height:auto;display:block}
+.plate .mat.empty{aspect-ratio:16/10;border-style:dashed;display:flex;align-items:center;justify-content:center}
+.plate .mat.empty span{font:400 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.plate .tx{padding:4px 4px 0}
+.plate .lab{display:flex;justify-content:space-between;gap:10px;color:var(--bone2)}
+.plate .tx > i{display:block;width:40px;border-top:1px solid var(--c);margin:0 0 14px}
+.plate .tx > i.d{border-top-style:dashed}
+.plate h3{margin:10px 0 8px;font:300 clamp(28px,2.6vw,40px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.plate p{margin:0;font-size:15px;line-height:1.5;color:var(--bone2)}
+.plate .go{margin-top:16px;display:flex;align-items:center;gap:10px;color:var(--bone)}
+.bloom{position:absolute;top:0;bottom:0;width:22%;margin-left:-11%;left:var(--bx,50%);pointer-events:none;opacity:0;transition:opacity .4s var(--ease),left .4s var(--ease);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c,#ffd43c) 13%,transparent) 50%,transparent);mix-blend-mode:screen;z-index:1}
+.spec.is-hover .bloom{opacity:1}
+.ptr{position:absolute;top:-9px;left:var(--bx,50%);width:9px;height:7px;margin-left:-4.5px;opacity:0;transition:opacity .3s,left .4s var(--ease)}
+.ptr path{fill:var(--bone)}
+.spec.is-hover .ptr{opacity:1}
+.axis{position:relative;height:58px;border-top:1px solid var(--hair);background:var(--char)}
+.axis .tk{position:absolute;top:0;left:calc(var(--x) * 1%);width:1px;height:7px;background:var(--hair2)}
+.axis .tk span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font:400 12px/1 var(--display);letter-spacing:.08em;color:var(--mute)}
+.axis .cap{position:absolute;left:14px;bottom:9px;right:14px;display:flex;justify-content:space-between;gap:16px}
+.axis .cap span{font:400 10.5px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- section scaffolding ---------- */
+.sec{position:relative;border-bottom:1px solid var(--hair)}
+.sec__head{display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr);border-bottom:1px solid var(--hair)}
+.sec__head > div{padding:96px clamp(24px,3vw,48px) 40px}
+.sec__head > div:first-child{border-right:1px solid var(--hair);display:flex;flex-direction:column;justify-content:flex-end}
+.sec h2{margin:0;font:300 clamp(44px,5vw,5.25rem)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.sec__intro{margin:20px 0 0;max-width:58ch;color:var(--bone2)}
+.legend{display:flex;align-items:center;gap:10px}
+.legend i{display:inline-block;width:22px;border-top:1px solid var(--c)}
+.legend i.d{border-top-style:dashed}
+.legend i.h{width:11px}
+
+/* ---------- lines (projects) ---------- */
+.line{display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr);border-bottom:1px solid var(--hair)}
+.line:last-child{border-bottom:0}
+.line__meta{position:relative;border-right:1px solid var(--hair);padding:56px clamp(24px,3vw,48px) 56px}
+.line__meta::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:1px;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 60%,transparent);transform:scaleY(0);transform-origin:top;transition:transform 1.2s var(--ease)}
+.line.dbl .line__meta::before{content:"";position:absolute;right:-7px;top:0;bottom:0;width:1px;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 60%,transparent);transform:scaleY(0);transform-origin:top;transition:transform 1.2s .12s var(--ease)}
+.line.is-in .line__meta::after,.line.is-in .line__meta::before{transform:scaleY(1)}
+.line__nm{font:200 64px/1 var(--display);color:var(--bone);letter-spacing:.02em}
+.line__nm::before{content:"";display:block;width:40px;border-top:1px solid var(--c);margin-bottom:16px}
+.line--yours .line__nm::before,.end__nm .line__nm::before{border-top-style:dashed}
+.line__nm small{font-size:15px;letter-spacing:.2em;margin-left:6px;color:var(--bone2)}
+.facts{margin:28px 0 0;display:grid;gap:14px}
+.facts div{border-top:1px solid var(--hair);padding-top:10px}
+.facts dt{font:400 11px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--bone)}
+.links{display:flex;flex-direction:column;gap:2px;margin-top:26px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);text-decoration:none;font:400 13px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.links a:hover{color:var(--bone);border-bottom-color:var(--c)}
+.links a:hover .arrow{transform:translateX(4px)}
+.links .arrow{transition:transform .3s var(--ease)}
+.line__body{padding:56px clamp(24px,3vw,48px) 64px;min-width:0}
+.line__body h3{margin:0;font:300 clamp(40px,4.4vw,4.5rem)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.line__body h3 span{display:block;font-size:.42em;letter-spacing:.14em;color:var(--bone2);margin-top:12px}
+.shots{margin-top:34px;display:grid;gap:14px}
+.shots.two{grid-template-columns:1fr 1fr}
+.shots.vid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.shots{align-items:start}
+.prose{background-color:var(--ash);border:1px solid var(--hair);padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.prose p{margin:0;max-width:62ch;color:var(--bone)}
+.prose ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prose li{position:relative;padding-left:26px;color:var(--bone2);font-size:16px;line-height:1.55}
+.prose li::before{content:"";position:absolute;left:0;top:.8em;width:14px;border-top:1px solid var(--c)}
+.prose .lab{color:var(--bone2)}
+.note{margin-top:18px;display:flex;gap:14px;align-items:baseline;max-width:70ch}
+.note .lab{flex:none;color:var(--mute)}
+.note p{margin:0;font-style:italic;color:var(--bone2)}
+.under{margin-top:18px}
+
+/* the next line: yours */
+.line--yours .line__meta::after{background:none;box-shadow:none;border-left:1px dashed var(--c)}
+.yours{border:1px dashed var(--hair2);padding:34px 30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:34px}
+.yours p{margin:0;max-width:46ch;color:var(--bone2)}
+
+/* ---------- work: time rail ---------- */
+.trail{position:relative;margin:0;padding:64px clamp(24px,3vw,48px) 30px}
+.trail__band{position:relative;height:150px;background:#0f0f11;border:1px solid var(--hair)}
+.trail__band canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.seg{position:absolute;top:0;bottom:0;left:calc(var(--a)*1%);width:calc((var(--b) - var(--a))*1%)}
+.seg i{position:absolute;bottom:0;width:1px;background:var(--c);box-shadow:0 0 6px color-mix(in srgb,var(--c) 60%,transparent)}
+.seg i.a{left:0}.seg i.b{right:0}
+.seg.half i{top:50%}.seg.full i{top:0}
+.seg::after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-top:2px solid var(--c)}
+.seg .who{position:absolute;left:10px;top:calc(50% - 26px);font:400 12px/1.2 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+.seg.full .who{top:12px}
+.seg.live i.b{background:none;box-shadow:none;border-left:1px dashed var(--c)}
+.now{position:absolute;top:-24px;bottom:-1px;left:calc(var(--x)*1%);border-left:1px solid var(--bone)}
+.now span{position:absolute;top:0;left:8px;font:400 11px/1 var(--display);letter-spacing:.2em;color:var(--bone)}
+.trail__ax{position:relative;height:34px}
+.trail__ax span{position:absolute;top:10px;left:calc(var(--x)*1%);transform:translateX(-50%);font:400 12px/1 var(--display);letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+.trail__ax span::before{content:"";position:absolute;left:50%;top:-10px;height:6px;border-left:1px solid var(--hair2)}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair)}
+.job{padding:34px clamp(24px,2.6vw,40px) 52px;border-right:1px solid var(--hair);min-width:0}
+.job:last-child{border-right:0}
+.job h3::before{content:"";display:block;width:40px;border-top:1px solid var(--c);margin-bottom:18px}
+.job h3{margin:0;font:300 40px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.job .where{margin:8px 0 0;color:var(--bone2);font-size:15px}
+.job ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.job li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.55;color:var(--bone2)}
+.job li::before{content:"";position:absolute;left:0;top:.8em;width:12px;border-top:1px solid var(--c)}
+
+/* ---------- instrument ---------- */
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table th,.spec-table td{text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);padding:20px clamp(24px,3vw,48px)}
+.spec-table th{width:28%;border-right:1px solid var(--hair);font:400 13px/1.5 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}
+.spec-table td{font:300 clamp(24px,2.2vw,32px)/1.25 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.spec-table td .sep{color:var(--hair2);margin:0 .1em 0 .35em}
+.spec-table tr:last-child th,.spec-table tr:last-child td{border-bottom:0}
+.spec-table td small{display:block;margin-top:6px;font:400 15px/1.5 var(--text);text-transform:none;letter-spacing:0;color:var(--bone2)}
+
+/* ---------- calibration ---------- */
+.cal{display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr)}
+.cal > div{padding:56px clamp(24px,3vw,48px) 64px}
+.cal > div:first-child{border-right:1px solid var(--hair)}
+.cal .big{font:300 clamp(30px,2.7vw,40px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;max-width:24ch}
+.noise{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--hair)}
+.noise li{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.noise .legend .lab{color:var(--bone2)}
+.noise p{margin:0;color:var(--bone)}
+.noise p span{color:var(--bone2)}
+
+/* ---------- your line ---------- */
+.end{position:relative;overflow:hidden;min-height:88svh;display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr)}
+.end__rail{position:relative;border-right:1px solid var(--hair)}
+.end__rail::after{content:"";position:absolute;right:-1px;top:0;bottom:0;border-left:1px dashed var(--v656)}
+.end__nm{position:absolute;left:clamp(24px,3vw,48px);bottom:56px}
+.end__nm .line__nm{--c:var(--v656)}
+.end__body{padding:clamp(64px,12vh,140px) clamp(24px,3vw,48px) 56px;display:flex;flex-direction:column;justify-content:center}
+.end h2{margin:0;font:300 clamp(48px,6vw,6rem)/.94 var(--display);text-transform:uppercase;text-wrap:balance}
+.end h2 em{font-style:normal;text-decoration:underline dashed 1px var(--v656);text-underline-offset:.12em}
+.end p{margin:24px 0 0;max-width:52ch;color:var(--bone2)}
+.mail{display:inline-block;margin-top:40px;font:200 clamp(40px,6.4vw,6rem)/1 var(--display);letter-spacing:.01em;text-decoration:none;color:var(--bone);border-bottom:1px dashed var(--v656);padding-bottom:8px;transition:color .3s,border-color .3s;overflow-wrap:anywhere}
+.mail:hover{border-bottom-style:solid}
+.end .cta{margin-top:36px}
+.copied{border-style:solid!important;--c:var(--v546)!important}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:22px clamp(24px,3vw,48px);border-top:1px solid var(--hair)}
+footer span,footer a{font:400 11.5px/1.5 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--bone)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+}
+@media (max-width:980px){
+  .nav{display:none}
+  main{margin-left:0}
+  .top{display:flex;position:sticky;top:0;z-index:20;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:color-mix(in srgb,var(--char) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+  .top a{text-decoration:none}
+  .top .nm{font:400 14px/1.2 var(--display);letter-spacing:.22em;text-transform:uppercase}
+  .top .btn{padding:10px 14px 10px 22px;gap:12px;font-size:12px}
+  .top .btn::before{top:6px;bottom:6px;left:8px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__copy{padding:40px 16px 36px}
+  .spec{border-left:0;border-top:1px solid var(--hair);min-height:0}
+  .spec__field{height:56svh;min-height:340px;max-height:460px;flex:none}
+  .sec__head,.line,.cal,.end{grid-template-columns:1fr}
+  .sec__head > div{padding:64px 16px 28px}
+  .sec__head > div:first-child{display:none}
+  .line__meta{border-right:0;border-bottom:1px solid var(--hair);padding:40px 16px 28px}
+  .line__meta::after{right:auto;left:0;top:auto;bottom:-1px;width:100%;height:1px;transform:scaleX(0);transform-origin:left}
+  .line.dbl .line__meta::before{right:auto;left:0;top:auto;bottom:-6px;width:100%;height:1px;transform:scaleX(0);transform-origin:left}
+  .line.is-in .line__meta::after,.line.is-in .line__meta::before{transform:scaleX(1)}
+  .line--yours .line__meta::after{border-left:0;border-top:1px dashed var(--c);background:none}
+  .line__body{padding:40px 16px 28px;order:-1}
+  .line__meta{padding-top:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .shots.two,.shots.vid{grid-template-columns:1fr}
+  .trail{padding:48px 16px 20px}
+  .jobs{grid-template-columns:1fr}
+  .job{border-right:0;border-bottom:1px solid var(--hair);padding:30px 16px 36px}
+  .spec-table,.spec-table tbody,.spec-table tr{display:block;width:100%}
+  .spec-table th,.spec-table td{display:block;width:auto;border-right:0;padding:16px}
+  .spec-table th{border-bottom:0;padding-bottom:0}
+  .cal > div{padding:40px 16px}
+  .cal > div:first-child{border-right:0;padding-bottom:0}
+  .noise li{grid-template-columns:1fr;gap:8px}
+  .end{min-height:0}
+  .end__rail{height:120px;border-right:0;border-bottom:1px solid var(--hair)}
+  .end__rail::after{right:auto;left:16px;top:0;bottom:0}
+  .end__nm{left:36px;bottom:20px}
+  .end__body{padding:48px 16px 56px}
+  footer{padding:20px 16px}
+}
+@media (max-width:620px){
+  .ln .who{font-size:10.5px;letter-spacing:.2em}
+  .axis .tk:nth-child(even) span{display:none}
+  .axis .cap span:last-child{display:none}
+  .facts{grid-template-columns:1fr}
+  .trail__ax span:nth-child(even){display:none}
+  .seg .who{font-size:10.5px;letter-spacing:.14em}
+  .line__nm{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="nav__name" href="#top">Shivansh<br>Sharma</a>
+  <span class="nav__rail" aria-hidden="true"></span>
+  <ol>
+    <li><a href="#top" style="--c:var(--v589)"><span class="t">Spectrum</span><span class="s">Overview</span></a></li>
+    <li><a href="#lines" style="--c:var(--v615)"><span class="t">Lines</span><span class="s">Shipped work</span></a></li>
+    <li><a href="#work" style="--c:var(--v546)"><span class="t">Work</span><span class="s">Where</span></a></li>
+    <li><a href="#instrument" style="--c:var(--v486)"><span class="t">Instrument</span><span class="s">Stack</span></a></li>
+    <li><a href="#calibration" style="--c:var(--v436)"><span class="t">Calibration</span><span class="s">About</span></a></li>
+    <li><a class="dash" href="#yours" style="--c:var(--v656)"><span class="t">Your line</span><span class="s">Pending</span></a></li>
+  </ol>
+  <div class="nav__foot">
+    <a href="mailto:hi@shivansh.pro">hi@shivansh.pro</a>
+    <a href="https://www.linkedin.com/in/sharmashiv24251/">LinkedIn</a>
+    <a href="https://github.com/sharmashiv24251">GitHub</a>
+  </div>
+</nav>
+
+<header class="top">
+  <a class="nm" href="#top">Shivansh Sharma</a>
+  <a class="btn btn--pending" href="mailto:hi@shivansh.pro">Email me</a>
+</header>
+
+<main id="top">
+
+  <!-- ===================== spectrum ===================== -->
+  <section class="hero" aria-labelledby="h">
+    <div class="hero__copy">
+      <h1 id="h">AI MVPs, shipped in <em>weeks.</em></h1>
+      <p class="hero__lede">I'm <b>Shivansh Sharma</b>, an AI product engineer in India, working remote. I build AI apps end to end in React Native, Next.js, TypeScript and Supabase. Every line on this spectrum is something I actually shipped. <b>The dashed one is yours.</b></p>
+      <div class="cta">
+        <a class="btn btn--pending" href="mailto:hi@shivansh.pro?subject=Let's%20ship%20my%20MVP">Email me · start your line <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+        <a class="btn btn--quiet" href="#lines">Read the lines</a>
+      </div>
+      <p class="hero__addr"><a href="mailto:hi@shivansh.pro">hi@shivansh.pro</a></p>
+    </div>
+
+    <div class="spec" id="spec">
+      <div class="spec__field">
+        <canvas id="cont" role="img" aria-label="A dark band made from 368 days of Shivansh's GitHub activity; brighter stripes are busier days."></canvas>
+        <div class="bloom" id="bloom" aria-hidden="true"></div>
+        <div class="plate" id="plate" aria-hidden="true"></div>
+        <!-- lines: x = (nm - 380) / 320 -->
+        <a class="ln" href="#imagesize" style="--x:7.81;--c:var(--v405)" data-nm="405" data-media="https://www.shivansh.pro/projects/imagesize-org-home.webp" data-name="imagesize.org" data-state="Live · solo" data-desc="Resize and compress images to the exact size a platform demands, entirely in your browser."><i></i><span class="who">imagesize.org</span><span class="nm num">405</span><span class="sr">imagesize.org, live</span></a>
+        <a class="ln ln--half" href="#work" style="--x:17.5;--c:var(--v436)" data-nm="436" data-name="Tukidoo.ai" data-state="Done · Jan–Jun 2025" data-desc="Intern on an AI education platform: landing pages, dashboards, a move to Next.js and TypeScript."><i></i><span class="who">Tukidoo.ai</span><span class="nm num">436</span><span class="sr">Tukidoo.ai, internship, finished</span></a>
+        <a class="ln ln--half" href="#work" style="--x:33.13;--c:var(--v486)" data-nm="486" data-name="Studio 137" data-state="Done · Jun–Sep 2025" data-desc="Client web apps for a South African studio, from Figma to typed React."><i></i><span class="who">Studio 137</span><span class="nm num">486</span><span class="sr">Studio 137, finished</span></a>
+        <a class="ln" href="#work" style="--x:51.88;--c:var(--v546)" data-nm="546" data-name="Envo" data-state="Live · since Oct 2025" data-desc="Frontend engineer for an Irish company: consumer apps, a rewards dashboard, Supabase plumbing."><i></i><span class="who">Envo</span><span class="nm num">546</span><span class="sr">Envo, current job</span></a>
+        <a class="ln ln--dbl" href="#gudforus" style="--x:65.31;--c:var(--v589)" data-nm="589" data-media="VIDEO" data-name="Gud For Us" data-state="Live · Play Store" data-desc="An AI ingredient scanner. I built the whole frontend, blank canvas to Play Store."><i></i><i></i><span class="who">Gud For Us</span><span class="nm num">589</span><span class="sr">Gud For Us, live, flagship</span></a>
+        <a class="ln" href="#nostress" style="--x:73.44;--c:var(--v615)" data-nm="615" data-media="https://www.shivansh.pro/projects/no-stress-agents-dashboard.webp" data-name="No Stress Agents" data-state="Live · solo" data-desc="An AI outbound agent that researches, fact-checks and drafts cold email, then waits for a human."><i></i><span class="who">No Stress Agents</span><span class="nm num">615</span><span class="sr">No Stress Agents, live</span></a>
+        <a class="ln ln--dash" href="#yours" style="--x:86.25;--c:var(--v656)" data-nm="656" data-media="EMPTY" data-name="Your MVP" data-state="Pending" data-desc="This one isn't drawn yet. Email me and it will be."><i></i><span class="who">Your MVP</span><span class="nm num">656</span><span class="sr">Your MVP, pending</span></a>
+      </div>
+      <div class="axis" aria-hidden="true">
+        <svg class="ptr" id="ptr" viewBox="0 0 9 7"><path d="M4.5 0 9 7H0z"/></svg>
+        <span class="tk" style="--x:6.25"><span class="num">400</span></span>
+        <span class="tk" style="--x:21.88"><span class="num">450</span></span>
+        <span class="tk" style="--x:37.5"><span class="num">500</span></span>
+        <span class="tk" style="--x:53.13"><span class="num">550</span></span>
+        <span class="tk" style="--x:68.75"><span class="num">600</span></span>
+        <span class="tk" style="--x:84.38"><span class="num">650</span></span>
+        <div class="cap"><span>Wavelength (nm) · one line per thing shipped</span><span class="num">Continuum: 368 days of GitHub, 1,571 contributions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== lines ===================== -->
+  <section class="sec" id="lines" aria-labelledby="lines-h">
+    <div class="sec__head">
+      <div>
+        <div class="legend"><i style="--c:var(--bone)"></i><span class="lab">Live</span></div>
+        <div class="legend" style="margin-top:8px"><i class="h" style="--c:var(--bone)"></i><span class="lab">Done</span></div>
+        <div class="legend" style="margin-top:8px"><i class="d" style="--c:var(--bone)"></i><span class="lab">Pending</span></div>
+      </div>
+      <div>
+        <h2 id="lines-h">Three lines you can open today</h2>
+        <p class="sec__intro">Each one shipped to real users. Each one has a decision in it I'd make again, and one I learned the hard way.</p>
+      </div>
+    </div>
+
+    <!-- Gud For Us -->
+    <article class="line dbl" id="gudforus" style="--c:var(--v589)">
+      <div class="line__meta">
+        <div class="line__nm num">589<small>nm · doubled</small></div>
+        <dl class="facts">
+          <div><dt>State</dt><dd>Live on Google Play</dd></div>
+          <div><dt>Role</dt><dd>Frontend engineer at Envo. Built the entire app frontend.</dd></div>
+          <div><dt>Built with</dt><dd>React Native, Expo, NativeWind, TypeScript, Supabase, React Query, Gemini</dd></div>
+        </dl>
+        <nav class="links" aria-label="Gud For Us links">
+          <a href="https://play.google.com/store/apps/details?id=com.app.gudforus&amp;hl=en">Play Store <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+          <a href="https://gudforus.com/">gudforus.com <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+          <a href="https://www.shivansh.pro/project/good-for-us">Case study <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+        </nav>
+      </div>
+      <div class="line__body">
+        <h3>Gud For Us<span>AI ingredient scanner</span></h3>
+        <div class="shots vid">
+          <div class="mat"><video src="https://ihichdejyaeignzbnfgb.supabase.co/storage/v1/object/public/website-assets/hero-vid.mp4" muted loop playsinline preload="none" data-lazy aria-label="Gud For Us app screen recording"></video></div>
+          <div class="prose">
+            <p>Scan a food or cosmetic product and the app turns its ingredient list into a health score that's personal to you. I took it from a blank canvas to the Play Store.</p>
+            <span class="lab">Decisions</span>
+            <ul>
+              <li>Gemini answers the same question differently twice. Every response goes through a strict schema before a component ever sees it.</li>
+              <li>Same product, different score per person: compatibility is tied to what you told onboarding.</li>
+              <li>Hundreds of ingredients collapse into three buckets: beneficial, neutral, concerning.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><span class="lab">Note</span><p>That's my own account in the recording. My health score is not up for discussion.</p></div>
+      </div>
+    </article>
+
+    <!-- No Stress Agents -->
+    <article class="line" id="nostress" style="--c:var(--v615)">
+      <div class="line__meta">
+        <div class="line__nm num">615<small>nm</small></div>
+        <dl class="facts">
+          <div><dt>State</dt><dd>Live</dd></div>
+          <div><dt>Role</dt><dd>Sole developer: frontend, AI agent, Supabase architecture</dd></div>
+          <div><dt>Built with</dt><dd>Next.js, TypeScript, Supabase, Vercel AI SDK, Bun, React Query, Gemini</dd></div>
+        </dl>
+        <nav class="links" aria-label="No Stress Agents links">
+          <a href="https://nostressagents.com/">nostressagents.com <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+          <a href="https://www.shivansh.pro/project/no-stress-agents">Case study <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+        </nav>
+      </div>
+      <div class="line__body">
+        <h3>No Stress Agents<span>AI outbound sales agent</span></h3>
+        <div class="shots">
+          <div class="mat"><img src="https://www.shivansh.pro/projects/no-stress-agents-landing.webp" alt="No Stress Agents landing page: Wake up to leads found, research done, outreach ready" loading="lazy" width="2000" height="1301"></div>
+        </div>
+        <div class="shots two">
+          <div class="prose">
+            <p>It finds the right decision-maker, researches a real reason to write, fact-checks every claim against its source, drafts the email, and then waits for a human to approve it.</p>
+            <span class="lab">Decisions</span>
+            <ul>
+              <li>Supabase is the single source of truth. Change the agent's behaviour by editing a row, not redeploying.</li>
+              <li>Scheduling lives in Postgres (pg_cron plus a queue). The worker just drains it.</li>
+              <li>A claim the cited page doesn't support gets dropped before drafting.</li>
+            </ul>
+          </div>
+          <div class="mat"><img src="https://www.shivansh.pro/projects/no-stress-agents-dashboard.webp" alt="No Stress Agents dashboard with a researched prospect and a drafted email" loading="lazy" width="2000" height="1301"></div>
+        </div>
+        <div class="note"><span class="lab">Note</span><p>It writes cold emails so I don't have to. This page is the exception.</p></div>
+      </div>
+    </article>
+
+    <!-- imagesize.org -->
+    <article class="line" id="imagesize" style="--c:var(--v405)">
+      <div class="line__meta">
+        <div class="line__nm num">405<small>nm</small></div>
+        <dl class="facts">
+          <div><dt>State</dt><dd>Live, open source</dd></div>
+          <div><dt>Role</dt><dd>Solo: product, build and SEO architecture</dd></div>
+          <div><dt>Built with</dt><dd>Astro, TypeScript, Preact, Tailwind CSS, nanostores, Cloudflare Workers</dd></div>
+        </dl>
+        <nav class="links" aria-label="imagesize.org links">
+          <a href="https://imagesize.org/">imagesize.org <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+          <a href="https://www.shivansh.pro/project/imagesize-org">Case study <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+        </nav>
+      </div>
+      <div class="line__body">
+        <h3>imagesize.org<span>Image sizing, nothing uploaded</span></h3>
+        <div class="shots two">
+          <div class="mat"><img src="https://www.shivansh.pro/projects/imagesize-org-home.webp" alt="imagesize.org home: Find and fix the right image size" loading="lazy" width="2000" height="1301"></div>
+          <div class="prose">
+            <p>Crop, resize and compress to the exact size LinkedIn, X or a government exam portal wants. All of it happens in your browser.</p>
+            <span class="lab">Decisions</span>
+            <ul>
+              <li>Compress to a hard KB target with an encode-and-measure loop, not a quality slider.</li>
+              <li>Astro islands: tool pages ship close to zero JavaScript and hydrate only the widget.</li>
+              <li>A hub for NEET, UPSC, SSC and PAN photo specs, because those portals take no prisoners.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><span class="lab">Note</span><p>Built for everyone who has ever been told their photo must be under 100 KB, and believed it was personal.</p></div>
+      </div>
+    </article>
+
+    <!-- yours -->
+    <article class="line line--yours" style="--c:var(--v656)">
+      <div class="line__meta">
+        <div class="line__nm num">656<small>nm · pending</small></div>
+      </div>
+      <div class="line__body">
+        <h3>Your MVP<span>Not drawn yet</span></h3>
+        <div class="yours">
+          <p>You have the idea. I'll build the onboarding, the AI plumbing, the database, and the edge cases nobody mentions until launch day.</p>
+          <a class="btn btn--pending" href="#yours">Draw this line <svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== work ===================== -->
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="sec__head">
+      <div><div class="legend"><i style="--c:var(--v546)"></i><span class="lab">Jan 2025 → now</span></div></div>
+      <div>
+        <h2 id="work-h">Three companies, three continents, one laptop</h2>
+        <p class="sec__intro">India, South Africa, Ireland. All remote, all shipped.</p>
+      </div>
+    </div>
+    <div class="trail">
+      <div class="trail__band">
+        <canvas id="cont2" aria-hidden="true"></canvas>
+        <!-- x = months since Jan 2025 / 24 -->
+        <div class="seg half" style="--a:0;--b:20.8;--c:var(--v436)"><i class="a"></i><i class="b"></i><span class="who">Tukidoo.ai</span></div>
+        <div class="seg half" style="--a:20.8;--b:37.5;--c:var(--v486)"><i class="a"></i><i class="b"></i><span class="who">Studio 137</span></div>
+        <div class="seg full live" style="--a:37.5;--b:91.7;--c:var(--v546)"><i class="a"></i><i class="b"></i><span class="who">Envo · Gud For Us</span></div>
+        <span class="now" style="--x:91.7"><span>NOW</span></span>
+      </div>
+      <div class="trail__ax" aria-hidden="true">
+        <span style="--x:0">Jan 25</span><span style="--x:25">Jul 25</span><span style="--x:50">Jan 26</span><span style="--x:75">Jul 26</span><span style="--x:100;transform:translateX(-100%)">Jan 27</span>
+      </div>
+    </div>
+    <div class="jobs">
+      <article class="job" style="--c:var(--v546)">
+        <h3>Envo</h3>
+        <p class="where">Frontend engineer · Ireland, remote<br><span class="num">Oct 2025 – present</span></p>
+        <ul>
+          <li>Owned the frontend of Gud For Us: onboarding, scanning flow, results.</li>
+          <li>Built a Next.js admin dashboard for rewards, user activity and engagement.</li>
+          <li>Changed Supabase schemas and wrote RPC and edge functions when the frontend needed them.</li>
+          <li>Built SEO landing pages and dynamic content pages.</li>
+        </ul>
+      </article>
+      <article class="job" style="--c:var(--v486)">
+        <h3>Studio 137</h3>
+        <p class="where">Frontend developer · South Africa, remote<br><span class="num">Jun – Sep 2025</span></p>
+        <ul>
+          <li>Turned Figma into responsive React + TypeScript for client projects.</li>
+          <li>Built questionnaire interfaces driven entirely by state.</li>
+          <li>Wired REST APIs with real loading and error states.</li>
+        </ul>
+      </article>
+      <article class="job" style="--c:var(--v436)">
+        <h3>Tukidoo.ai</h3>
+        <p class="where">Frontend intern · India<br><span class="num">Jan – Jun 2025</span></p>
+        <ul>
+          <li>Rebuilt landing pages and dashboards for an AI education platform.</li>
+          <li>Helped move it from React to Next.js and JavaScript to TypeScript.</li>
+          <li>Introduced React Query and cut redundant network calls.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== instrument ===================== -->
+  <section class="sec" id="instrument" aria-labelledby="ins-h">
+    <div class="sec__head">
+      <div aria-hidden="true"></div>
+      <div>
+        <h2 id="ins-h">The instrument</h2>
+        <p class="sec__intro">What I reach for when the brief says "AI" and the deadline says "soon".</p>
+      </div>
+    </div>
+    <table class="spec-table">
+      <tbody>
+        <tr><th scope="row">Mobile</th><td>React Native<span class="sep">/</span> Expo<span class="sep">/</span> NativeWind</td></tr>
+        <tr><th scope="row">Web</th><td>Next.js<span class="sep">/</span> Astro<span class="sep">/</span> Tailwind CSS</td></tr>
+        <tr><th scope="row">Language</th><td>TypeScript<small>The never type and I are close. There's a blog post.</small></td></tr>
+        <tr><th scope="row">Data</th><td>Supabase<span class="sep">/</span> Postgres<span class="sep">/</span> Prisma</td></tr>
+        <tr><th scope="row">State</th><td>React Query<span class="sep">/</span> TanStack<span class="sep">/</span> Redux Toolkit</td></tr>
+        <tr><th scope="row">AI</th><td>Gemini<span class="sep">/</span> Vercel AI SDK<span class="sep">/</span> LLM APIs</td></tr>
+        <tr><th scope="row">Also</th><td>Node<span class="sep">/</span> Express<span class="sep">/</span> D3<span class="sep">/</span> Konva<span class="sep">/</span> Figma<span class="sep">/</span> Vercel<span class="sep">/</span> Cloudflare</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== calibration ===================== -->
+  <section class="sec" id="calibration" aria-labelledby="cal-h">
+    <div class="sec__head">
+      <div aria-hidden="true"></div>
+      <div><h2 id="cal-h">Calibration</h2></div>
+    </div>
+    <div class="cal">
+      <div>
+        <p class="lab" style="margin:0 0 10px">Rewa Engineering College</p>
+        <p style="margin:0;color:var(--bone)">B.Tech, Electronics &amp; Communication, 2025</p>
+      </div>
+      <div>
+        <p class="big">I studied signal processing. Now I process ingredient lists, prospect research and image files. Same job, more JSON.</p>
+        <p class="sec__intro" style="margin-top:24px">I own features end to end, from the first onboarding screen to production. I use AI tooling heavily to ship faster, and I care about clean architecture as much as fast delivery.</p>
+        <ul class="noise" aria-label="Known noise">
+          <li style="--c:var(--v589)"><div class="legend"><i></i><span class="lab">Known noise</span></div><p>Says "ship" in threes. <span>It's literally the motto.</span></p></li>
+          <li style="--c:var(--v615)"><div class="legend"><i></i><span class="lab">Known noise</span></div><p>Will move your API calls into React Query. <span>Did it at Tukidoo. Did it at Envo. Will do it to you.</span></p></li>
+          <li style="--c:var(--v546)"><div class="legend"><i></i><span class="lab">Known noise</span></div><p>Treats AI output as untrusted input <span>until a schema says otherwise.</span></p></li>
+          <li style="--c:var(--v405)"><div class="legend"><i class="d"></i><span class="lab">Pending</span></div><p>Has written exactly one blog post. <span>It's about TypeScript's never type. <a href="https://www.shivansh.pro/blogs/typescript-never-exhaustive-checks">Read it</a>; more are pending.</span></p></li>
+          <li style="--c:var(--v486)"><div class="legend"><i></i><span class="lab">Known noise</span></div><p>Uses AI to write code. <span>Owns every line it writes anyway.</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== your line ===================== -->
+  <section class="end" id="yours" aria-labelledby="end-h">
+    <div class="end__rail"><div class="end__nm"><div class="line__nm num">656<small>nm · pending</small></div></div></div>
+    <div class="end__body">
+      <h2 id="end-h">Every line above started as <em>an email.</em></h2>
+      <p>Tell me what you want to build and when you need it live. I'll reply with how I'd ship it in weeks.</p>
+      <a class="mail" href="mailto:hi@shivansh.pro?subject=Let's%20ship%20my%20MVP">hi@shivansh.pro</a>
+      <div class="cta">
+        <button class="btn btn--pending" id="copy" type="button">Copy email</button>
+        <a class="btn btn--quiet" href="https://www.linkedin.com/in/sharmashiv24251/">LinkedIn</a>
+        <a class="btn btn--quiet" href="https://github.com/sharmashiv24251">GitHub</a>
+        <a class="btn btn--quiet" href="https://opfjwckyarxymdkzuwdk.supabase.co/storage/v1/object/public/temp-blue-bnb/shivansh-sharma-resume.pdf">Resume</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Shivansh Sharma · India · Remote</span>
+    <span class="num">Continuum from github.com/sharmashiv24251 · last calibrated Nov 18, 2026</span>
+    <a href="https://www.instagram.com/sharmashiv24251/">Instagram</a>
+  </footer>
+</main>
+
+<script>
+// 368 days of public GitHub contributions, 2025-11-16 → 2026-11-18
+const DAYS=[0,6,1,0,5,6,4,4,5,2,10,1,0,0,0,0,6,0,1,0,0,0,0,2,2,3,0,0,0,12,11,9,5,0,0,0,3,5,1,3,12,2,9,0,0,0,0,0,0,2,3,0,0,3,3,3,0,0,0,0,0,0,1,0,1,2,1,2,0,0,0,0,0,6,1,0,0,0,1,1,3,9,1,0,0,0,1,0,2,0,0,0,10,14,5,14,0,0,0,2,0,0,2,1,10,15,0,7,0,2,0,0,1,1,1,0,2,1,0,0,1,0,1,5,3,4,18,2,9,1,13,5,9,2,0,6,8,8,9,2,0,0,16,2,0,4,0,0,2,4,0,5,4,2,0,0,0,2,2,2,1,0,0,1,17,0,4,8,0,1,6,9,10,9,1,6,0,8,0,0,0,0,0,0,2,1,6,0,10,0,4,0,0,3,5,0,14,20,7,7,8,2,5,0,0,4,2,3,7,1,0,1,3,4,6,2,0,0,9,5,5,0,0,2,0,0,1,0,0,0,0,2,10,0,4,15,3,0,0,4,6,9,12,5,1,3,1,3,0,4,2,1,0,12,1,14,7,5,1,0,11,5,9,2,2,14,5,4,6,14,11,3,36,5,16,30,12,14,1,0,15,3,3,3,8,7,3,0,0,5,3,2,22,7,1,3,3,4,0,2,6,4,5,0,5,5,0,5,0,13,7,2,3,4,0,0,6,1,3,5,8,0,1,8,6,9,9,8,0,0,13,37,15,11,2,0,0,9,7,29,0,12,0,0,3,2,9,0,32,13,8,22,19,6,37,10,0,0,9,13,22,18,7,0,0,4,8,7];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- the charcoal continuum, banded by real days
+function continuum(cv,{glow=[],seed=7}={}){
+  const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  const W=Math.max(1,Math.round(r.width*dpr)),H=Math.max(1,Math.round(r.height*dpr));
+  cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const max=Math.max(...DAYS);let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const img=g.createImageData(W,H),d=img.data;
+  const col=new Float32Array(W);
+  for(let x=0;x<W;x++){
+    const i=Math.min(DAYS.length-1,Math.floor(x/W*DAYS.length));
+    const v=Math.sqrt(DAYS[i]/max);
+    col[x]=14+v*44+(rnd()-.5)*5;
+  }
+  for(let y=0;y<H;y++){
+    const fy=y/H, vign=.62+.38*Math.sin(Math.PI*Math.min(1,fy*1.05));
+    for(let x=0;x<W;x++){
+      let c=col[x]*vign+(rnd()-.5)*6;
+      for(const gl of glow){const dx=(x/W-gl.x)/gl.w;c+=gl.a*Math.exp(-dx*dx)}
+      const k=(y*W+x)*4;d[k]=c;d[k+1]=c*.985;d[k+2]=c*.94;d[k+3]=255;
+    }
+  }
+  g.putImageData(img,0,0);
+}
+const field=document.getElementById('cont');
+const drawHero=()=>continuum(field,{glow:[{x:.6545,w:.06,a:26},{x:.5188,w:.03,a:7}]});
+const drawTrail=()=>continuum(document.getElementById('cont2'),{seed:11});
+let rt;const redraw=()=>{drawHero();drawTrail()};
+redraw();addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redraw,150)});
+
+// ---- lines land on the rail with one damped overshoot
+const spec=document.getElementById('spec'),lines=[...spec.querySelectorAll('.ln')];
+if(!reduce){
+  lines.forEach((l,i)=>l.querySelectorAll('i').forEach(b=>b.animate(
+    [{transform:'scaleY(0)'},{transform:'scaleY(1.04)',offset:.72},{transform:'scaleY(1)'}],
+    {duration:1000,delay:200+i*110,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})));
+}
+
+// ---- hover / focus a line: it blooms into a plate
+const plate=document.getElementById('plate');
+const arrow='<svg class="arrow" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h21M16.5 .5 21 5l-4.5 4.5"/></svg>';
+const VID='https://ihichdejyaeignzbnfgb.supabase.co/storage/v1/object/public/website-assets/hero-vid.mp4';
+const bloom=document.getElementById('bloom'),ptr=document.getElementById('ptr'),fieldEl=spec.querySelector('.spec__field');
+function open(l){
+  lines.forEach(o=>o.classList.toggle('is-on',o===l));spec.classList.add('is-hover');
+  const c=getComputedStyle(l).getPropertyValue('--c'),x=parseFloat(l.style.getPropertyValue('--x'));
+  [plate,bloom].forEach(e=>e.style.setProperty('--c',c));
+  bloom.style.setProperty('--bx',x+'%');ptr.style.setProperty('--bx',x+'%');
+  const m=l.dataset.media,pend=l.dataset.nm==='656';
+  const media=!m?'':m==='VIDEO'?`<div class="mat"><video src="${VID}" muted autoplay loop playsinline></video></div>`:m==='EMPTY'?'<div class="mat empty"><span>Your screenshot goes here</span></div>':`<div class="mat"><img src="${m}" alt=""></div>`;
+  plate.classList.toggle('nomedia',!m);
+  plate.innerHTML=`${media}<div class="tx"><i class="${pend?'d':''}"></i><span class="lab"><span class="num">${l.dataset.nm} nm</span><span>${l.dataset.state}</span></span><h3>${l.dataset.name}</h3><p>${l.dataset.desc}</p><span class="lab go">${pend?'Start it':'Open the line'} ${arrow}</span></div>`;
+  const fw=fieldEl.clientWidth,pl=plate.offsetLeft;
+  plate.style.setProperty('--px',Math.max(0,x/100*fw-pl)+'px');
+  if(reduce){plate.style.transition='none'}
+  requestAnimationFrame(()=>plate.classList.add('is-on'));
+}
+function close(){lines.forEach(o=>o.classList.remove('is-on'));spec.classList.remove('is-hover');plate.classList.remove('is-on');const v=plate.querySelector('video');if(v)v.pause()}
+lines.forEach(l=>{l.addEventListener('pointerenter',()=>open(l));l.addEventListener('focus',()=>open(l));l.addEventListener('blur',close)});
+spec.querySelector('.spec__field').addEventListener('pointerleave',close);
+
+// ---- project lines draw themselves as they arrive; lazy video
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');const v=e.target.querySelector('video[data-lazy]');if(v){v.preload='auto';v.play().catch(()=>{});v.removeAttribute('data-lazy')}io.unobserve(e.target)}}),{rootMargin:'0px 0px -20% 0px'});
+document.querySelectorAll('.line').forEach(l=>reduce?l.classList.add('is-in'):io.observe(l));
+if(reduce)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+
+// ---- rail nav: the section you're in goes full height
+const navLinks=[...document.querySelectorAll('.nav li a')];
+const targets=navLinks.map(a=>document.querySelector(a.getAttribute('href')==='#top'?'.hero':a.getAttribute('href')));
+const nio=new IntersectionObserver(()=>{
+  let best=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.45)best=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('is-on',i===best));
+},{threshold:[0,.25,.5,.75,1]});
+targets.forEach(t=>t&&nio.observe(t));
+addEventListener('scroll',()=>{let best=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.45)best=i});navLinks.forEach((a,i)=>a.classList.toggle('is-on',i===best))},{passive:true});
+navLinks[0].classList.add('is-on');
+
+// ---- copy email: pending → live
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('hi@shivansh.pro');copy.textContent='Copied';copy.classList.add('copied')}
+  catch{location.href='mailto:hi@shivansh.pro'}
+  setTimeout(()=>{copy.textContent='Copy email';copy.classList.remove('copied')},2200);
+});
+</script>
+</body>
+</html>

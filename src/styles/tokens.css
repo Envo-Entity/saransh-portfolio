@@ -1,0 +1,30 @@
+/* Shared design tokens. Scenes must use these instead of hard-coding values. */
+:root {
+  /* palette (from his jacket) */
+  --wall: #0f5a45;        /* bottle green */
+  --wall-deep: #0b4636;
+  --floor: #e8dcc8;       /* sand */
+  --orange: #ff5a1f;      /* the dot, cursor, key words */
+  --mint: #9fd8dc;        /* index pill, small highlights */
+  --cream: #f4ecdd;       /* big type on the wall */
+  --ink: #1b1d1c;         /* charcoal reading panels / CRT inside */
+  --night: #0e1424;       /* ending */
+  --phosphor: #c9f5d9;    /* CRT text glow */
+
+  /* type */
+  --f-grot: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Stage unit: 1u = 1% of a 16:10 frame that always fits the viewport.
+     Position and size everything in the stage with calc(var(--u) * N). */
+  --u: min(1vw, 1.6vh);
+  --frame-w: calc(var(--u) * 100);
+  --frame-h: calc(var(--u) * 62.5);
+
+  /* where the wall meets the floor, as a share of viewport height */
+  --horizon: 78vh;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}

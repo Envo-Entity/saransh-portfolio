@@ -1,0 +1,361 @@
+{
+  "a-people/chef": {
+    "src": "/assets/a-people/chef.webp",
+    "w": 756,
+    "h": 1492,
+    "aspect": 0.5067,
+    "trim": {
+      "left": 113,
+      "top": 44,
+      "right": 155,
+      "bottom": 0
+    },
+    "notes": "has transparent background; object touches source edge (bottom) - may be cropped in source; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "a-people/hand-crank": {
+    "src": "/assets/a-people/hand-crank.webp",
+    "w": 1279,
+    "h": 619,
+    "aspect": 2.0662,
+    "trim": {
+      "left": 0,
+      "top": 107,
+      "right": 630,
+      "bottom": 98
+    },
+    "notes": "has transparent background; object touches source edge (left) - may be cropped in source; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "a-people/hero": {
+    "src": "/assets/a-people/hero.webp",
+    "w": 494,
+    "h": 1379,
+    "aspect": 0.3582,
+    "trim": {
+      "left": 244,
+      "top": 118,
+      "right": 258,
+      "bottom": 81
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "a-people/upside-down": {
+    "src": "/assets/a-people/upside-down.webp",
+    "w": 996,
+    "h": 1557,
+    "aspect": 0.6397,
+    "trim": {
+      "left": 0,
+      "top": 8,
+      "right": 0,
+      "bottom": 14
+    },
+    "notes": "has transparent background; object touches source edge (left, right) - may be cropped in source; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "b-room/floor": {
+    "src": "/assets/b-room/floor.webp",
+    "w": 1536,
+    "h": 1024,
+    "aspect": 1.5,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "opaque; NOT trimmed"
+  },
+  "b-room/paddle": {
+    "src": "/assets/b-room/paddle.webp",
+    "w": 341,
+    "h": 1518,
+    "aspect": 0.2246,
+    "trim": {
+      "left": 338,
+      "top": 8,
+      "right": 345,
+      "bottom": 10
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "b-room/stool-crt": {
+    "src": "/assets/b-room/stool-crt.webp",
+    "w": 873,
+    "h": 1477,
+    "aspect": 0.5911,
+    "trim": {
+      "left": 61,
+      "top": 37,
+      "right": 90,
+      "bottom": 22
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "b-room/wall": {
+    "src": "/assets/b-room/wall.webp",
+    "w": 1536,
+    "h": 1024,
+    "aspect": 1.5,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "opaque; NOT trimmed"
+  },
+  "c-route/headset": {
+    "src": "/assets/c-route/headset.webp",
+    "w": 614,
+    "h": 956,
+    "aspect": 0.6423,
+    "trim": {
+      "left": 216,
+      "top": 33,
+      "right": 194,
+      "bottom": 35
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "c-route/suitcase": {
+    "src": "/assets/c-route/suitcase.webp",
+    "w": 915,
+    "h": 771,
+    "aspect": 1.1868,
+    "trim": {
+      "left": 55,
+      "top": 132,
+      "right": 54,
+      "bottom": 121
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "c-route/tshirt": {
+    "src": "/assets/c-route/tshirt.webp",
+    "w": 988,
+    "h": 972,
+    "aspect": 1.0165,
+    "trim": {
+      "left": 12,
+      "top": 38,
+      "right": 24,
+      "bottom": 14
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/bell": {
+    "src": "/assets/d-machine/bell.webp",
+    "w": 977,
+    "h": 964,
+    "aspect": 1.0135,
+    "trim": {
+      "left": 25,
+      "top": 38,
+      "right": 22,
+      "bottom": 22
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/belt": {
+    "src": "/assets/d-machine/belt.webp",
+    "w": 1536,
+    "h": 120,
+    "aspect": 12.8,
+    "trim": {
+      "left": 0,
+      "top": 458,
+      "right": 0,
+      "bottom": 446
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim; tiles horizontally: left/right edge columns match (mean diff 6.4/255 vs 3.7 between ordinary neighbouring columns, same vertical extent), no visible seam; full width kept, only top/bottom trimmed"
+  },
+  "d-machine/bench": {
+    "src": "/assets/d-machine/bench.webp",
+    "w": 1536,
+    "h": 189,
+    "aspect": 8.127,
+    "trim": {
+      "left": 0,
+      "top": 447,
+      "right": 0,
+      "bottom": 388
+    },
+    "notes": "has transparent background; object touches source edge (left, right) - may be cropped in source; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/blueberry": {
+    "src": "/assets/d-machine/blueberry.webp",
+    "w": 904,
+    "h": 936,
+    "aspect": 0.9658,
+    "trim": {
+      "left": 60,
+      "top": 48,
+      "right": 60,
+      "bottom": 40
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/cabinet": {
+    "src": "/assets/d-machine/cabinet.webp",
+    "w": 1511,
+    "h": 1005,
+    "aspect": 1.5035,
+    "trim": {
+      "left": 12,
+      "top": 8,
+      "right": 13,
+      "bottom": 11
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/crank": {
+    "src": "/assets/d-machine/crank.webp",
+    "w": 1024,
+    "h": 1024,
+    "aspect": 1,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim; NOT trimmed; rotation origin = centre of round hub plate (radius ~101px), which sits at the image centre (offset 1.5px); handle extends to the right",
+    "origin": {
+      "x": 0.4985,
+      "y": 0.5
+    },
+    "transformOrigin": "49.85% 50.00%"
+  },
+  "d-machine/envelope": {
+    "src": "/assets/d-machine/envelope.webp",
+    "w": 992,
+    "h": 717,
+    "aspect": 1.3835,
+    "trim": {
+      "left": 17,
+      "top": 154,
+      "right": 15,
+      "bottom": 153
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/gear-big": {
+    "src": "/assets/d-machine/gear-big.webp",
+    "w": 1024,
+    "h": 1024,
+    "aspect": 1,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim; NOT trimmed; opaque bbox 951x939 centred within 1.5px of image centre",
+    "origin": {
+      "x": 0.4995,
+      "y": 0.4985
+    },
+    "transformOrigin": "49.95% 49.85%"
+  },
+  "d-machine/gear-small": {
+    "src": "/assets/d-machine/gear-small.webp",
+    "w": 1024,
+    "h": 1024,
+    "aspect": 1,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim; NOT trimmed; opaque bbox 862x854 centred within 2px of image centre",
+    "origin": {
+      "x": 0.498,
+      "y": 0.501
+    },
+    "transformOrigin": "49.80% 50.10%"
+  },
+  "d-machine/leaf": {
+    "src": "/assets/d-machine/leaf.webp",
+    "w": 898,
+    "h": 905,
+    "aspect": 0.9923,
+    "trim": {
+      "left": 66,
+      "top": 73,
+      "right": 60,
+      "bottom": 46
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/plane-1": {
+    "src": "/assets/d-machine/plane-1.webp",
+    "w": 981,
+    "h": 838,
+    "aspect": 1.1706,
+    "trim": {
+      "left": 32,
+      "top": 116,
+      "right": 11,
+      "bottom": 70
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "d-machine/plane-2": {
+    "src": "/assets/d-machine/plane-2.webp",
+    "w": 980,
+    "h": 848,
+    "aspect": 1.1557,
+    "trim": {
+      "left": 27,
+      "top": 89,
+      "right": 17,
+      "bottom": 87
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "e-kitchen/counter": {
+    "src": "/assets/e-kitchen/counter.webp",
+    "w": 1496,
+    "h": 951,
+    "aspect": 1.5731,
+    "trim": {
+      "left": 20,
+      "top": 57,
+      "right": 20,
+      "bottom": 16
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "e-kitchen/jars": {
+    "src": "/assets/e-kitchen/jars.webp",
+    "w": 1490,
+    "h": 1007,
+    "aspect": 1.4796,
+    "trim": {
+      "left": 24,
+      "top": 7,
+      "right": 22,
+      "bottom": 10
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "f-icons/crt-icon": {
+    "src": "/assets/f-icons/crt-icon.webp",
+    "w": 838,
+    "h": 834,
+    "aspect": 1.0048,
+    "trim": {
+      "left": 91,
+      "top": 106,
+      "right": 95,
+      "bottom": 84
+    },
+    "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
+  },
+  "_totals": {
+    "bytesBefore": 34878942,
+    "bytesAfter": 3132730,
+    "ratio": 0.0898,
+    "note": "bytes are PNG sources (excluding _variants) vs WebP outputs; trim is in source px, alpha<=8 treated as transparent margin, 4px padding"
+  }
+}

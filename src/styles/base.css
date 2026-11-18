@@ -1,0 +1,124 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--wall); }
+body {
+  color: var(--cream);
+  font-family: var(--f-grot);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.mono { font-family: var(--f-mono); }
+.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+
+/* ---------- wordmark: SARAN●sh ---------- */
+.wordmark {
+  font-family: var(--f-grot);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: .9;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+}
+.wordmark em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.wordmark .dot {
+  display: inline-block;
+  width: .2em; height: .2em;
+  border-radius: 50%;
+  background: var(--orange);
+  margin: 0 .04em 0 .06em;
+}
+.wordmark--sm { font-size: 17px; letter-spacing: -0.02em; }
+.wordmark--sm .dot { width: 7px; height: 7px; margin: 0 2px 0 3px; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px clamp(16px, 3vw, 44px);
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.nav__brand { display: flex; align-items: center; gap: 14px; color: var(--cream); text-decoration: none; }
+.nav__icon { width: 44px; height: 44px; object-fit: contain; }
+.nav__right { display: flex; align-items: center; gap: 18px; }
+.nav__crumb { font-size: 12px; opacity: .8; }
+.nav__crumb:empty { display: none; }
+.pill {
+  font: 600 15px/1 var(--f-grot);
+  color: var(--ink); background: var(--mint);
+  border: 0; border-radius: 999px; padding: 12px 18px;
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.pill__lines { width: 14px; height: 8px; border-block: 2px solid currentColor; }
+
+/* ---------- stage ---------- */
+.stage {
+  position: fixed; inset: 0; overflow: hidden;
+  background: var(--wall);
+}
+.backdrop, .scenes { position: absolute; inset: 0; }
+.backdrop__wall {
+  position: absolute; inset: 0 0 calc(100vh - var(--horizon)) 0;
+  background: var(--wall) url('/assets/b-room/wall.webp') center / cover no-repeat;
+}
+.backdrop__floor {
+  position: absolute; inset: var(--horizon) 0 0 0;
+  background: var(--floor) url('/assets/b-room/floor.webp') center / cover no-repeat;
+}
+/* Each scene is a full-stage layer. The core toggles .is-active and sets --p (0..1). */
+.scene {
+  position: absolute; inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.scene.is-active { visibility: visible; }
+.scene.is-active .interactive { pointer-events: auto; }
+
+/* film grain */
+.grain {
+  position: absolute; inset: -50%; z-index: 40; pointer-events: none;
+  opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); }
+}
+
+/* cut-out helpers (see ctx.img / ctx.shadow) */
+.cut { position: absolute; will-change: transform; }
+.cut-shadow { position: absolute; filter: brightness(0) blur(var(--sb, 14px)); opacity: var(--so, .28); transform-origin: 50% 100%; }
+
+/* ---------- scroller + plain-text version ---------- */
+.scroller { position: relative; width: 1px; pointer-events: none; }
+.read {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* reduced motion / no-JS: show the text version instead of the film */
+html.no-film .stage, html.no-film .scroller { display: none; }
+html.no-film body { background: var(--wall); }
+html.no-film .read {
+  position: static; width: auto; height: auto; clip: auto; clip-path: none; white-space: normal;
+  max-width: 640px; margin: 0 auto; padding: 120px 20px 80px; font-size: 18px; line-height: 1.55;
+}
+html.no-film .read h1 { font-size: 48px; letter-spacing: -0.03em; margin: 0 0 12px; }
+html.no-film .read h2 { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 28px; margin: 40px 0 8px; color: var(--mint); }
+
+/* debug HUD (?debug) */
+.debug {
+  position: fixed; left: 12px; bottom: 12px; z-index: 99;
+  font: 12px/1.4 var(--f-mono); color: #fff; background: rgba(0,0,0,.6);
+  padding: 6px 10px; border-radius: 6px; pointer-events: none;
+}

@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T11:20:20.509696+00:00",
+  "title": "Design System: Shivansh Sharma · AI Product Engineer",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0c0c0d",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeef0"
+        ]
+      },
+      "char": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#141416",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#0f0f11",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#1b1b1e",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828286",
+          "#a4a4a9",
+          "#c9c9cd",
+          "#eeeef2"
+        ]
+      },
+      "graph": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#222226",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414146",
+          "#616165",
+          "#828287",
+          "#a4a4aa",
+          "#c8c8ce",
+          "#eeeef3"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#38383d",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#252429",
+          "#414146",
+          "#616166",
+          "#828287",
+          "#a4a4aa",
+          "#c8c8cf",
+          "#eeeef4"
+        ]
+      },
+      "hair2": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#4a4a50",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242a",
+          "#414147",
+          "#606067",
+          "#828288",
+          "#a4a4ab",
+          "#c8c8cf",
+          "#eeeef5"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#ebe6d8",
+        "tonalRamp": [
+          "#0e0b03",
+          "#29251a",
+          "#464236",
+          "#656155",
+          "#878275",
+          "#aaa598",
+          "#cec9bb",
+          "#f3eee0"
+        ]
+      },
+      "bone2": {
+        "role": "neutral",
+        "displayName": "Bone Dim",
+        "canonical": "#c2bdaf",
+        "tonalRamp": [
+          "#0e0b03",
+          "#29251a",
+          "#464236",
+          "#656154",
+          "#878275",
+          "#aaa597",
+          "#cec9bb",
+          "#f3eee0"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#94907f",
+        "tonalRamp": [
+          "#0e0b02",
+          "#292517",
+          "#464233",
+          "#656151",
+          "#878372",
+          "#a9a594",
+          "#cec9b7",
+          "#f3efdc"
+        ]
+      },
+      "line-405-violet": {
+        "role": "tertiary",
+        "displayName": "405nm Violet",
+        "canonical": "#a274ff",
+        "tonalRamp": [
+          "#16003c",
+          "#300066",
+          "#4f1994",
+          "#6f3bc2",
+          "#9060e9",
+          "#b285ff",
+          "#d6aaff",
+          "#fad3ff"
+        ]
+      },
+      "line-436-indigo": {
+        "role": "tertiary",
+        "displayName": "436nm Indigo",
+        "canonical": "#6d78ff",
+        "tonalRamp": [
+          "#0b0045",
+          "#1a0072",
+          "#2f27a2",
+          "#494bce",
+          "#666ff6",
+          "#8694ff",
+          "#a7baff",
+          "#cee3ff"
+        ]
+      },
+      "line-486-cyan": {
+        "role": "tertiary",
+        "displayName": "486nm Cyan",
+        "canonical": "#38cdef",
+        "tonalRamp": [
+          "#001022",
+          "#002e44",
+          "#004e6a",
+          "#007190",
+          "#0094b4",
+          "#06b8d9",
+          "#4eddff",
+          "#7affff"
+        ]
+      },
+      "line-546-green": {
+        "role": "tertiary",
+        "displayName": "546nm Green",
+        "canonical": "#74db62",
+        "tonalRamp": [
+          "#001300",
+          "#003100",
+          "#005300",
+          "#127600",
+          "#319b1a",
+          "#59c047",
+          "#7fe66d",
+          "#a4ff92"
+        ]
+      },
+      "line-589-sodium": {
+        "role": "primary",
+        "displayName": "Sodium D (589nm)",
+        "canonical": "#ffd43c",
+        "tonalRamp": [
+          "#180700",
+          "#372000",
+          "#593d00",
+          "#7e5c00",
+          "#a47d00",
+          "#caa000",
+          "#efc522",
+          "#ffea59"
+        ]
+      },
+      "line-615-orange": {
+        "role": "tertiary",
+        "displayName": "615nm Orange",
+        "canonical": "#ff8c2e",
+        "tonalRamp": [
+          "#280000",
+          "#4f0000",
+          "#781f00",
+          "#a43b00",
+          "#cd5e00",
+          "#f4821f",
+          "#ffa74f",
+          "#ffcd77"
+        ]
+      },
+      "line-656-h-alpha": {
+        "role": "secondary",
+        "displayName": "Hydrogen-Alpha Red (656nm)",
+        "canonical": "#ff4a3a",
+        "tonalRamp": [
+          "#330000",
+          "#5f0000",
+          "#8e0000",
+          "#bf0000",
+          "#e93125",
+          "#ff5e4b",
+          "#ff8570",
+          "#ffb59e"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and closing headline; Antonio 300 uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in the body column, with a 0.42em subtitle."
+      },
+      "numeral": {
+        "displayName": "Wavelength Numeral",
+        "purpose": "The nm reading heading each project meta column."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose in Barlow."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Facts, plate copy, job details, list items."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legends, fact terms, axis, nav, footer; uppercase tracked Antonio."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button and link-row labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "line-glow",
+        "value": "0 0 6px 0 color-mix(in srgb, var(--c) 70%, transparent), 0 0 22px 2px color-mix(in srgb, var(--c) 22%, transparent)",
+        "purpose": "Light emitted by hero emission lines, in the line colour."
+      },
+      {
+        "name": "rail-glow",
+        "value": "0 0 8px color-mix(in srgb, var(--c) 60%, transparent)",
+        "purpose": "Project meta rails and time-rail segments."
+      },
+      {
+        "name": "sodium-bloom",
+        "value": "linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 13%, transparent) 50%, transparent); mix-blend-mode: screen",
+        "purpose": "22%-wide light wash centred on the hovered line."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Default ease-out-expo for state transitions (0.3 to 0.55s)."
+      },
+      {
+        "name": "line-land",
+        "value": "scaleY 0 -> 1.04 @72% -> 1; 1000ms cubic-bezier(.22,1,.36,1); 110ms stagger",
+        "purpose": "Hero lines land with one damped overshoot."
+      },
+      {
+        "name": "plate-bloom",
+        "value": "clip-path inset from line x to full, 550ms var(--ease)",
+        "purpose": "Hover/focus plate opens outward from the line."
+      },
+      {
+        "name": "rail-draw",
+        "value": "scaleY 0 -> 1, 1.2s var(--ease); doubled rail delayed 120ms",
+        "purpose": "Project rail draws as the block enters view."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Skip landing, plate and rail animations; no smooth scroll; no autoplay."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "980px"
+      },
+      {
+        "name": "small",
+        "value": "620px"
+      }
+    ],
+    "texture": {
+      "name": "grain",
+      "value": "SVG feTurbulence fractalNoise, baseFrequency .9, 2 octaves, white at 5% alpha, 160px tile",
+      "purpose": "Faint grain on mats, prose panels and the plate."
+    }
+  },
+  "components": [
+    {
+      "name": "Pending Button (primary)",
+      "kind": "button",
+      "refersTo": "button-pending",
+      "description": "The email action: dashed border with a dashed 656nm tick; fills bone on hover.",
+      "html": "<a class=\"ds-btn ds-btn--pending\" href=\"#\">Email me · start your line <svg class=\"ds-arrow\" viewBox=\"0 0 22 10\" aria-hidden=\"true\"><path d=\"M0 5h21M16.5 .5 21 5l-4.5 4.5\"/></svg></a>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-btn{position:relative;display:inline-flex;align-items:center;gap:22px;padding:15px 20px 15px 26px;border:1px solid var(--bone2);text-decoration:none;font:400 14px/1 \"Antonio\",\"Arial Narrow\",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);background:transparent;cursor:pointer;border-radius:0;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}.ds-btn::before{content:\"\";position:absolute;left:9px;top:8px;bottom:8px;border-left:1px solid var(--c,var(--bone))}.ds-btn:hover{background:var(--bone);color:var(--ink);border-style:solid}.ds-btn:focus-visible{outline:1px dashed var(--bone);outline-offset:4px}.ds-arrow{width:22px;height:10px;flex:none;stroke:currentColor;fill:none;stroke-width:1.25;transition:transform .3s var(--ease)}.ds-btn:hover .ds-arrow{transform:translateX(4px)}.ds-btn--pending{border-style:dashed;--c:var(--v656)}.ds-btn--pending::before{border-left-style:dashed}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary links: hair-strong border and tick.",
+      "html": "<a class=\"ds-btn ds-btn--quiet\" href=\"#\">LinkedIn</a>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-btn{position:relative;display:inline-flex;align-items:center;gap:22px;padding:15px 20px 15px 26px;border:1px solid var(--bone2);text-decoration:none;font:400 14px/1 \"Antonio\",\"Arial Narrow\",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);background:transparent;cursor:pointer;border-radius:0;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}.ds-btn::before{content:\"\";position:absolute;left:9px;top:8px;bottom:8px;border-left:1px solid var(--c,var(--bone))}.ds-btn:hover{background:var(--bone);color:var(--ink);border-style:solid}.ds-btn:focus-visible{outline:1px dashed var(--bone);outline-offset:4px}.ds-arrow{width:22px;height:10px;flex:none;stroke:currentColor;fill:none;stroke-width:1.25;transition:transform .3s var(--ease)}.ds-btn:hover .ds-arrow{transform:translateX(4px)}.ds-btn--quiet{border-color:var(--hair2);--c:var(--hair2)}"
+    },
+    {
+      "name": "Rail Nav",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Tick nav on a hairline rail; each tick in its section wavelength, active tick thickens, pending tick dashed red.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav__rail\"></span><ol><li><a class=\"is-on\" href=\"#\" style=\"--c:#ffd43c\"><span class=\"t\">Spectrum</span><span class=\"s\">Overview</span></a></li><li><a href=\"#\" style=\"--c:#ff8c2e\"><span class=\"t\">Lines</span><span class=\"s\">Shipped work</span></a></li><li><a class=\"dash\" href=\"#\" style=\"--c:#ff4a3a\"><span class=\"t\">Your line</span><span class=\"s\">Pending</span></a></li></ol></nav>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-nav{position:relative;width:196px;background:var(--char);border-right:1px solid var(--hair);padding:24px 0}.ds-nav__rail{position:absolute;left:30px;top:16px;bottom:16px;width:1px;background:var(--hair)}.ds-nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:34px}.ds-nav a{position:relative;display:block;padding-left:50px;text-decoration:none}.ds-nav .t{display:block;font:400 13px/1.3 \"Antonio\",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}.ds-nav .s{display:block;font:400 11px/1.3 \"Antonio\",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}.ds-nav a::before{content:\"\";position:absolute;left:24px;top:2px;width:13px;border-top:1px solid var(--c)}.ds-nav a::after{content:\"\";position:absolute;left:24px;top:16px;width:9px;border-top:1px solid var(--hair2)}.ds-nav a.dash::before{border-top-style:dashed}.ds-nav a.is-on::before{border-top-width:2px}.ds-nav a.is-on .t,.ds-nav a:hover .t{color:var(--bone)}.ds-nav a:focus-visible{outline:1px dashed var(--bone);outline-offset:4px}"
+    },
+    {
+      "name": "Graphite Mat",
+      "kind": "card",
+      "refersTo": "mat",
+      "description": "Every screenshot or recording sits in graphite with one hair-strong hairline.",
+      "html": "<div class=\"ds-mat\"><div class=\"ds-shot\">screenshot</div></div>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-mat{background:var(--graph);border:1px solid var(--hair2);padding:10px;max-width:420px}.ds-shot{aspect-ratio:16/10;background:#2c2c31;display:flex;align-items:center;justify-content:center;font:400 12px/1 \"Antonio\",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}"
+    },
+    {
+      "name": "Prose Panel",
+      "kind": "card",
+      "refersTo": "prose-panel",
+      "description": "Ash panel with a Decisions label and tick bullets in the project wavelength.",
+      "html": "<div class=\"ds-prose\" style=\"--c:#ff8c2e\"><p>It finds the right decision-maker and drafts the email.</p><span class=\"ds-lab\">Decisions</span><ul><li>Supabase is the single source of truth.</li><li>Scheduling lives in Postgres.</li></ul></div>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-prose{background:var(--ash);border:1px solid var(--hair);padding:24px 26px;display:flex;flex-direction:column;gap:16px;max-width:460px;font:400 17px/1.6 \"Barlow\",sans-serif;color:var(--bone)}.ds-prose p{margin:0}.ds-lab{font:400 12px/1.4 \"Antonio\",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}.ds-prose ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ds-prose li{position:relative;padding-left:26px;color:var(--bone2);font-size:16px;line-height:1.55}.ds-prose li::before{content:\"\";position:absolute;left:0;top:.8em;width:14px;border-top:1px solid var(--c)}"
+    },
+    {
+      "name": "Emission Lines",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Signature: state-encoded 1px lines with glow (full = live, half = done, dashed = pending); hover widens a line and dims the rest.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-ln\" href=\"#\" style=\"--x:20;--c:#a274ff\"><i></i></a><a class=\"ds-ln ds-ln--half\" href=\"#\" style=\"--x:40;--c:#38cdef\"><i></i></a><a class=\"ds-ln ds-ln--dbl\" href=\"#\" style=\"--x:60;--c:#ffd43c\"><i></i><i></i></a><a class=\"ds-ln ds-ln--dash\" href=\"#\" style=\"--x:82;--c:#ff4a3a\"><i></i></a></div>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-field{position:relative;height:220px;background:#0f0f11;border:1px solid var(--hair)}.ds-ln{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:28px;margin-left:-14px}.ds-ln i{position:absolute;left:13px;top:0;bottom:0;width:1px;background:var(--c);box-shadow:0 0 6px 0 color-mix(in srgb,var(--c) 70%,transparent),0 0 22px 2px color-mix(in srgb,var(--c) 22%,transparent);transition:opacity .35s var(--ease),transform .35s var(--ease)}.ds-ln i+i{left:19px}.ds-ln--half i{top:50%}.ds-ln--dash i{background:none;box-shadow:none;border-left:1px dashed var(--c)}.ds-field:hover .ds-ln:not(:hover) i{opacity:.28}.ds-ln:hover i,.ds-ln:focus-visible i{transform:scaleX(2)}.ds-ln:focus-visible{outline:1px dashed var(--bone);outline-offset:-2px}"
+    },
+    {
+      "name": "Legend Key",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "State key: line swatch plus label (solid live, half done, dashed pending).",
+      "html": "<div class=\"ds-legend\"><i></i><span>Live</span></div><div class=\"ds-legend\"><i class=\"h\"></i><span>Done</span></div><div class=\"ds-legend\"><i class=\"d\"></i><span>Pending</span></div>",
+      "css": ":host{--ink:#0c0c0d;--char:#141416;--ash:#1b1b1e;--graph:#222226;--hair:#38383d;--hair2:#4a4a50;--bone:#ebe6d8;--bone2:#c2bdaf;--mute:#94907f;--v589:#ffd43c;--v656:#ff4a3a;--v546:#74db62;--v615:#ff8c2e;--ease:cubic-bezier(.16,1,.3,1)}.ds-legend{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ds-legend i{display:inline-block;width:22px;border-top:1px solid var(--bone)}.ds-legend i.h{width:11px}.ds-legend i.d{border-top-style:dashed}.ds-legend span{font:400 12px/1.4 \"Antonio\",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--bone2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Emission Spectrum",
+    "overview": "The page is a spectrograph of one engineer. A charcoal continuum, its brightness banded by real GitHub activity per day, is the field; every shipped thing is a single calibrated 1px emission line at a real wavelength between 405 and 656nm. Legends and prose are bone on charcoal, set like instrument annotations: condensed uppercase Antonio for anything that names or measures, Barlow for anything that explains. The only colour in the system is light: thin lines, rules and underlines, plus the faint glow those lines throw.\n\nDensity is that of a lab readout: a fixed left rail of ticks, a hairline grid that splits most sections 28/72 into a meta column and a body column, and big condensed headlines sitting against generous empty charcoal. Imagery is evidence, never decoration; screenshots and recordings sit matted in graphite with a single hairline, like plates in a catalogue. State is drawn, not coloured: a full-height solid line is live, a half-height line is done, a dashed line is pending. The pending line (656nm, hydrogen-alpha red, dashed) is the visitor's slot and the primary call to action.\n\nThe world refuses the hero-plus-bento-card developer portfolio: no rounded cards, no gradient fills, no coloured text.",
+    "keyCharacteristics": [
+      "Charcoal continuum field with a faint fractal-noise grain on raised surfaces",
+      "Colour only as 1px lines, rules, underlines and their light glow, at seven spectral wavelengths",
+      "Line grammar for state: full solid = live, half height = done, dashed = pending",
+      "Condensed uppercase Antonio for names and measurements, Barlow for explanation",
+      "Square corners and hairline borders everywhere; depth from tone, not shadow",
+      "Hover and focus make a line bloom; lines land with one damped overshoot"
+    ],
+    "rules": [
+      {
+        "name": "The Light-Only Rule",
+        "body": "Spectral colour appears only as 1px (occasionally 2px) lines, rules, ticks and underlines, and as the glow or bloom those lines emit. Never as a background fill, a text colour, or an icon fill. All text is bone, bone dim or mute.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Wavelength Rule",
+        "body": "Each shipped thing owns one wavelength and keeps it across every component it appears in. Do not reassign a wavelength to decorate something else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Pending Rule",
+        "body": "656nm is the visitor's line. It marks the pending state and the path to email, and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "Anything that names or measures (wavelengths, dates, states, axis values, nav entries, buttons) is Antonio uppercase with wide tracking (0.08em to 0.28em) and tabular numerals. Anything that explains is Barlow in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Weight Rule",
+        "body": "Display sizes run at 200 to 300 weight. Emphasis inside a headline is an underline in a line colour (1px, offset 0.12em), never bold, italic or colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Off-Centre Rail Rule",
+        "body": "Structure is asymmetric: a narrow measuring column beside a wide evidence column, never a centred stack or a symmetric card grid.",
+        "section": "layout"
+      },
+      {
+        "name": "The Emitted Light Rule",
+        "body": "A glow is allowed only where a line emits it, in that line's colour. Surfaces never cast drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every shipped thing one wavelength and carry it into every component that mentions it.",
+      "Do encode state with line grammar: full-height solid for live, half-height for done, dashed for pending.",
+      "Do keep all text bone, bone dim or mute; put colour on a 1px line, rule, tick or underline beside it.",
+      "Do mat every screenshot and recording in graphite with one hair-strong hairline and 10px padding.",
+      "Do set names, numbers, dates and states in uppercase Antonio with 0.12em to 0.28em tracking and tabular numerals.",
+      "Do use the ease-out-expo curve (cubic-bezier(.16,1,.3,1)) for state transitions and respect prefers-reduced-motion by skipping the landing and plate animations."
+    ],
+    "donts": [
+      "Don't fill a surface or a letter with a spectral colour; the only coloured areas are emitted glow and the hover bloom.",
+      "Don't round corners or add drop shadows to panels, mats or buttons.",
+      "Don't use 656nm red for anything except pending and the path to email.",
+      "Don't emphasise inside a headline with bold, italic or colour; underline it 1px in a line colour.",
+      "Don't arrange work as a symmetric grid of cards; it sits on a rail beside a measuring column."
+    ]
+  }
+}
