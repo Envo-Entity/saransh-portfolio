@@ -49,7 +49,7 @@ const SEAL = { x: 485 / 992, y: 415 / 717 };
 
 // Products, in belt order. h = height in cabinet px (the press gap is 146 px when raised).
 const ITEMS = [
-  { id: 'leaf', h: 118, name: 'envo climate', line: '— rewards app for climate action.', meta: '2024 · <a class="m-link" href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers fellow</a>', stamp: '2024' },
+  { id: 'recycle', h: 112, name: 'envo climate', line: '— rewards app for climate action.', meta: '2024 · <a class="m-link" href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers fellow</a>', stamp: '2024' },
   { id: 'blueberry', h: 120, name: 'gud for us', line: "— scan a label, know what's in it.", meta: 'idea → app store in ~2 months', stamp: '2026' },
   { id: 'bell', h: 120, name: 'dyuknow', line: '— uber for hospitality staffing.', meta: '', stamp: 'shipped' },
   { id: 'envelope', h: 108, name: 'no stress agents', line: '— an agentic SDR.', meta: 'launched nov 2026 · <b class="m-now">← now</b>', stamp: '2026', now: true },
