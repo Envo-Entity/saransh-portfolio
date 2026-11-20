@@ -19,6 +19,8 @@ All of these fixes are made and committed on the `fixes` branch, not on `main`.
 | 13 | Scene 3 (kitchen): second line | "talking", not "talk" | `Talk to users before writing code.` → `Talking to users before writing code.` | done |
 | 14 | Scene 5 (ending): upside-down photo | "looks creepy, he doesn't want it" (not a regenerate) | Remove the hanging photo and its bar entirely. The night cut, flipping headline, "so flip them.", and the wordmark finale stay, recomposed without him. | done |
 | 15 | Scene 2 (machine): product cards | "add logos on the left of the name… the shape should be like an iPhone home-screen icon"; Dyuknow needs a square version | Each card gets its app icon left of the name, masked to the iOS squircle (superellipse) with a soft shadow. Dyuknow's wide wordmark was re-made as a square icon (its serif wordmark on off-white). Gud and Envo use their official App Store icons; No Stress Agents uses the icon from nostressagents.com. | done |
+| 16 | Scene 2 (machine): product cards | "add the correct links to each app, like their icon and their name" (envo.club, nostressagents.com, dyuknow.com, gudforus.com) | Icon + name on each card is one link to the product site (new tab), clickable only while that card is on screen. Hover: icon lifts, orange underline, small ↗. Text version links them too. | done |
+| 17 | Everywhere | "instead of the orange dot, use this image of basketball" | Every orange dot is now the basketball: nav wordmark, the route's rider (it rolls as it travels), the dot after "I make products", the shelf ball, and the final SARAN●sh. Image regenerated to match (yours wasn't on disk). | done |
 
 ## Also fixed
 - **Glitchy when scrolling back up.** Found and fixed three causes:

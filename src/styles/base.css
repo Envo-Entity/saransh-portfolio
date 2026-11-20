@@ -176,3 +176,22 @@ html.no-film .read a { color: var(--cream); text-decoration-color: var(--orange)
 .watch:hover span:last-child { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 .watch:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
 @media (max-width: 767px) { .nav__right { gap: 10px; } .watch { font-size: 14px; } }
+
+/* the orange dot is a basketball (Saransh's request): one image for every dot on the site */
+:root { --ball: url("/assets/a-people/ball.webp"); }
+.wordmark .dot,
+:root .scene--machine .m-title__dot,
+:root .scene--curious .cu-dot {
+  background: var(--ball) center / contain no-repeat;
+  border-radius: 50%;
+}
+.wordmark .dot { width: .24em; height: .24em; vertical-align: -0.01em; }
+.wordmark--sm .dot { width: 9px; height: 9px; vertical-align: 0; }
+/* the route's rider rolls as it travels: the ball spins on a layer inside the squash/stretch */
+:root .scene--route .rt-dot { background: none; }
+:root .scene--route .rt-dot::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--ball) center / contain no-repeat;
+  rotate: var(--roll, 0deg);
+}
+:root .scene--machine .m-title__dot { width: .24em; height: .24em; }

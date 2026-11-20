@@ -211,3 +211,28 @@
 @media (max-width: 767px) {
   .scene--machine .m-card__icon { width: 3.1em; height: 3.1em; }
 }
+
+/* the icon + name open the product's site */
+.scene--machine .m-head-link {
+  color: inherit; text-decoration: none; cursor: pointer;
+  pointer-events: none;            /* the scene turns it on only while its card is on screen */
+  width: max-content; max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.scene--machine .m-card__icon { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.scene--machine .m-card__name {
+  text-decoration: underline 0.06em transparent;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color .2s;
+}
+.scene--machine .m-card__go {
+  display: inline-block; margin-left: 0.18em;
+  font: 400 0.5em / 1 var(--f-mono); vertical-align: 0.9em;
+  color: var(--orange);
+  opacity: 0.55;
+  transition: opacity .2s, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.scene--machine .m-head-link:hover .m-card__icon { transform: translateY(-0.08em) scale(1.04); }
+.scene--machine .m-head-link:hover .m-card__name { text-decoration-color: var(--orange); }
+.scene--machine .m-head-link:hover .m-card__go { opacity: 1; transform: translate(0.08em, -0.08em); }
+.scene--machine .m-head-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 0.6em; }

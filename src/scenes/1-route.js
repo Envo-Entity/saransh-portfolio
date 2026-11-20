@@ -127,6 +127,7 @@ export default {
       tags: [q('.rt-tag--1'), q('.rt-tag--dxb'), q('.rt-tag--dub'), q('.rt-tag--3')],
       stops, stopF,
     };
+    addEventListener('film:resize', () => { ctx.$.rollK = 0; });   // re-measure the ball's roll
   },
 
   update(p, ctx, raw) {
@@ -193,6 +194,9 @@ export default {
     const shove = (t) => Math.sin(t * 7 * Math.PI) * bump(t);
     const pushWob = 0.12 * (shove(seg(p, 0.16, 0.23)) + shove(seg(p, 0.425, 0.49)));
     const dk = spring(dotIn);
+    // the ball rolls: angle = distance travelled / radius (sizes cached; refreshed on resize)
+    if (!$.rollK) { const tw = $.track.offsetWidth, dw = $.dot.offsetWidth; if (tw && dw) $.rollK = (tw / (dw / 2)) * (180 / Math.PI); }
+    S_($.dot, '--roll', `${(($.rollK || 0) * f).toFixed(1)}deg`);
     S_($.dot, 'transform', `scale(${fx(dk * stretch * (2 - squash))}, ${fx(dk * squash / Math.sqrt(stretch) * (1 - pushWob))})`);
 
     // --- beat 1: Indore, first company ---
@@ -293,7 +297,7 @@ export default {
 // function of p, because the cached value is exactly what the DOM holds)
 function S_(node, prop, v) {
   const c = node.__rt || (node.__rt = {});
-  if (c[prop] !== v) { c[prop] = v; node.style[prop] = v; }
+  if (c[prop] !== v) { c[prop] = v; if (prop[0] === '-') node.style.setProperty(prop, v); else node.style[prop] = v; }
 }
 function easeInOutQuint(t) { return t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2; }
 function easeIn(t) { return t * t * t; }

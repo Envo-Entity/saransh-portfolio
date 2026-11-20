@@ -49,10 +49,10 @@ const SEAL = { x: 485 / 992, y: 415 / 717 };
 
 // Products, in belt order. h = height in cabinet px (the press gap is 146 px when raised).
 const ITEMS = [
-  { id: 'recycle', h: 112, logo: 'envo', name: 'envo climate', line: '— rewards app for climate action.', meta: '2024 · <a class="m-link" href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers fellow</a>', stamp: '2024' },
-  { id: 'blueberry', h: 120, logo: 'gud', name: 'gud for us', line: "— scan a label, know what's in it.", meta: 'idea → app store in ~2 months', stamp: '2026' },
-  { id: 'bell', h: 120, logo: 'dyuknow', name: 'dyuknow', line: '— uber for hospitality staffing.', meta: '', stamp: 'shipped' },
-  { id: 'envelope', h: 108, logo: 'ns', name: 'no stress agents', line: '— an agentic SDR.', meta: 'launched nov 2026 · <b class="m-now">← now</b>', stamp: '2026', now: true },
+  { id: 'recycle', h: 112, logo: 'envo', url: 'https://envo.club', name: 'envo climate', line: '— rewards app for climate action.', meta: '2024 · <a class="m-link" href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers fellow</a>', stamp: '2024' },
+  { id: 'blueberry', h: 120, logo: 'gud', url: 'https://gudforus.com', name: 'gud for us', line: "— scan a label, know what's in it.", meta: 'idea → app store in ~2 months', stamp: '2026' },
+  { id: 'bell', h: 120, logo: 'dyuknow', url: 'https://dyuknow.com', name: 'dyuknow', line: '— uber for hospitality staffing.', meta: '', stamp: 'shipped' },
+  { id: 'envelope', h: 108, logo: 'ns', url: 'https://nostressagents.com', name: 'no stress agents', line: '— an agentic SDR.', meta: 'launched nov 2026 · <b class="m-now">← now</b>', stamp: '2026', now: true },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -137,15 +137,15 @@ export default {
     s.cardsBox = el('div', 'm-cards');
     s.cards = ITEMS.map((it) => {
       const c = el('div', `m-card${it.now ? ' m-card--now' : ''}`, `
-        <div class="m-card__head">
+        <a class="m-card__head m-head-link" href="${it.url}" target="_blank" rel="noopener" aria-label="${it.name}: open ${it.url.replace('https://', '')}">
           <span class="m-card__icon"><img src="/assets/logos/${it.logo}.webp" alt="" width="128" height="128" decoding="async" onerror="this.parentNode.remove()"></span>
-          <div class="m-card__name">${it.name}</div>
-        </div>
+          <span class="m-card__name">${it.name}<span class="m-card__go" aria-hidden="true">↗</span></span>
+        </a>
         <div class="m-card__line">${it.line}</div>
         ${it.meta ? `<div class="m-card__meta">${it.meta}</div>` : ''}
 `);   // no year stamp (Saransh's fix #12)
       s.cardsBox.appendChild(c);
-      return { node: c, link: c.querySelector('.m-link') };
+      return { node: c, links: [...c.querySelectorAll('a')] };   // the head (product site) + any inline link
     });
     r.appendChild(s.cardsBox);
 
@@ -381,7 +381,8 @@ export default {
       const vis = tin > 0 && tout < 1;
       show(c.node, vis ? (1 - tout).toFixed(3) : false);
       // links inside a card are clickable only while that card is clearly on screen
-      if (c.link) set(c.link, 'pointerEvents', vis && tin > 0.6 && tout < 0.5 ? 'auto' : 'none');
+      const live = vis && tin > 0.6 && tout < 0.5 ? 'auto' : 'none';
+      c.links.forEach((a) => { set(a, 'pointerEvents', live); const ti = live === 'auto' ? 0 : -1; if (a.tabIndex !== ti) a.tabIndex = ti; });
       if (!vis) return;
       const k = steppedSpring(tin, 8);
       set(c.node, 'transform', `translateY(${((1 - k) * 1.6 + tout * 0.8).toFixed(3)}em)`);
