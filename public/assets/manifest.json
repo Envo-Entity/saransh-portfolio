@@ -357,5 +357,101 @@
     "bytesAfter": 3132730,
     "ratio": 0.0898,
     "note": "bytes are PNG sources (excluding _variants) vs WebP outputs; trim is in source px, alpha<=8 treated as transparent margin, 4px padding"
+  },
+  "d-machine/recycle": {
+    "src": "/assets/d-machine/recycle.webp",
+    "w": 1038,
+    "h": 1012,
+    "aspect": 1.0257,
+    "trim": {
+      "left": 108,
+      "top": 124,
+      "right": 108,
+      "bottom": 118
+    },
+    "notes": "has transparent background; generated in ChatGPT"
+  },
+  "c-route/parcel": {
+    "src": "/assets/c-route/parcel.webp",
+    "w": 1023,
+    "h": 786,
+    "aspect": 1.3015,
+    "trim": {
+      "left": 117,
+      "top": 248,
+      "right": 114,
+      "bottom": 220
+    },
+    "notes": "has transparent background; generated in ChatGPT"
+  },
+  "g-curious/terrarium": {
+    "src": "/assets/g-curious/terrarium.webp",
+    "w": 848,
+    "h": 1360,
+    "aspect": 0.6235,
+    "trim": {
+      "left": 86,
+      "top": 59,
+      "right": 90,
+      "bottom": 117
+    },
+    "notes": "has transparent background; generated in ChatGPT; glass dome is semi-transparent (wall shows through), alpha cut by ChatGPT on 2nd attempt"
+  },
+  "g-curious/notebooks": {
+    "src": "/assets/g-curious/notebooks.webp",
+    "w": 1330,
+    "h": 929,
+    "aspect": 1.4316,
+    "trim": {
+      "left": 102,
+      "top": 78,
+      "right": 104,
+      "bottom": 17
+    },
+    "notes": "has transparent background; generated in ChatGPT"
+  },
+  "g-curious/kiss": {
+    "src": "/assets/g-curious/kiss.webp",
+    "w": 846,
+    "h": 1486,
+    "aspect": 0.5693,
+    "trim": {
+      "left": 97,
+      "top": 34,
+      "right": 81,
+      "bottom": 16
+    },
+    "notes": "has transparent background; generated in ChatGPT"
+  },
+  "g-curious/magnifier": {
+    "src": "/assets/g-curious/magnifier.webp",
+    "w": 1254,
+    "h": 1254,
+    "aspect": 1,
+    "trim": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "notes": "has transparent background; generated in ChatGPT; object touches source edge (top); lens interior is genuinely transparent; faint soft white glow haze above the lens (low alpha) reaches the top edge",
+    "lens": {
+      "cx": 0.3438,
+      "cy": 0.3149,
+      "r": 0.2557
+    }
+  },
+  "g-curious/shelf": {
+    "src": "/assets/g-curious/shelf.webp",
+    "w": 1600,
+    "h": 155,
+    "aspect": 10.3226,
+    "trim": {
+      "left": 31,
+      "top": 301,
+      "right": 31,
+      "bottom": 219
+    },
+    "notes": "has transparent background; generated in ChatGPT"
   }
 }
