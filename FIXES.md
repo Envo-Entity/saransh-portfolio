@@ -14,3 +14,25 @@ All of these fixes are made and committed on the `fixes` branch, not on `main`.
 | 8 | Scene 1 (route), the suitcase beat | "somewhere say moved to Dubai to work for a ecommerce startup to only realize I dont know shit" | Give the suitcase beat (which has no big statement yet) a headline, plus an aside in the same raised-eyebrow style as "the half most builders skip.":<br>• Headline: `Moved to Dubai to work for an e-commerce startup.`<br>• Aside: `…only to realize I didn't know shit.`<br>Add a Dubai stop on the route line (Indore → Dubai → Dublin) with its own tag (`→ dubai · <year> · e-commerce startup`). Plain-text version too. **Waiting on: the year, and whether this happened before Dublin (2018).** | done |
 | 9 | Scene 1 (route), the sales-years beat | "remove this line" (`the half most builders skip.`) | Remove the orange aside, and stop dimming the "Then five years selling other people's software." headline (the dim only made room for the aside). Give the freed scroll time to the new Dubai beat (task 8), so the route doesn't sit idle. | done |
 | 10 | New scene between the kitchen (scene 3) and the ending (scene 4) | "after this scroll let's add a whole new section about my interest towards climate/environment, writing unfinished books, love for art and design (show an underrated painting of the kiss), and being hyper-curious about how the world works. then the last section should appear" | New scene, "## off the clock": a shelf (a cabinet of curiosities) on the green wall. Four objects arrive one at a time, each with one short line:<br>• climate/environment: a glass terrarium with a tiny living tree<br>• unfinished books: a stack of notebooks, the top one open with a fountain pen and half-filled pages<br>• art & design: a small framed painting of "The Kiss" on a tabletop easel<br>• hyper-curious about how the world works: a brass orrery (planets on arms) that turns with the scroll<br>Images generated in ChatGPT in the same style. Shrink the other scenes' ranges a little to make room. Plain-text version gets an "Off the clock" section. **Waiting on: which "Kiss" painting, and the copy for each line.** | done |
+
+## Also fixed
+- **Glitchy when scrolling back up.** Found and fixed three causes:
+  1. Scrolling up, the hero's CRT layer was first drawn already zoomed about 10×, and Chrome re-drew a huge bitmap every frame. The worst frame was 150ms; it now wakes up at normal size behind the dark panel.
+  2. On phones, the address bar slides back in when you scroll up, which changed the viewport height mid-scroll and made progress and layouts jump. The engine now uses a stable `100lvh` height and ignores toolbar resizes.
+  3. The route scene had hard on/off switches that snapped at beat edges. They are now continuous.
+- **Verified:** `tools/reverse.mjs` arrives at 59 points scrolling down and scrolling up and compares everything visible: identical, apart from the stars, which twinkle in real time. Reverse playback runs at 60fps in every scene, and so does forward playback, on desktop and phone.
+
+## Decisions I made where the brief was open
+- **Dubai:** order Indore → Dubai → Dublin. No year on the tag, since we don't have it. Kept his wording, "…only to realize I didn't know shit." The parcel (e-commerce) is left behind in Dubai when the suitcase moves on.
+- **Dublin beat:** new headline "Dublin, 2018. Back to school."
+- **Kitchen:** "cookin" written as "cooking". The three lines are now: I love cooking stuff. / Talk to users before writing code. / Good taste really matters to me.
+- **"The Kiss":** Francesco Hayez, 1859, the underrated one, credited on its placard.
+- **New scene, "## off the clock":**
+  - headline "Things I can't stop thinking about."
+  - a terrarium: "Climate. The problem I keep coming back to."
+  - notebooks: "Writing books. Finishing them is still in beta."
+  - The Kiss: "Art and design taught me taste before software did."
+  - a live magnifying glass: "Hyper-curious about how the world works."
+  - Objects only, no new photo of him.
+- **Hero line** now reads `indore → dubai → dublin → london.` to match the new story.
+- **Envo token:** a glossy green ceramic recycling symbol, the same material as the old leaf.

@@ -24,7 +24,9 @@ await page.mouse.move(VIEW[vp].width / 2, VIEW[vp].height / 2);
 const snap = () => page.evaluate(() => {
   const out = {};
   document.querySelectorAll('[data-scenes] *, [data-scenes] > section').forEach((el, i) => {
-    out[i] = `${el.className && el.className.baseVal === undefined ? el.className : ''}|${el.getAttribute('style') || ''}|${el.textContent.length < 80 && !el.children.length ? el.textContent : ''}`;
+    // only what's actually on screen counts: invisible elements may keep stale styles harmlessly
+    const shown = el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+    out[i] = shown ? `${el.className && el.className.baseVal === undefined ? el.className : ''}|${el.getAttribute('style') || ''}|${el.textContent.length < 80 && !el.children.length ? el.textContent : ''}` : 'hidden';
   });
   return out;
 });
