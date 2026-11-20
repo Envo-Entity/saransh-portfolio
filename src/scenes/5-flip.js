@@ -5,13 +5,10 @@
 // Beats (local p):
 //   0.00–0.05  empty green stage (clean hand-off from the previous scene)
 //   0.05       HARD CUT to night: panel, night floor, seeded stars
-//   0.07–0.20  the bar + Saransh drop in from the flies (4 falling frames, stepped bounce)
-//   0.13–0.34  pendulum swing around the bar (rotateX: the bar stays level), settling
-//   0.17–0.22  headline pops in, every letter upside down (line by line)
-//   0.22–0.46  letters flip right-way-up, one by one, left to right
+//   0.08–0.12  headline pops in right after the cut, every letter upside down
+//   0.13–0.42  letters flip right-way-up, one by one, left to right
 //   0.47–0.53  aside "so flip them." springs up
 //   0.60–0.66  text steps away
-//   0.63–0.72  the rig is hauled back up into the flies
 //   0.70–0.83  SARAN sh rises letter by letter
 //   0.83–0.88  the orange dot lands last, with a hop
 //   0.88–0.94  `> next: whatever's worth building.` types, then the cursor blinks (tick)
@@ -40,12 +37,6 @@ const kf = (arr, t) => {
 // per-letter flip: 180° (upside down) → a few drawn frames → upright, with a small hop
 const FLIP_A = [180, 180, 132, 70, -16, 7, 0];
 const FLIP_Y = [0, 0, -0.1, -0.18, -0.08, 0, 0];
-// swing around the bar after the drop (degrees of rotateX)
-const SWING = [0, 0, 22, -15, 9, -5, 2.5, -1, 0];
-// drop bounce once the bar hits its mark (vh)
-const BOUNCE = [3.2, -1.6, 0.7, 0];
-// hauled back up (vh): a dip of anticipation, then up and out
-const HAUL = [0, 1.6, -6, -26, -60, -115];
 // dot landing: [x em, y em, scaleX, scaleY]
 const HOP = [
   [1.6, -2.3, 1, 1], [1.15, -1.9, 1, 1], [0.7, -1.2, 1, 1], [0.3, -0.45, 0.9, 1.1],
@@ -87,21 +78,7 @@ export default {
     const spot = el('div', 'fl-pool fl-pool--end'); // the finale's own pool of light, centre stage
     night.append(stars, floor, pool, spot);
 
-    // ---------- the rig: full-width bar + Saransh hanging from it ----------
-    const rig = el('div', 'fl-rig');
-    const bar = el('div', 'fl-bar');
-    const man = el('div', 'fl-man');
-    const swing = el('div', 'fl-swing');
-    const sway = el('div', 'fl-sway');
-    const a = ctx.asset('a-people/upside-down');
-    const img = document.createElement('img');
-    img.src = a.src; img.alt = ''; img.width = a.w; img.height = a.h; img.decoding = 'async';
-    img.className = 'fl-img';
-    sway.appendChild(img); swing.appendChild(sway); man.appendChild(swing);
-    // a second copy of the bar drawn IN FRONT of him, with gaps where his legs hook
-    // over it: hides the photo's own (slightly different) bar so the seam disappears
-    const barFront = el('div', 'fl-bar fl-bar--front');
-    rig.append(bar, man, barFront);
+    // (Saransh's fix #14: the upside-down photo and its bar are gone; the words carry the flip)
 
     // ---------- headline: every letter starts upside down ----------
     const head = el('div', 'fl-head');
@@ -145,8 +122,8 @@ export default {
     });
     end.append(wm, term, links);
 
-    root.append(night, rig, head, aside, end);
-    Object.assign(S, { night, pool, spot, rig, swing, sway, head, lines, chars, aside, end, wm, wmChars, dot, typed, cursor, links, linkBits, linksOn: null });
+    root.append(night, head, aside, end);
+    Object.assign(S, { night, pool, spot, head, lines, chars, aside, end, wm, wmChars, dot, typed, cursor, links, linkBits, linksOn: null });
   },
 
   update(p, ctx) {
@@ -157,24 +134,9 @@ export default {
     const isNight = p >= 0.05;
     S.night.style.opacity = isNight ? 1 : 0;
 
-    // 2) the rig drops: 4 falling frames, then a stepped bounce; later it's hauled away
-    const tD = seg(p, 0.07, 0.2);
-    let y;
-    if (tD <= 0) y = -120;
-    else if (tD < 0.5) { const f = steps(tD / 0.5, 4); y = -110 * (1 - f * f); }
-    else y = kf(BOUNCE, seg(tD, 0.5, 1));
-    const tH = seg(p, 0.63, 0.72);
-    if (tH > 0) y += kf(HAUL, tH);
-    S.rig.style.opacity = tD > 0 && tH < 1 ? 1 : 0;
-    S.rig.style.transform = `translate3d(0, ${y}vh, 0)`;
-    S.swing.style.transform = `perspective(1600px) rotateX(${kf(SWING, seg(p, 0.13, 0.34))}deg)`;
-    S.settled = p > 0.34 && p < 0.63;
-    // pool of light under him, only while he hangs there
-    S.pool.style.opacity = tD >= 0.5 && tH < 0.4 ? 1 : 0;
-
     // 3) headline: lines pop in upside down, then letters flip one by one
-    S.lines.forEach((ln, i) => { ln.style.opacity = p >= 0.17 + i * 0.02 ? 1 : 0; });
-    const tF = seg(p, 0.22, 0.46);
+    S.lines.forEach((ln, i) => { ln.style.opacity = p >= 0.08 + i * 0.02 ? 1 : 0; });
+    const tF = seg(p, 0.13, 0.42);
     const n = S.chars.length, st = 0.32, span = n * st + 1;
     for (let i = 0; i < n; i++) {
       const t = clamp(tF * span - i * st);
@@ -234,9 +196,6 @@ export default {
       const v = 0.5 + 0.5 * Math.sin(time * s.w + s.ph);
       s.el.style.opacity = (s.base * (0.25 + 0.75 * v * v)).toFixed(3);
     }
-    // a very slight idle sway once settled (continuous)
-    const sw = S.settled ? Math.sin(time * 1.9) * 1.6 : 0;
-    if (sw !== S.lastSway) { S.lastSway = sw; S.sway.style.transform = `perspective(1600px) rotateX(${sw.toFixed(3)}deg)`; }
     // block cursor blinks once the line is typed
     const on = Math.floor(time / 0.53) % 2 === 0;
     if (on !== S.cursorOn) {

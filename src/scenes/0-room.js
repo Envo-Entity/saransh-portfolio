@@ -79,11 +79,10 @@ export default {
     s.lines = [...s.floor.children];
     s.link = s.floor.querySelector('.rm-link');
 
-    // ---- corners + scroll hint ----
+    // ---- corner name ----
+    // (Saransh's fix #11: the scroll hint and the date are gone; the name stays, readable)
     s.cornerL = el('div', 'rm-corner rm-corner--l mono', 'SARANSH HASIJA');
-    s.cornerR = el('div', 'rm-corner rm-corner--r mono', 'NOV 2026');
-    s.hint = el('div', 'rm-hint mono', 'scroll<i></i>');
-    r.append(s.cornerL, s.cornerR, s.hint);
+    r.append(s.cornerL);
 
     // ---- the inside of the monitor: hand-off panel ----
     s.panel = el('div', 'rm-panel');
@@ -117,9 +116,6 @@ export default {
     const u = G.u;
     const ease2 = (t) => t * t;
 
-    // scroll hint goes first
-    s.hint.style.opacity = 1 - seg(p, 0.02, 0.08);
-
     // floor text: lines step down + out one after another
     s.lines.forEach((l, i) => {
       const t = easeInOut(seg(p, 0.1 + i * 0.03, 0.2 + i * 0.03));
@@ -129,7 +125,6 @@ export default {
     });
     const cf = 1 - seg(p, 0.14, 0.26);
     s.cornerL.style.opacity = cf;
-    s.cornerR.style.opacity = cf;
 
     // wordmark drifts up (slow parallax); paddle rises faster
     const wt = ease2(seg(p, 0.14, 0.56));

@@ -106,12 +106,13 @@
 
 /* ---------- headline ---------- */
 .scene--flip .fl-head {
+  /* without the hanging photo the headline takes the stage (fix #14) */
   position: absolute; z-index: 4;
-  left: calc(var(--fl-fx) + var(--u) * 6);
-  top: 21vh;
+  left: calc(var(--fl-fx) + var(--u) * 20);
+  top: 23vh;
   font-family: var(--f-grot);
   font-weight: 700;
-  font-size: calc(var(--u) * 6.4);
+  font-size: calc(var(--u) * 7.4);
   line-height: 1.02;
   letter-spacing: -0.035em;
   color: var(--cream);
@@ -124,8 +125,8 @@
 }
 .scene--flip .fl-aside {
   position: absolute; z-index: 4;
-  left: calc(var(--fl-fx) + var(--u) * 24);
-  top: calc(21vh + var(--u) * 6.4 * 3.15);
+  left: calc(var(--fl-fx) + var(--u) * 44);
+  top: calc(23vh + var(--u) * 7.4 * 3.15);
   font-family: var(--f-serif); font-style: italic; font-weight: 400;
   font-size: calc(var(--u) * 4.4);
   color: var(--orange);
@@ -207,14 +208,14 @@
     --fl-mtop: 27vh;
   }
   .scene--flip .fl-head {
-    left: 20px; right: 20px; top: 12vh;
-    font-size: 32px;
+    left: 20px; right: 20px; top: 26vh;
+    font-size: 40px;
   }
   .scene--flip .fl-aside {
-    left: 0; right: 0; top: auto; bottom: 7vh;
-    text-align: center;
-    font-size: 34px;
-    transform-origin: 50% 100%;
+    left: 0; right: 20px; top: calc(26vh + 40px * 1.02 * 3 + 28px); bottom: auto;
+    text-align: right;
+    font-size: 36px;
+    transform-origin: 100% 100%;
   }
   .scene--flip .fl-pool { left: calc(var(--fl-mcx) - 30vw); width: 60vw; }
   .scene--flip .fl-pool--end { left: 10vw; width: 80vw; }

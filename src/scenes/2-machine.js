@@ -140,9 +140,9 @@ export default {
         <div class="m-card__name">${it.name}</div>
         <div class="m-card__line">${it.line}</div>
         ${it.meta ? `<div class="m-card__meta">${it.meta}</div>` : ''}
-        <div class="m-card__stamp"><span>${it.stamp}</span></div>`);
+`);   // no year stamp (Saransh's fix #12)
       s.cardsBox.appendChild(c);
-      return { node: c, stamp: c.querySelector('.m-card__stamp'), link: c.querySelector('.m-link') };
+      return { node: c, link: c.querySelector('.m-link') };
     });
     r.appendChild(s.cardsBox);
 
@@ -382,9 +382,6 @@ export default {
       if (!vis) return;
       const k = steppedSpring(tin, 8);
       set(c.node, 'transform', `translateY(${((1 - k) * 1.6 + tout * 0.8).toFixed(3)}em)`);
-      const ts = steps(seg(p, h + 0.012, h + 0.024), 3);
-      show(c.stamp, ts > 0 ? 0.92 : false);
-      set(c.stamp, 'transform', `rotate(-9deg) scale(${(2.1 - 1.1 * ts).toFixed(3)})`);
     });
   },
 };

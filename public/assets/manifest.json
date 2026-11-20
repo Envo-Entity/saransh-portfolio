@@ -38,19 +38,6 @@
     },
     "notes": "has transparent background; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
   },
-  "a-people/upside-down": {
-    "src": "/assets/a-people/upside-down.webp",
-    "w": 996,
-    "h": 1557,
-    "aspect": 0.6397,
-    "trim": {
-      "left": 0,
-      "top": 8,
-      "right": 0,
-      "bottom": 14
-    },
-    "notes": "has transparent background; object touches source edge (left, right) - may be cropped in source; object body alpha ~253 (not fully 255); near-invisible alpha 1-8 haze ignored for trim"
-  },
   "b-room/floor": {
     "src": "/assets/b-room/floor.webp",
     "w": 1536,
