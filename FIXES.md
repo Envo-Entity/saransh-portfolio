@@ -18,7 +18,7 @@ All of these fixes are made and committed on the `fixes` branch, not on `main`.
 | 12 | Scene 2 (machine): the 2024 / 2026 / shipped stamps | "that stamp is unnecessary" | Remove the stamp from every card (the press still hits). | done |
 | 13 | Scene 3 (kitchen): second line | "talking", not "talk" | `Talk to users before writing code.` → `Talking to users before writing code.` | done |
 | 14 | Scene 5 (ending): upside-down photo | "looks creepy, he doesn't want it" (not a regenerate) | Remove the hanging photo and its bar entirely. The night cut, flipping headline, "so flip them.", and the wordmark finale stay, recomposed without him. | done |
-| 15 | Scene 2 (machine): product cards | "add logos on the left of the name… the shape should be like an iPhone home-screen icon"; Dyuknow needs a square version | Each card gets its app icon left of the name, masked to the iOS squircle (superellipse) with a soft shadow. Dyuknow's wide wordmark was re-made as a square icon (its serif wordmark on off-white). **Waiting on: the envo, gud and ns logo files** (they were attached in chat but weren't saved to disk). Cards without a logo file simply show the name. | partly done |
+| 15 | Scene 2 (machine): product cards | "add logos on the left of the name… the shape should be like an iPhone home-screen icon"; Dyuknow needs a square version | Each card gets its app icon left of the name, masked to the iOS squircle (superellipse) with a soft shadow. Dyuknow's wide wordmark was re-made as a square icon (its serif wordmark on off-white). Gud and Envo use their official App Store icons; No Stress Agents uses the icon from nostressagents.com. | done |
 
 ## Also fixed
 - **Glitchy when scrolling back up.** Found and fixed three causes:
