@@ -7,9 +7,9 @@
   --fl-mh: 70vh;
   --fl-mcx: 70vw;
   --fl-mtop: 4.5vh;
-  /* the bar inside the image: rows 183–225 of 1557 (measured, alpha > 50%) */
-  --fl-bar-top: calc(var(--fl-mtop) + var(--fl-mh) * 0.1177);
-  --fl-bar-h: calc(var(--fl-mh) * 0.0270);
+  /* the bar inside the image: rows 199–238 of 1578 (measured, alpha > 50%) */
+  --fl-bar-top: calc(var(--fl-mtop) + var(--fl-mh) * 0.1261);
+  --fl-bar-h: calc(var(--fl-mh) * 0.0253);
 }
 
 /* ---------- night ---------- */
@@ -73,32 +73,32 @@
   box-shadow: 0 0.5vh 1.2vh rgb(0 0 0 / .35);
 }
 .scene--flip .fl-bar--front {
-  /* legs cross the bar at x 232–400 and 586–764 of the 996px image (measured) */
-  --fl-ml: calc(var(--fl-mcx) - var(--fl-mh) * 0.3199 + 2vw);
-  --fl-mw: calc(var(--fl-mh) * 0.6397);
+  /* legs cross the bar at x 227–401 and 613–774 of the 996px image (measured) */
+  --fl-ml: calc(var(--fl-mcx) - var(--fl-mh) * 0.3156 + 1.4vw);
+  --fl-mw: calc(var(--fl-mh) * 0.6312);
   box-shadow: none;
   -webkit-mask-image: linear-gradient(to right,
-    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2329), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2329),
-    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4016), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4016),
-    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.5884), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.5884),
-    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7671), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7671));
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2200), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2200),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4100), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4100),
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.6060), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.6060),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7850), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7850));
           mask-image: linear-gradient(to right,
-    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2329), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2329),
-    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4016), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4016),
-    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.5884), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.5884),
-    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7671), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7671));
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.2200), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.2200),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.4100), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.4100),
+    #000 calc(var(--fl-ml) + var(--fl-mw) * 0.6060), transparent calc(var(--fl-ml) + var(--fl-mw) * 0.6060),
+    transparent calc(var(--fl-ml) + var(--fl-mw) * 0.7850), #000 calc(var(--fl-ml) + var(--fl-mw) * 0.7850));
 }
 .scene--flip .fl-man {
   position: absolute;
   top: var(--fl-mtop);
-  left: calc(var(--fl-mcx) - var(--fl-mh) * 0.3199);
+  left: calc(var(--fl-mcx) - var(--fl-mh) * 0.3156);
   height: var(--fl-mh);
-  aspect-ratio: 996 / 1557;
+  aspect-ratio: 996 / 1578;
 }
 .scene--flip .fl-swing,
 .scene--flip .fl-sway {
   position: absolute; inset: 0;
-  transform-origin: 50% 13.1%; /* the bar's centre line */
+  transform-origin: 50% 13.85%; /* the bar's centre line */
 }
 .scene--flip .fl-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -106,13 +106,12 @@
 
 /* ---------- headline ---------- */
 .scene--flip .fl-head {
-  /* without the hanging photo the headline takes the stage (fix #14) */
   position: absolute; z-index: 4;
-  left: calc(var(--fl-fx) + var(--u) * 20);
-  top: 23vh;
+  left: calc(var(--fl-fx) + var(--u) * 6);
+  top: 21vh;
   font-family: var(--f-grot);
   font-weight: 700;
-  font-size: calc(var(--u) * 7.4);
+  font-size: calc(var(--u) * 6.4);
   line-height: 1.02;
   letter-spacing: -0.035em;
   color: var(--cream);
@@ -125,8 +124,8 @@
 }
 .scene--flip .fl-aside {
   position: absolute; z-index: 4;
-  left: calc(var(--fl-fx) + var(--u) * 44);
-  top: calc(23vh + var(--u) * 7.4 * 3.15);
+  left: calc(var(--fl-fx) + var(--u) * 24);
+  top: calc(21vh + var(--u) * 6.4 * 3.15);
   font-family: var(--f-serif); font-style: italic; font-weight: 400;
   font-size: calc(var(--u) * 4.4);
   color: var(--orange);
@@ -208,14 +207,14 @@
     --fl-mtop: 27vh;
   }
   .scene--flip .fl-head {
-    left: 20px; right: 20px; top: 26vh;
-    font-size: 40px;
+    left: 20px; right: 20px; top: 12vh;
+    font-size: 32px;
   }
   .scene--flip .fl-aside {
-    left: 0; right: 20px; top: calc(26vh + 40px * 1.02 * 3 + 28px); bottom: auto;
-    text-align: right;
-    font-size: 36px;
-    transform-origin: 100% 100%;
+    left: 0; right: 0; top: auto; bottom: 7vh;
+    text-align: center;
+    font-size: 34px;
+    transform-origin: 50% 100%;
   }
   .scene--flip .fl-pool { left: calc(var(--fl-mcx) - 30vw); width: 60vw; }
   .scene--flip .fl-pool--end { left: 10vw; width: 80vw; }

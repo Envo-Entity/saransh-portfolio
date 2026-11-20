@@ -440,5 +440,18 @@
       "bottom": 219
     },
     "notes": "has transparent background; generated in ChatGPT"
+  },
+  "a-people/upside-down": {
+    "src": "/assets/a-people/upside-down.webp",
+    "w": 996,
+    "h": 1578,
+    "aspect": 0.6312,
+    "trim": {
+      "left": 0,
+      "top": 10,
+      "right": 0,
+      "bottom": 7
+    },
+    "notes": "has transparent background; new photo from Saransh (Nov 20), compressed"
   }
 }
