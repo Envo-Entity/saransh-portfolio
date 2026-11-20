@@ -67,10 +67,13 @@ Prefer `update(p)` with pure functions of `p`, using the utils below. It's deter
 ## Scene ranges (global progress)
 | scene | range |
 |---|---|
-| room | 0.00–0.15 |
-| route | 0.15–0.35 |
-| machine | 0.35–0.65 |
-| cook | 0.65–0.85 |
-| flip | 0.85–1.00 |
+| room | 0.000–0.115 |
+| route | 0.115–0.290 |
+| machine | 0.290–0.520 |
+| cook | 0.510–0.680 |
+| curious | 0.672–0.840 |
+| flip | 0.832–1.000 |
+
+Total scroll length is 18 viewport heights. The source of truth is `src/scenes/index.js`.
 
 The joins between scenes belong to the lead. Make your scene's start and end states clean: everything off-stage or settled. Don't try to build the hand-off into the next scene.

@@ -1,5 +1,5 @@
 // Scene 4 · Upside down: the ending.
-// Owner: scene agent. Only edit this file and 4-flip.css.
+// Owner: scene agent. Only edit this file and 5-flip.css.
 // Contract: see src/scenes/README.md
 //
 // Beats (local p):
@@ -16,7 +16,7 @@
 //   0.83–0.88  the orange dot lands last, with a hop
 //   0.88–0.94  `> next: whatever's worth building.` types, then the cursor blinks (tick)
 //   0.94–0.98  links pop in.  ≥0.98 final frame holds.
-import './4-flip.css';
+import './5-flip.css';
 
 const HEAD_LINES = ['Most good ideas', 'look wrong', 'at first.'];
 const TYPED = "> next: whatever's worth building.";

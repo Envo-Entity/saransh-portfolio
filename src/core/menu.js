@@ -8,7 +8,8 @@ const ENTRIES = [
   { id: 'route',   n: '02', label: 'the route',    local: 0.12 },
   { id: 'machine', n: '03', label: 'what i make',  local: 0.24 },
   { id: 'cook',    n: '04', label: 'how i work',   local: 0.3 },
-  { id: 'flip',    n: '05', label: 'next',         at: 1 },
+  { id: 'curious', n: '05', label: 'off the clock', local: 0.25 },
+  { id: 'flip',    n: '06', label: 'next',         at: 1 },
 ];
 
 export function createMenu(film) {
