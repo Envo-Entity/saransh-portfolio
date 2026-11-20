@@ -24,6 +24,23 @@ export function createFilm({ scenes, lengthVh = 12 }) {
   const hud = debug ? Object.assign(document.createElement('div'), { className: 'debug' }) : null;
   if (hud) document.body.appendChild(hud);
 
+  // Stable viewport height. On phones the address bar slides in when you scroll UP,
+  // which changes innerHeight and fires resize mid-scroll; reading innerHeight then made
+  // progress and layouts jump ("glitchy when scrolling back up"). 100lvh never changes
+  // with the toolbar, so measure that instead, and only tell scenes about real resizes.
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  let viewH = probe.offsetHeight || innerHeight;
+  let viewW = innerWidth;
+  addEventListener('resize', () => {
+    const h = probe.offsetHeight || innerHeight;
+    if (innerWidth === viewW && Math.abs(h - viewH) < 1) return;   // toolbar show/hide: ignore
+    viewW = innerWidth; viewH = h;
+    dispatchEvent(new Event('film:resize'));
+  });
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - viewH);
+
   const entries = scenes.map(({ module: mod, range, pad = [0, 0] }, i) => {
     const node = document.createElement('section');
     node.className = `scene scene--${mod.id}`;
@@ -42,6 +59,7 @@ export function createFilm({ scenes, lengthVh = 12 }) {
       tl,                   // optional paused GSAP timeline (duration you choose; scrubbed 0..1)
       gsap,
       isMobile: () => innerWidth < 768,
+      viewH: () => viewH,   // stable viewport height (ignores the mobile toolbar); listen for 'film:resize'
     };
     mod.mount?.(ctx);
     mod.timeline?.(tl, ctx);
@@ -53,8 +71,7 @@ export function createFilm({ scenes, lengthVh = 12 }) {
 
   function frame(time) {
     lenis.raf(time * 1000);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    g = max > 0 ? clamp(lenis.scroll / max) : 0;
+    g = clamp(lenis.scroll / maxScroll());
 
     let current = null;
     for (const e of entries) {
@@ -88,8 +105,7 @@ export function createFilm({ scenes, lengthVh = 12 }) {
   // ?p=0.42 jumps straight to that global progress (for screenshots and reviews)
   const jump = (v) => {
     lenis.resize();
-    const max = document.documentElement.scrollHeight - innerHeight;
-    lenis.scrollTo(clamp(v) * max, { immediate: true, force: true });
+    lenis.scrollTo(clamp(v) * maxScroll(), { immediate: true, force: true });
   };
   if (params.has('p')) {
     const v = parseFloat(params.get('p'));
@@ -98,6 +114,6 @@ export function createFilm({ scenes, lengthVh = 12 }) {
   }
 
   // index pill → simple jump menu across scenes (phase 3 will design it properly)
-  window.__film = { lenis, jump, get progress() { return g; }, scenes: entries.map((e) => ({ id: e.mod.id, range: e.range })) };
+  window.__film = { lenis, jump, maxScroll, get viewH() { return viewH; }, get progress() { return g; }, scenes: entries.map((e) => ({ id: e.mod.id, range: e.range })) };
   return window.__film;
 }

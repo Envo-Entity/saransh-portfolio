@@ -41,8 +41,7 @@ export function createMenu(film) {
   btn.setAttribute('aria-expanded', 'false');
 
   function go(target) {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    film.lenis.scrollTo(target * max, { duration: 1.6 });
+    film.lenis.scrollTo(target * film.maxScroll(), { duration: 1.6 });
   }
   function open() {
     panel.classList.add('is-open');

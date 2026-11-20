@@ -104,7 +104,7 @@ export default {
     s.p = 0;
     const relayout = () => { layout(ctx); this.update(s.p, ctx); };
     relayout();
-    addEventListener('resize', relayout);
+    addEventListener('film:resize', relayout);   // real resizes only (not the mobile toolbar)
     document.fonts?.ready.then(relayout);
   },
 
@@ -156,15 +156,27 @@ export default {
     // camera dolly into the CRT: scale around the screen centre until it covers the viewport
     const d = easeInOut(seg(p, 0.47, 0.93));
     const sc = Math.pow(G.S, d);
-    s.group.style.transform = `translate3d(${d * G.dx}px, ${d * G.dy}px, 0) scale(${sc})`;
+    s.groupT = `translate3d(${d * G.dx}px, ${d * G.dy}px, 0) scale(${sc})`;
+    // Reverse-scroll fix: when the scene wakes up mid-dive (arriving from below the room,
+    // i.e. scrolling UP), Chrome would first rasterise the CRT layer at ~10x and then
+    // thrash every frame. Hold it at scale 1 for two frames so the layer is rasterised
+    // small (cheap GPU scaling from then on, exactly like scrolling down). The ink panel
+    // covers it at that point, so nothing visible changes.
+    s.group.style.transform = s.warm > 0 ? 'translate3d(0, 0, 0) scale(1)' : s.groupT;
     // the typed line fades out just before the panel takes over
     s.screenTxt.style.opacity = 1 - seg(p, 0.8, 0.88);
     s.panel.style.opacity = seg(p, 0.88, 0.95);
   },
 
+  enter(ctx) {
+    const s = ctx.room;
+    s.warm = 2;                         // on wake-up, rasterise the CRT layer small first (see update())
+  },
+
   tick(t, ctx) {
     const s = ctx.room;
     s.now = t;
+    if (s.warm > 0 && --s.warm === 0 && s.groupT) s.group.style.transform = s.groupT;
     let text = BASE_CMD;
     let typing = false;
     if (s.hover) {
@@ -192,7 +204,7 @@ export default {
 // Geometry in px from the viewport size only (run on mount / resize / fonts ready, never in update).
 function layout(ctx) {
   const s = ctx.room;
-  const vw = innerWidth, vh = innerHeight;
+  const vw = innerWidth, vh = ctx.viewH ? ctx.viewH() : innerHeight;
   const mobile = ctx.isMobile();
   const u = Math.min(vw / 100, vh * 0.016);
   const fl = (vw - 100 * u) / 2;              // frame left

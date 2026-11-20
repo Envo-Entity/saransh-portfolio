@@ -15,7 +15,7 @@ export function createWatch(film) {
   let startedAt = 0;
   let pos = 0;
 
-  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+  const maxScroll = () => film.maxScroll();
 
   function play() {
     if (playing) return;
@@ -38,7 +38,7 @@ export function createWatch(film) {
   gsap.ticker.add((_t, dtMs) => {
     if (!playing) return;
     const ramp = Math.min(1, (performance.now() - startedAt) / RAMP_MS);
-    const speed = (innerHeight / SEC_PER_SCREEN) * ramp * ramp;   // px per second
+    const speed = (film.viewH / SEC_PER_SCREEN) * ramp * ramp;   // px per second
     const max = maxScroll();
     pos = Math.min(max, pos + speed * (Math.min(dtMs, 50) / 1000));
     film.lenis.scrollTo(pos, { immediate: true, force: true });
