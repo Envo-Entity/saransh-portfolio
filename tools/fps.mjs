@@ -25,9 +25,11 @@ await page.evaluate(() => {
 await page.click('[data-watch-btn]');
 await page.waitForFunction(() => window.__film.progress > 0.999, null, { timeout: 180000, polling: 500 });
 const frames = await page.evaluate(() => window.__frames);
+const sceneRanges = await page.evaluate(() => window.__film.scenes.map((s) => [s.id, s.range[0], s.range[1]]));
 await browser.close();
 
-const scenes = [['room', 0, 0.13], ['route', 0.13, 0.31], ['machine', 0.31, 0.585], ['cook', 0.585, 0.79], ['flip', 0.79, 1.01]];
+// buckets come from the live scene ranges (overlaps go to the later scene)
+const scenes = sceneRanges.map(([id, a, b], i) => [id, i ? a : 0, i === sceneRanges.length - 1 ? 1.01 : sceneRanges[i + 1][1]]);
 console.log(`viewport ${vp}, ${frames.length} frames`);
 for (const [id, a, b] of scenes) {
   const d = frames.filter(([g]) => g >= a && g < b).map(([, dt]) => dt).sort((x, y) => x - y);

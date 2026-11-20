@@ -17,9 +17,9 @@
 import './3-cook.css';
 
 const LINES = [
-  'Small team. Short loops.',
+  'I love cooking stuff.',
   'Talk to users before writing code.',
-  'AI that removes work, not adds demos.',
+  'Good taste really matters to me.',
 ];
 const BOTTOM = 'kitchen: me + a small engineering team. always cooking something.';
 

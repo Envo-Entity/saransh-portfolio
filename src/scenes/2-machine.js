@@ -49,9 +49,9 @@ const SEAL = { x: 485 / 992, y: 415 / 717 };
 
 // Products, in belt order. h = height in cabinet px (the press gap is 146 px when raised).
 const ITEMS = [
-  { id: 'leaf', h: 118, name: 'envo', line: '— climate actions in, rewards out.', meta: '2024 · beVisioneers fellow', stamp: '2024' },
-  { id: 'blueberry', h: 120, name: 'gud', line: "— scan a label, know what's in it.", meta: 'idea → app store in ~2 months', stamp: '2026' },
-  { id: 'bell', h: 120, name: 'dyuknow', line: '— hospitality staffing.', meta: '', stamp: 'shipped' },
+  { id: 'leaf', h: 118, name: 'envo climate', line: '— rewards app for climate action.', meta: '2024 · <a class="m-link" href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers fellow</a>', stamp: '2024' },
+  { id: 'blueberry', h: 120, name: 'gud for us', line: "— scan a label, know what's in it.", meta: 'idea → app store in ~2 months', stamp: '2026' },
+  { id: 'bell', h: 120, name: 'dyuknow', line: '— uber for hospitality staffing.', meta: '', stamp: 'shipped' },
   { id: 'envelope', h: 108, name: 'no stress agents', line: '— an agentic SDR.', meta: 'launched nov 2026 · <b class="m-now">← now</b>', stamp: '2026', now: true },
 ];
 
@@ -142,7 +142,7 @@ export default {
         ${it.meta ? `<div class="m-card__meta">${it.meta}</div>` : ''}
         <div class="m-card__stamp"><span>${it.stamp}</span></div>`);
       s.cardsBox.appendChild(c);
-      return { node: c, stamp: c.querySelector('.m-card__stamp') };
+      return { node: c, stamp: c.querySelector('.m-card__stamp'), link: c.querySelector('.m-link') };
     });
     r.appendChild(s.cardsBox);
 
@@ -377,6 +377,8 @@ export default {
       const tout = next != null ? steps(seg(p, next - 0.003, next + 0.003), 2) : copyOut;
       const vis = tin > 0 && tout < 1;
       show(c.node, vis ? (1 - tout).toFixed(3) : false);
+      // links inside a card are clickable only while that card is clearly on screen
+      if (c.link) set(c.link, 'pointerEvents', vis && tin > 0.6 && tout < 0.5 ? 'auto' : 'none');
       if (!vis) return;
       const k = steppedSpring(tin, 8);
       set(c.node, 'transform', `translateY(${((1 - k) * 1.6 + tout * 0.8).toFixed(3)}em)`);

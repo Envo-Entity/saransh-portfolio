@@ -73,10 +73,11 @@ export default {
     // ---- floor text ----
     s.floor = el('div', 'rm-floor mono', `
       <p class="rm-floor__l"><b>&gt;</b> founder. i build software companies.</p>
-      <p class="rm-floor__l"><b>&gt;</b> indore → dublin → london.</p>
-      <p class="rm-floor__l"><b>&gt;</b> currently cooking: no stress agents.</p>`);
+      <p class="rm-floor__l"><b>&gt;</b> indore → dubai → dublin → london.</p>
+      <p class="rm-floor__l"><b>&gt;</b> currently cooking: <a class="rm-link interactive" href="https://nostressagents.com" target="_blank" rel="noopener">no stress agents</a>.</p>`);
     r.appendChild(s.floor);
     s.lines = [...s.floor.children];
+    s.link = s.floor.querySelector('.rm-link');
 
     // ---- corners + scroll hint ----
     s.cornerL = el('div', 'rm-corner rm-corner--l mono', 'SARANSH HASIJA');
@@ -124,6 +125,7 @@ export default {
       const t = easeInOut(seg(p, 0.1 + i * 0.03, 0.2 + i * 0.03));
       l.style.opacity = 1 - t;
       l.style.transform = `translateY(${t * 0.8 * u}px)`;
+      if (i === 2) s.link.style.pointerEvents = t < 0.5 ? '' : 'none';   // not clickable once faded
     });
     const cf = 1 - seg(p, 0.14, 0.26);
     s.cornerL.style.opacity = cf;

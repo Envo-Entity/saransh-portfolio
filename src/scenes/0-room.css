@@ -147,3 +147,12 @@
   .scene--room .rm-corner--r { margin-right: -0.24em; }
   .scene--room .rm-hint { left: auto; right: 16px; top: auto; bottom: calc(max(18px, 3.6vh) + 22px + 3.4em); font-size: 8.5px; }
 }
+
+/* "no stress agents" links out (Saransh's fix #1) */
+.scene--room .rm-link {
+  color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--orange) 55%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.35em;
+  transition: text-decoration-color .2s, color .2s;
+}
+.scene--room .rm-link:hover { color: var(--orange); text-decoration-color: var(--orange); }
+.scene--room .rm-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 3px; }

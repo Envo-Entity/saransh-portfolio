@@ -176,6 +176,16 @@
   }
   .scene--machine .m-card { top: auto; bottom: 0; }
   .scene--machine .m-card__name { font-size: 2.3em; }
-  .scene--machine .m-card__stamp { top: 1.1em; }
+  .scene--machine .m-card__stamp { top: 0.1em; } /* level with the name, clear of the longer lines */
   .scene--machine .m-cab__shadow { filter: brightness(0) blur(8px); }
 }
+
+/* links inside cards (Saransh's fix #3: beVisioneers fellow) */
+.scene--machine .m-link {
+  color: inherit; pointer-events: none;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--orange) 60%, transparent);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.3em;
+  transition: color .2s, text-decoration-color .2s;
+}
+.scene--machine .m-link:hover { color: var(--orange); text-decoration-color: var(--orange); }
+.scene--machine .m-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 3px; }
