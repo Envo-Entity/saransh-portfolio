@@ -22,20 +22,18 @@ export function createMenu(film) {
       <button class="menu__text mono" type="button">read it as plain text →</button>
     </div>`);
   const list = panel.querySelector('.menu__list');
+  const textBtn = panel.querySelector('.menu__text');
   const ranges = Object.fromEntries(film.scenes.map((s) => [s.id, s.range]));
 
   for (const e of ENTRIES) {
     const r = ranges[e.id];
     const target = e.at ?? (r[0] + (r[1] - r[0]) * e.local);
     const li = el('li', '', `<button type="button"><span class="mono">${e.n}</span>${e.label}</button>`);
-    li.querySelector('button').addEventListener('click', () => { close(); go(target); });
+    li.querySelector('button').addEventListener('click', () => { close(); film.setText(false); go(target); });
     list.appendChild(li);
   }
-  panel.querySelector('.menu__text').addEventListener('click', () => {
-    close();
-    document.documentElement.classList.add('no-film');
-    scrollTo(0, 0);
-  });
+  // toggles: the same button takes the visitor back to the film
+  textBtn.addEventListener('click', () => { close(); film.setText(!film.text); });
 
   document.body.appendChild(panel);
   btn.setAttribute('aria-expanded', 'false');
@@ -44,6 +42,7 @@ export function createMenu(film) {
     film.lenis.scrollTo(target * film.maxScroll(), { duration: 1.6 });
   }
   function open() {
+    textBtn.textContent = film.text ? '← back to the film' : 'read it as plain text →';
     panel.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
     film.lenis.stop();

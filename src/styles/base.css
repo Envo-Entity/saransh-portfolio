@@ -108,7 +108,7 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
 }
 
 /* reduced motion / no-JS: show the text version instead of the film */
-html.no-film .stage, html.no-film .scroller { display: none; }
+html.no-film .stage, html.no-film .scroller, html.no-film .nav__crumb { display: none; }
 html.no-film body { background: var(--wall); }
 html.no-film .read {
   position: static; width: auto; height: auto; clip: auto; clip-path: none; white-space: normal;

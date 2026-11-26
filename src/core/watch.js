@@ -19,6 +19,7 @@ export function createWatch(film) {
 
   function play() {
     if (playing) return;
+    film.setText(false);                               // reading the text version: bring the film back
     if (film.progress > 0.998) film.jump(0);          // at the end: start over
     playing = true;
     startedAt = performance.now();

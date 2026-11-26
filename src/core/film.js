@@ -68,9 +68,11 @@ export function createFilm({ scenes, lengthVh = 12 }) {
 
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   let g = 0;
+  let textMode = false;   // plain-text version showing instead of the film (see setText)
 
   function frame(time) {
     lenis.raf(time * 1000);
+    if (textMode) return;   // Lenis still smooths the article's scroll; the film holds its place
     g = clamp(lenis.scroll / maxScroll());
 
     let current = null;
@@ -113,7 +115,22 @@ export function createFilm({ scenes, lengthVh = 12 }) {
     addEventListener('load', () => jump(v), { once: true });
   }
 
+  // Swap between the film and the plain-text article (#read). The page height changes
+  // both ways, so Lenis must re-measure before scrolling. Going back to the film returns
+  // to the moment the visitor left (g is frozen while textMode is on).
+  function setText(on) {
+    if (on === textMode) return;
+    textMode = on;
+    document.documentElement.classList.toggle('no-film', on);
+    if (on) {
+      lenis.resize();
+      lenis.scrollTo(0, { immediate: true, force: true });
+    } else {
+      jump(g);
+    }
+  }
+
   // index pill → simple jump menu across scenes (phase 3 will design it properly)
-  window.__film = { lenis, jump, maxScroll, get viewH() { return viewH; }, get progress() { return g; }, scenes: entries.map((e) => ({ id: e.mod.id, range: e.range })) };
+  window.__film = { lenis, jump, maxScroll, setText, get text() { return textMode; }, get viewH() { return viewH; }, get progress() { return g; }, scenes: entries.map((e) => ({ id: e.mod.id, range: e.range })) };
   return window.__film;
 }
