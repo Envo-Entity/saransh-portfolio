@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="cv-page">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV — Saransh Hasija</title>
+  <meta name="description" content="Saransh Hasija's CV. Founder of No Stress Agents and Envo Climate. He builds software products with a small team: product, design, sales and marketing. London · Dublin." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="CV — Saransh Hasija" />
+  <meta property="og:description" content="Founder. I build software products with a small team: product, design, sales and marketing." />
+  <!-- TODO: <link rel="canonical"> and og:url once the site's domain is confirmed. -->
+  <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
+  <script>
+    // Before first paint: decide whether the sheet will feed out of the printer (src/cv/print-in.js
+    // takes it from here). It feeds on the first visit in a tab and on a reload, never on back/forward,
+    // never with a #hash or reduced motion. ?print forces it, ?noprint turns it off.
+    (function () {
+      try {
+        var q = location.search, d = document.documentElement;
+        if (/[?&]noprint\b/.test(q)) return;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var type = nav ? nav.type : 'navigate';
+        var seen = false;
+        try { seen = sessionStorage.getItem('cv.printed') === '1'; } catch (e) { /* private mode */ }
+        var go = /[?&]print\b/.test(q) || (
+          !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
+          type !== 'back_forward' && (!seen || type === 'reload'));
+        if (go) {
+          d.classList.add('cv-feeding');
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        }
+      } catch (e) { /* the CV simply shows */ }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Saransh Hasija",
+    "jobTitle": "Founder",
+    "description": "Founder. Builds software products with a small team: product, design, sales and marketing.",
+    "homeLocation": [{ "@type": "Place", "name": "London" }, { "@type": "Place", "name": "Dublin" }],
+    "worksFor": [
+      { "@type": "Organization", "name": "No Stress Agents", "url": "https://nostressagents.com" },
+      { "@type": "Organization", "name": "Envo Climate Technologies Ltd", "url": "https://envo.club" }
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Trinity College Dublin" },
+      { "@type": "CollegeOrUniversity", "name": "Dublin City University" }
+    ],
+    "sameAs": ["https://www.linkedin.com/in/saransh-hasija-23011996/"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Fixed nav: shared across every page -->
+  <header class="nav" aria-label="Site">
+    <a class="nav__brand" href="/" aria-label="SARAN.sh, back to the film">
+      <img class="nav__icon" src="/assets/f-icons/crt-icon.webp" alt="" width="44" height="44" />
+      <span class="wordmark wordmark--sm">SARAN<i class="dot" aria-hidden="true"></i><em>sh</em></span>
+    </a>
+    <nav class="nav__right">
+      <span class="nav__crumb mono" data-crumb></span>
+      <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
+        <span class="sound__icon" aria-hidden="true"></span>
+      </button>
+      <button class="pill" type="button" data-index-btn>index <span class="pill__lines" aria-hidden="true"></span></button>
+    </nav>
+  </header>
+
+  <!-- The world: the film's green wall (fixed) and, at the very end, its sand floor -->
+  <div class="cv-wall" aria-hidden="true"></div>
+
+  <main class="cv-desk" id="cv">
+    <!-- The CV, printed on continuous dot-matrix paper. Plain semantic HTML: it reads, prints
+         and indexes without any JS. The paper, the printer and the print-in are decoration. -->
+    <article class="cv-sheet" aria-label="Curriculum vitae of Saransh Hasija">
+      <div class="cv-sheet__shadow" aria-hidden="true"></div>
+      <div class="cv-paper" aria-hidden="true"></div>
+
+      <div class="cv-print">
+        <header class="cv-head">
+          <p class="cv-meta mono"><span>$ cat cv.txt</span><span>updated dec 2026</span></p>
+          <h1 class="cv-name">Saransh Hasija<span class="cv-ball" aria-hidden="true"></span></h1>
+          <p class="cv-tagline">Founder. I build software products with a small team: product, design, sales and marketing.</p>
+          <div class="cv-head__foot">
+            <ul class="cv-contact mono" aria-label="Location and links">
+              <li>London · Dublin</li>
+              <li><a href="/">SARAN.sh</a></li>
+              <li><a href="https://www.linkedin.com/in/saransh-hasija-23011996/" target="_blank" rel="noopener"><span class="cv-screen-only">LinkedIn<span class="cv-out" aria-hidden="true">↗</span></span><span class="cv-print-only" hidden>linkedin.com/in/saransh-hasija-23011996</span></a></li>
+              <!-- TODO: email (not confirmed yet) -->
+              <!-- TODO: phone (not confirmed yet) -->
+              <!-- TODO: X handle (not confirmed yet) -->
+            </ul>
+            <a class="cv-pdf mono" href="/cv/saransh-hasija-cv.pdf" download data-pdf>
+              <span class="cv-pdf__arrow" aria-hidden="true">↓</span> download pdf
+            </a>
+          </div>
+        </header>
+
+        <section class="cv-sec" id="summary" aria-labelledby="h-summary" data-crumb="summary">
+          <h2 class="cv-h2" id="h-summary"><span class="cv-h2__n mono" aria-hidden="true">01</span>Summary</h2>
+          <p class="cv-summary">I trained a small team to build several products with me. I decide what we make and exactly what to research; they write the code. I own the product design, UX and taste, the market research, the customer conversations, the marketing and each product’s creative strategy.</p>
+        </section>
+
+        <section class="cv-sec" id="experience" aria-labelledby="h-experience" data-crumb="experience">
+          <h2 class="cv-h2" id="h-experience"><span class="cv-h2__n mono" aria-hidden="true">02</span>Experience</h2>
+          <ol class="cv-list">
+            <li class="cv-item cv-item--now">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Founder</span>, <a class="cv-org" href="https://nostressagents.com" target="_blank" rel="noopener">No Stress Agents</a></h3>
+                <p class="cv-when mono"><time datetime="2026-09">Sep 2026</time> – present</p>
+              </div>
+              <p class="cv-where mono">London <span class="cv-now">← now</span></p>
+              <p class="cv-desc">An agentic SDR for founders and small B2B teams. It finds decision-makers with real buying signals, writes in your voice and sends from your own mailbox. Launched on Product Hunt in November 2026.</p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Founder</span>, <a class="cv-org" href="https://envo.club" target="_blank" rel="noopener">Envo Climate Technologies Ltd</a></h3>
+                <p class="cv-when mono"><time datetime="2024-08">Aug 2024</time> – present</p>
+              </div>
+              <p class="cv-where mono">Dublin <span class="cv-aside">beVisioneers fellow</span></p>
+              <p class="cv-desc">Envo, a rewards app for climate action and ESG reporting. The company also builds Gud For Us and No Stress Agents.</p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Salesforce CRM &amp; Sales Excellence Manager</span>, <span class="cv-org">AbbVie</span></h3>
+                <p class="cv-when mono"><time datetime="2023-06">Jun 2023</time> – <time datetime="2024-05">May 2024</time></p>
+              </div>
+              <p class="cv-where mono">Contract</p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Inside Sales &amp; CRM Executive</span>, <span class="cv-org">Digitize New Media</span></h3>
+                <p class="cv-when mono"><time datetime="2019-12">Dec 2019</time> – <time datetime="2023-06">Jun 2023</time></p>
+              </div>
+              <p class="cv-where mono">Dublin</p>
+              <p class="cv-desc">Spotify and Channel 4 audio, video and display campaigns for Ireland and Northern Ireland.</p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Digital Research &amp; Strategy Associate</span>, <span class="cv-org">Verve The Live Agency</span></h3>
+                <p class="cv-when mono"><time datetime="2019-03">Mar</time> – <time datetime="2019-08">Aug 2019</time></p>
+              </div>
+              <p class="cv-where mono">Dublin</p>
+              <p class="cv-desc">Content plans and strategies for the agency and its clients.</p>
+            </li>
+            <li class="cv-item">
+              <!-- TODO: role title, company name and dates for the Dubai e-commerce startup (before Dublin; not confirmed yet) -->
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">E-commerce startup</span></h3>
+              </div>
+              <p class="cv-where mono">Dubai <span class="cv-aside">before Dublin</span></p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Co-founder</span>, <span class="cv-org">Witty Vogue</span></h3>
+                <p class="cv-when mono"><time datetime="2014">2014</time></p>
+              </div>
+              <p class="cv-where mono">Indore <span class="cv-aside">my first company, at 18</span></p>
+              <p class="cv-desc">Witty apparel and accessories: “wear your wits”. 500+ sold in the first 7 months.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="cv-sec" id="products" aria-labelledby="h-products" data-crumb="products">
+          <h2 class="cv-h2" id="h-products"><span class="cv-h2__n mono" aria-hidden="true">03</span>Products</h2>
+          <ul class="cv-products">
+            <li class="cv-product">
+              <span class="cv-iconwrap"><img class="cv-icon" src="/assets/logos/ns.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+              <div>
+                <h3 class="cv-product__name"><a href="https://nostressagents.com" target="_blank" rel="noopener">No Stress Agents</a></h3>
+                <p class="cv-product__url mono">nostressagents.com</p>
+                <p class="cv-product__line">An agentic SDR that writes in your voice. <span class="cv-aside">“Cold outreach, done before your coffee’s cold.”</span></p>
+              </div>
+            </li>
+            <li class="cv-product">
+              <span class="cv-iconwrap"><img class="cv-icon" src="/assets/logos/gud.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+              <div>
+                <h3 class="cv-product__name"><a href="https://gudforus.com" target="_blank" rel="noopener">Gud For Us</a></h3>
+                <p class="cv-product__url mono">gudforus.com</p>
+                <p class="cv-product__line">Scan a food or cosmetic label, get a health score. <span class="cv-aside">Idea to App Store in about two months.</span></p>
+              </div>
+            </li>
+            <li class="cv-product">
+              <span class="cv-iconwrap"><img class="cv-icon" src="/assets/logos/envo.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+              <div>
+                <h3 class="cv-product__name"><a href="https://envo.club" target="_blank" rel="noopener">Envo</a></h3>
+                <p class="cv-product__url mono">envo.club</p>
+                <p class="cv-product__line">Climate action, rewarded. <span class="cv-aside">“We’re not here to save the planet.”</span></p>
+              </div>
+            </li>
+            <li class="cv-product">
+              <span class="cv-iconwrap"><img class="cv-icon" src="/assets/logos/dyuknow.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
+              <div>
+                <h3 class="cv-product__name"><a href="https://dyuknow.com" target="_blank" rel="noopener">Dyuknow</a></h3>
+                <p class="cv-product__url mono">dyuknow.com</p>
+                <p class="cv-product__line">Uber for hospitality staffing.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-sec" id="education" aria-labelledby="h-education" data-crumb="education">
+          <h2 class="cv-h2" id="h-education"><span class="cv-h2__n mono" aria-hidden="true">04</span>Education</h2>
+          <ol class="cv-list">
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Trinity College Dublin</span></h3>
+                <p class="cv-when mono"><time datetime="2022">2022</time> – <time datetime="2023">2023</time></p>
+              </div>
+              <p class="cv-desc">Postgraduate Degree in Climate Entrepreneurship</p>
+            </li>
+            <li class="cv-item">
+              <div class="cv-item__top">
+                <h3 class="cv-item__title"><span class="cv-role">Dublin City University</span></h3>
+                <p class="cv-when mono"><time datetime="2018">2018</time> – <time datetime="2019">2019</time></p>
+              </div>
+              <p class="cv-desc">MSc Digital Marketing. Marketing lead, AIESEC society. <span class="cv-aside">Also: the kayaking club.</span></p>
+            </li>
+            <!-- TODO: BBA, Indore (institution and years not confirmed yet) -->
+          </ol>
+        </section>
+
+        <section class="cv-sec" id="certifications" aria-labelledby="h-certifications" data-crumb="certifications">
+          <h2 class="cv-h2" id="h-certifications"><span class="cv-h2__n mono" aria-hidden="true">05</span>Certifications</h2>
+          <ul class="cv-rows">
+            <li class="cv-row"><span>Salesforce Sales Cloud</span><span class="cv-when mono"><time datetime="2020">2020</time></span></li>
+            <li class="cv-row"><span>HubSpot Inbound Marketing</span><span class="cv-when mono"><time datetime="2019">2019</time></span></li>
+            <!-- TODO: 4 more certifications are on LinkedIn (names and years not confirmed yet) -->
+          </ul>
+        </section>
+
+        <section class="cv-sec" id="press" aria-labelledby="h-press" data-crumb="press">
+          <h2 class="cv-h2" id="h-press"><span class="cv-h2__n mono" aria-hidden="true">06</span>Fellowships, launches &amp; press</h2>
+          <ul class="cv-rows">
+            <!-- TODO: the year of the beVisioneers fellowship (not confirmed yet): it goes in the empty date below -->
+            <li class="cv-row"><span><a href="https://bevisioneers.world/profile/saransh-hasija" target="_blank" rel="noopener">beVisioneers: The Mercedes-Benz Fellowship</a></span><span class="cv-when mono"></span></li>
+            <li class="cv-row"><span><a href="https://www.founderslive.com/the-feed-container/conversations-sustainability-starts-with-you-me-and-our-company-saransh-hasija-envo" target="_blank" rel="noopener">Founders Live Podcast, episode 254</a></span><span class="cv-when mono"><time datetime="2024-08">Aug 2024</time></span></li>
+            <li class="cv-row"><span><a href="https://www.producthunt.com/products/no-stress-agents" target="_blank" rel="noopener">No Stress Agents on Product Hunt</a></span><span class="cv-when mono"><time datetime="2026-11">Nov 2026</time></span></li>
+          </ul>
+        </section>
+
+        <section class="cv-sec" id="skills" aria-labelledby="h-skills" data-crumb="skills">
+          <h2 class="cv-h2" id="h-skills"><span class="cv-h2__n mono" aria-hidden="true">07</span>Skills</h2>
+          <ul class="cv-skills">
+            <li>Product design &amp; UX</li>
+            <li>Sales &amp; outbound</li>
+            <li>Marketing &amp; creative strategy</li>
+            <li>Customer research</li>
+            <li>Building with a small team</li>
+            <li>Salesforce CRM</li>
+          </ul>
+          <p class="cv-try"><a href="/skills/">→ try them</a></p>
+        </section>
+
+        <footer class="cv-end">
+          <p class="cv-eof mono">-- end of cv.txt --</p>
+          <p class="cv-tear"><a href="/cv/saransh-hasija-cv.pdf" download data-pdf><svg class="cv-tear__cut" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 21 18M8.6 16.4 21 6"/></g></svg> <span class="cv-aside">tear off a copy</span> <span class="mono">(pdf)</span></a></p>
+        </footer>
+      </div>
+    </article>
+
+    <!-- The printer. Two layers so the paper can run between them: the lid behind the paper,
+         the body in front. The CSS fallback is drawn here; src/cv/printer.js swaps in the painted
+         printer (h-cv/printer) when the asset manifest has it. Geometry: "PRINTER GEOMETRY" in src/cv/cv.css. -->
+    <div class="cv-printer cv-printer--front" aria-hidden="true" data-printer>
+      <div class="cv-printer__art">
+        <div class="pr-deck"></div>
+        <div class="pr-tearbar"></div>
+        <div class="pr-tractor pr-tractor--l"></div>
+        <div class="pr-tractor pr-tractor--r"></div>
+        <div class="pr-body">
+          <div class="pr-seam"></div>
+          <div class="pr-vents"></div>
+          <div class="pr-panel"><i></i><i></i><i></i><b class="pr-led"></b></div>
+        </div>
+        <div class="pr-feet"></div>
+      </div>
+      <div class="cv-printer__slot" data-slot></div>
+      <div class="cv-printer__head" data-head><i></i></div>
+    </div>
+    <div class="cv-printer cv-printer--back" aria-hidden="true" data-printer-back>
+      <div class="cv-printer__art">
+        <div class="pr-wallshadow"></div>
+        <div class="pr-lid"></div>
+        <div class="pr-platen"></div>
+        <div class="pr-knob"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cv-floor">
+    <nav class="cv-floor__nav mono" aria-label="More">
+      <a href="/">← back to the film</a>
+      <a href="/skills/">try the skills →</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="/src/cv/main.js"></script>
+</body>
+</html>

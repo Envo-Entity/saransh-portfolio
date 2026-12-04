@@ -1,0 +1,356 @@
+/* Station 06: taste. All selectors start with .scene--taste
+   Sizes and positions come from 6-taste.js layout() in px; this file is materials and type. */
+
+/* ---------- the brass peg ---------- */
+.scene--taste .tt-plate,
+.scene--taste .tt-knob {
+  position: absolute; border-radius: 50%;
+  will-change: transform; transform: scale(0);
+}
+.scene--taste .tt-plate {          /* rosette screwed to the wall, behind the hook */
+  background:
+    radial-gradient(circle at 50% 50%, rgb(60 40 10 / .35) 0 18%, rgb(60 40 10 / 0) 26%),
+    radial-gradient(circle at 36% 30%, #efd592, #ba8c3d 52%, #7a581f 100%);
+  box-shadow:
+    calc(var(--u) * .42) calc(var(--u) * .5) calc(var(--u) * .7) rgb(4 22 16 / .45),
+    inset 0 0 0 1px rgb(60 40 10 / .35),
+    inset 0 -2px 3px rgb(60 40 10 / .3);
+}
+.scene--taste .tt-knob {           /* the peg's end, in front of the hook */
+  background: radial-gradient(circle at 34% 28%, #fdf0c4, #d6aa55 44%, #8c6526 100%);
+  box-shadow:
+    calc(var(--u) * .32) calc(var(--u) * .42) calc(var(--u) * .45) rgb(4 22 16 / .5),
+    inset 0 0 0 1px rgb(60 40 10 / .3);
+}
+
+/* ---------- the hanging rig: a 0×0 box at the peg, rotated about it ---------- */
+.scene--taste .tt-rig {
+  position: absolute; width: 0; height: 0; z-index: 2;
+  transform-origin: 0 0; will-change: transform;
+}
+.scene--taste .tt-shadow {
+  position: absolute; max-width: none;
+  filter: brightness(0) blur(var(--sb, 14px));
+  opacity: .34;
+}
+.scene--taste .tt-tee {
+  position: absolute; isolation: isolate;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.scene--taste .tt-tee__img,
+.scene--taste .tt-sheen {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+}
+.scene--taste .tt-cloth {
+  position: absolute; inset: 0; isolation: isolate;
+  -webkit-mask: var(--tee) 0 0 / 100% 100% no-repeat;
+  mask: var(--tee) 0 0 / 100% 100% no-repeat;
+}
+/* the shirt colour: multiply, masked to the fabric only (the hanger stays oak and brass) */
+.scene--taste .tt-tint,
+.scene--taste .tt-sheen {
+  display: none;
+  -webkit-mask: var(--fab) 0 0 / 100% 100% no-repeat;
+  mask: var(--fab) 0 0 / 100% 100% no-repeat;
+}
+.scene--taste .tt-tee.has-fab .tt-tint,
+.scene--taste .tt-tee.has-fab .tt-sheen { display: block; }
+.scene--taste .tt-tint {
+  position: absolute; inset: 0;
+  mix-blend-mode: multiply; opacity: 0;
+}
+/* a charcoal tee would go flat under multiply: lift the folds back with a contrasty screen */
+.scene--taste .tt-sheen {
+  mix-blend-mode: screen; opacity: 0;
+  filter: grayscale(1) brightness(.58) contrast(4);
+}
+
+/* ---------- the print on the chest ---------- */
+.scene--taste .tt-box { position: absolute; }
+.scene--taste .tt-win { position: absolute; overflow: hidden; will-change: transform; }
+.scene--taste .tt-in {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  will-change: transform;
+}
+.scene--taste .tt-lines {
+  margin: 0; text-align: center; white-space: nowrap;
+  color: var(--inkc, var(--ink));
+  transition: color .35s var(--ease-out);
+}
+.scene--taste .tt-lines span { display: block; }
+.scene--taste .tt-f--grot { font-family: var(--f-grot); font-weight: 800; font-style: normal; letter-spacing: -0.035em; line-height: .9; }
+.scene--taste .tt-f--serif { font-family: var(--f-serif); font-weight: 400; font-style: italic; letter-spacing: 0; line-height: .92; }
+.scene--taste .tt-f--mono { font-family: var(--f-mono); font-weight: 500; font-style: normal; letter-spacing: -0.02em; line-height: 1.12; }
+
+/* the design before it's printed: crisp, floating a little off the fabric */
+.scene--taste .tt-ghost .tt-lines {
+  transform: translate(calc(var(--u) * -.14), calc(var(--u) * -.26));
+  filter: drop-shadow(calc(var(--u) * .2) calc(var(--u) * .34) calc(var(--u) * .22) rgb(0 0 0 / .2));
+}
+/* printed: in the fabric, with an ink texture */
+.scene--taste .tt-ink { mix-blend-mode: multiply; }
+.scene--taste .tt-tee.is-opaque .tt-ink { mix-blend-mode: normal; opacity: .95; }
+.scene--taste .tt-ink .tt-lines {
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.65 0 0 0 1.88'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  -webkit-mask: var(--grain) 0 0 / 90px 90px repeat;
+  mask: var(--grain) 0 0 / 90px 90px repeat;
+}
+
+/* layout marks around the print box (gone once it's printed) */
+.scene--taste .tt-marks { position: absolute; pointer-events: none; --mc: rgb(27 29 28 / .42); }
+.scene--taste .tt-tee.is-dark .tt-marks { --mc: rgb(244 236 221 / .5); }
+.scene--taste .tt-marks i {
+  position: absolute; width: var(--m, 8px); height: var(--m, 8px);
+  border: 0 solid var(--mc);
+}
+.scene--taste .tt-marks i:nth-child(1) { left: -5px; top: -5px; border-left-width: 1.5px; border-top-width: 1.5px; }
+.scene--taste .tt-marks i:nth-child(2) { right: -5px; top: -5px; border-right-width: 1.5px; border-top-width: 1.5px; }
+.scene--taste .tt-marks i:nth-child(3) { left: -5px; bottom: -5px; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.scene--taste .tt-marks i:nth-child(4) { right: -5px; bottom: -5px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+
+/* ---------- the squeegee: oak handle, rubber blade, a bead of ink ahead of the blade ---------- */
+.scene--taste .tt-sq {
+  position: absolute; opacity: 0; z-index: 2;
+  will-change: transform, opacity;
+  filter: drop-shadow(calc(var(--u) * .25) calc(var(--u) * .45) calc(var(--u) * .35) rgb(0 0 0 / .32));
+}
+.scene--taste .tt-sq i { position: absolute; display: block; }
+.scene--taste .tt-sq__handle {
+  left: 7%; right: 7%; top: 0; height: 62%;
+  border-radius: 40% 40% 3px 3px / 70% 70% 3px 3px;
+  background:
+    repeating-linear-gradient(92deg, rgb(120 70 30 / 0) 0 9px, rgb(120 70 30 / .12) 10px 11px, rgb(120 70 30 / 0) 12px 23px),
+    linear-gradient(180deg, #e8c895, #c99a5f 52%, #a3713f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -2px 3px rgb(70 40 15 / .3);
+}
+.scene--taste .tt-sq__blade {
+  left: 0; right: 0; top: 56%; height: 32%;
+  border-radius: 2px 2px 3px 3px;
+  background: linear-gradient(180deg, #4a4d4b, var(--ink) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+.scene--taste .tt-sq__bead {
+  left: 4%; right: 4%; top: 86%; height: 24%;
+  border-radius: 0 0 999px 999px / 0 0 100% 100%;
+  background: var(--inkc, var(--ink));
+  transform-origin: 50% 0;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / .25);
+}
+
+/* ---------- the swing tag ---------- */
+.scene--taste .tt-tag {
+  position: absolute; z-index: 3;
+  transform-origin: 50% 0; opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(calc(var(--u) * .25) calc(var(--u) * .35) calc(var(--u) * .3) rgb(0 0 0 / .3));
+  pointer-events: none;
+}
+.scene--taste .tt-tag__str {
+  display: block; width: 1px; height: var(--str, 14px); margin: 0 auto;
+  background: rgb(36 30 22 / .6);
+}
+.scene--taste .tt-tag__card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--tw) * .26) calc(var(--tw) * .04) calc(var(--tw) * .14);
+  background: var(--cream); color: var(--ink);
+  clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+}
+.scene--taste .tt-tag__card::before {   /* punched hole with a brass eyelet */
+  content: ''; position: absolute; left: 50%; top: calc(var(--tw) * .07);
+  width: calc(var(--tw) * .11); height: calc(var(--tw) * .11); transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(15 90 69 / .9) 0 38%, #b88b3a 42% 70%, #7b5a21 74%);
+}
+.scene--taste .tt-tag__n {
+  font: 800 calc(var(--tw) * .22) / 1 var(--f-grot); letter-spacing: -0.035em;
+  padding-bottom: calc(var(--tw) * .07); margin-bottom: calc(var(--tw) * .06);
+  border-bottom: 1px solid rgb(27 29 28 / .25); width: 78%;
+}
+.scene--taste .tt-tag__l {
+  display: block;
+  font: 400 var(--tfs, max(11px, calc(var(--tw) * .118))) / 1.3 var(--f-mono);
+  letter-spacing: -0.03em; white-space: nowrap; color: rgb(27 29 28 / .8);
+}
+/* small phones: the same tag, tighter (the shirt is only ~100px wide there) */
+.scene--taste .tt-tag.is-compact .tt-tag__card { padding: calc(var(--tw) * .22) calc(var(--tw) * .04) calc(var(--tw) * .1); }
+.scene--taste .tt-tag.is-compact .tt-tag__n { padding-bottom: calc(var(--tw) * .05); margin-bottom: calc(var(--tw) * .05); }
+.scene--taste .tt-tag.is-compact .tt-tag__l { line-height: 1.2; }
+
+/* ---------- '…no.' ---------- */
+.scene--taste .tt-note {
+  position: absolute; z-index: 6; max-width: var(--nmax, 220px);
+  transform-origin: 18% 85%; visibility: hidden; opacity: 0;
+  will-change: transform, opacity;
+  padding: calc(var(--u) * 1.05) calc(var(--u) * 1.1) calc(var(--u) * .75);
+  background: var(--cream); color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 1px 2px 0 rgb(0 0 0 / .06), calc(var(--u) * .5) calc(var(--u) * .7) calc(var(--u) * 1.3) rgb(4 22 16 / .35);
+  pointer-events: none;
+}
+.scene--taste .tt-note::before {        /* a brass pin */
+  content: ''; position: absolute; left: 50%; top: calc(var(--u) * .3);
+  width: max(7px, calc(var(--u) * .62)); aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fdf0c4, #d6aa55 46%, #8c6526);
+  box-shadow: 1px 2px 2px rgb(0 0 0 / .3);
+}
+.scene--taste .tt-note__no {
+  margin: 0;
+  font: italic 400 calc(var(--u) * 4) / 1 var(--f-serif);
+  color: var(--ink);
+}
+.scene--taste .tt-note__sub {
+  margin: calc(var(--u) * .35) 0 0; white-space: nowrap;
+  font: 400 max(11px, calc(var(--u) * .95)) / 1.35 var(--f-mono);
+  color: rgb(27 29 28 / .72);
+}
+
+/* ---------- the palette ---------- */
+.scene--taste .tt-g {
+  position: absolute; z-index: 4;
+  opacity: 0; visibility: hidden;
+  will-change: transform, opacity;
+}
+.scene--taste .tt-g [hidden] { display: none !important; }
+.scene--taste .tt-g__label {
+  margin: 0; height: var(--lab, 18px);
+  font: 500 max(11px, calc(var(--u) * 1.02)) / 1 var(--f-mono);
+  letter-spacing: .02em; color: var(--mint);
+}
+/* the '> ' is drawn, not read (alt text ''); the first line is the fallback where that's unsupported */
+.scene--taste .tt-g__label::before { content: '> '; content: '> ' / ''; color: var(--orange); }
+.scene--taste .tt-g__row { display: flex; align-items: center; gap: var(--gap, 4px); }
+.scene--taste .tt-g--type .tt-g__row { gap: max(6px, calc(var(--u) * .55)); }
+.scene--taste .tt-g--go .tt-g__row { gap: max(12px, calc(var(--u) * 1.2)); }
+
+.scene--taste .tt-chip { display: inline-flex; align-items: center; justify-content: center; min-width: max(52px, calc(var(--u) * 4.6)); }
+.scene--taste .tt-chip__aa { font-size: 1.22em; line-height: 1; }
+
+/* swatches: tiny tees on tiny hangers along a brass rail, and ink tins on an oak shelf */
+.scene--taste .tt-sw {
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative;
+  width: var(--sw, 44px); height: var(--sw, 44px);
+  display: grid; place-items: center; border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .24s var(--ease-out);
+}
+.scene--taste .tt-sw:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.scene--taste .tt-sw::after {             /* the chosen one: a short orange mark */
+  content: ''; position: absolute; left: 50%; bottom: 0;
+  width: 16px; height: 3px; margin-left: -8px; border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0); transition: transform .28s var(--ease-out);
+}
+.scene--taste .tt-sw[aria-pressed="true"]::after { transform: scaleX(1); }
+
+/* the mini tees hang on the rail by their hooks: they swing about the hook, never lift off */
+.scene--taste .tt-sw--tee {
+  transform-origin: 50% 11.6%;
+  filter: drop-shadow(0 0 .6px rgb(0 0 0 / .45)) drop-shadow(0 2px 2px rgb(0 0 0 / .28));
+}
+.scene--taste .tt-sw--tee[aria-pressed="true"] { transform: scale(1.08); }
+@keyframes tt-mini-swing {
+  0% { rotate: 0deg; } 22% { rotate: -9deg; } 48% { rotate: 6deg; } 72% { rotate: -3deg; } 100% { rotate: 0deg; }
+}
+@media (hover: hover) {
+  .scene--taste .tt-sw--tee:hover { animation: tt-mini-swing .9s var(--ease-out); }
+  .scene--taste .tt-sw--ink:hover { transform: translateY(-2px); }
+}
+.scene--taste .tt-mini {
+  position: relative; z-index: 1;
+  display: block; height: calc(var(--sw, 44px) * .78); aspect-ratio: 1013 / 1425;
+  background: var(--c);
+  -webkit-mask: var(--tee) center / contain no-repeat;
+  mask: var(--tee) center / contain no-repeat;
+}
+.scene--taste .tt-g--tee .tt-g__row,
+.scene--taste .tt-g--ink .tt-g__row { position: relative; }
+.scene--taste .tt-g--tee .tt-g__row::before {   /* the rail: a brass rod through the hooks */
+  content: ''; position: absolute;
+  left: calc(var(--gap, 4px) * -1 - 5px); right: calc(var(--gap, 4px) * -1 - 5px);
+  top: calc(var(--sw, 44px) * .116); height: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, #f6e3a8, #c99b48 55%, #7a581f);
+  box-shadow: calc(var(--u) * .25) calc(var(--u) * .38) calc(var(--u) * .4) rgb(4 22 16 / .45);
+}
+.scene--taste .tt-g--tee .tt-g__row::after {    /* its two brass wall mounts */
+  content: ''; position: absolute;
+  left: calc(var(--gap, 4px) * -1 - 11px); right: calc(var(--gap, 4px) * -1 - 11px);
+  top: calc(var(--sw, 44px) * .116 - 3.5px); height: 10px;
+  background:
+    radial-gradient(circle at 38% 34%, #fdf0c4, #c99b48 46%, #7a581f 70%, rgb(122 88 31 / 0) 72%) left / 10px 10px no-repeat,
+    radial-gradient(circle at 38% 34%, #fdf0c4, #c99b48 46%, #7a581f 70%, rgb(122 88 31 / 0) 72%) right / 10px 10px no-repeat;
+  filter: drop-shadow(calc(var(--u) * .2) calc(var(--u) * .3) calc(var(--u) * .25) rgb(4 22 16 / .5));
+}
+
+/* ink tins, standing, seen a little from above: a tin body, a label band in the ink's colour,
+   and the open top with the ink in it */
+.scene--taste .tt-sw--ink { place-items: end center; padding-bottom: 2px; }
+.scene--taste .tt-sw--ink[aria-pressed="true"] { transform: translateY(-4px); }
+.scene--taste .tt-tin {
+  position: relative; z-index: 1; display: block;
+  width: calc(var(--sw, 44px) * .66); height: calc(var(--sw, 44px) * .48);
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--sw, 44px) * .085) calc(var(--sw, 44px) * .085);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .3), rgb(255 255 255 / .4) 26%, rgb(255 255 255 / 0) 50%, rgb(0 0 0 / .32)),
+    linear-gradient(180deg, #ece8e0, #b9b3a7);
+  box-shadow: 0 2px 2px rgb(30 18 6 / .35);
+}
+.scene--taste .tt-tin::after {     /* label band */
+  content: ''; position: absolute; left: 0; right: 0; top: 30%; height: 44%;
+  border-radius: 0 0 50% 50% / 0 0 22% 22%;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .3), rgb(255 255 255 / .22) 26%, rgb(255 255 255 / 0) 50%, rgb(0 0 0 / .32)),
+    var(--c);
+  box-shadow: inset 0 1px 0 rgb(0 0 0 / .12);
+}
+.scene--taste .tt-tin::before {    /* the open top: a tin rim around the ink */
+  content: ''; position: absolute; left: 0; right: 0;
+  top: calc(var(--sw, 44px) * -.09); height: calc(var(--sw, 44px) * .18);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 42% 40%, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 30%),
+    radial-gradient(ellipse closest-side, var(--c) 0 74%, rgb(0 0 0 / .4) 80%, #f3f0e9 86%, #a9a398 100%);
+}
+/* desktop: the tins stand on a slim oak shelf with its wall shadow; the chosen tin's mark
+   sits on the shelf's front edge */
+.scene--taste .tt-g--ink .tt-g__row::before {
+  content: ''; position: absolute;
+  left: calc(var(--gap, 4px) * -1 - 7px); right: calc(var(--gap, 4px) * -1 - 7px);
+  top: calc(100% - 5px); height: calc(var(--shelf, 13px) + 2px);
+  border-radius: 2px 2px 3px 3px;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0) 0 5px, rgb(70 40 15 / .45) 5px 6px, rgb(0 0 0 / 0) 6px),
+    repeating-linear-gradient(90deg, rgb(120 70 30 / 0) 0 13px, rgb(120 70 30 / .12) 14px 15px, rgb(120 70 30 / 0) 16px 31px),
+    linear-gradient(180deg, #f0d9ad 0, #ddb985 5px, #c4925a 6px, #9d6c3b 100%);
+  box-shadow:
+    calc(var(--u) * .3) calc(var(--u) * .6) calc(var(--u) * .9) rgb(4 22 16 / .5),
+    inset 0 -1px 0 rgb(60 35 12 / .35);
+}
+.scene--taste .tt-g--ink .tt-sw::after { bottom: calc(var(--shelf, 13px) * -.55); }
+.scene--taste .tt-g--ink .tt-sw[aria-pressed="true"]::after { transform: translateY(4px) scaleX(1); }
+
+/* screen-reader status */
+.scene--taste .tt-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: 0;
+}
+
+/* ---------- phone: a centred stack under the shirt (no visible group labels) */
+.scene--taste.tt--mob .tt-g__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+/* phone: the tins stand on the sand floor (no shelf), each with a contact shadow */
+.scene--taste.tt--mob .tt-g--ink .tt-g__row::before { content: none; }
+.scene--taste.tt--mob .tt-sw--ink { padding-bottom: 9px; }
+.scene--taste.tt--mob .tt-tin { box-shadow: 0 3px 4px -1px rgb(60 40 15 / .45); }
+.scene--taste.tt--mob .tt-g--ink .tt-sw::after { bottom: 0; }
+.scene--taste.tt--mob .tt-g--ink .tt-sw[aria-pressed="true"]::after { transform: translateY(4px) scaleX(1); }
+.scene--taste.tt--mob .tt-note__no { font-size: 30px; }
+.scene--taste.tt--mob .tt-note { padding: 14px 12px 8px; }
+.scene--taste.tt--mob .tt-note::before { top: 4px; }
+/* small phones: a smaller note fits between the print and the first palette row */
+.scene--taste.tt--mob .tt-note.is-compact { padding: 11px 10px 6px; }
+.scene--taste.tt--mob .tt-note.is-compact .tt-note__no { font-size: 24px; }
+.scene--taste.tt--mob .tt-note.is-compact::before { top: 3px; width: 6px; }

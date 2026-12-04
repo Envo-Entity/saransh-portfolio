@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="skills">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skills — SARAN.sh</title>
+  <meta name="description" content="What Saransh Hasija is good at, as six small toys you can play with: selling, finding the signal, shipping with a team, marketing, talking to users and taste." />
+  <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
+</head>
+<body>
+  <!-- Fixed nav: shared across every page -->
+  <header class="nav" aria-label="Site">
+    <a class="nav__brand" href="/" aria-label="SARAN.sh, back to the film">
+      <img class="nav__icon" src="/assets/f-icons/crt-icon.webp" alt="" width="44" height="44" />
+      <span class="wordmark wordmark--sm">SARAN<i class="dot" aria-hidden="true"></i><em>sh</em></span>
+    </a>
+    <nav class="nav__right">
+      <span class="nav__crumb mono" data-crumb></span>
+      <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
+        <span class="sound__icon" aria-hidden="true"></span>
+      </button>
+      <button class="watch" type="button" data-watch-btn aria-pressed="false" aria-label="Watch: auto-play the workshop">
+        <span class="watch__icon" aria-hidden="true"></span><span data-watch-label>watch</span>
+      </button>
+      <button class="pill" type="button" data-index-btn>index <span class="pill__lines" aria-hidden="true"></span></button>
+    </nav>
+  </header>
+
+  <!-- The workshop: a fixed stage. Each skill is a station (a scene layer) inside it.
+       Stations that aren't on screen are inert, so keyboard focus only reaches the live toy. -->
+  <div class="stage">
+    <div class="backdrop" aria-hidden="true">
+      <div class="backdrop__wall"></div>
+      <div class="backdrop__floor"></div>
+    </div>
+    <div class="scenes" data-scenes></div>
+    <div class="grain" aria-hidden="true"></div>
+  </div>
+
+  <!-- Scroll length. The core sets its height. -->
+  <div class="scroller" data-scroller id="top"></div>
+
+  <!-- Plain-text version: screen readers, no-JS, reduced motion -->
+  <article id="read" class="read">
+    <h1>Skills</h1>
+    <p>What I'm good at. I run a small team: I decide what we make and exactly what to research, and they write the code. I do the product design and UX, make it tasteful, scan the market, talk to customers, run the marketing and set the creative strategy for each product.</p>
+    <h2>01 · Selling</h2>
+    <p>Five years on the phones, so I know a good call when I hear one. I sold Spotify and Channel 4 audio, video and display ads for Ireland and Northern Ireland, then ran Salesforce CRM and sales excellence at AbbVie. A good call is mostly good questions: never pitch at an objection, ask about it.</p>
+    <h2>02 · Finding the signal</h2>
+    <p>Most leads are noise, so we built an agent that only listens for the signal. <a href="https://nostressagents.com">No Stress Agents</a> is an agentic SDR: it finds people with a real buying signal (a new funding round, a team that's hiring SDRs, a CRM switch), writes the email in your voice and sends it from your own mailbox. Launched November 2026.</p>
+    <h2>03 · Shipping with a team</h2>
+    <p>I write the brief: exactly what to make and exactly what to research. The team I trained writes the code. <a href="https://gudforus.com">Gud For Us</a> went from idea to the App Store in about two months, then from version 0.0.9 to 0.0.25: free scans and promo codes, a new homepage, password reset, and a refreshed look with a blueberry mascot.</p>
+    <h2>04 · Marketing</h2>
+    <p>Every product needs a voice, and I spent years selling airtime: an MSc in Digital Marketing at DCU, then Spotify and Channel 4 audio ads. Every product I make gets its own voice and creative strategy. No Stress Agents: "cold outreach, done before your coffee's cold." Envo: "We're not here to save the planet."</p>
+    <h2>05 · Talking to users</h2>
+    <p>Talking to users before a line of code. The real problem is usually three questions deep: ask open questions, don't pitch. No Stress Agents started with me prospecting by hand.</p>
+    <h2>06 · Taste</h2>
+    <p>Good taste really matters to me. It started with t-shirts that had jokes on them: Witty Vogue, Indore, 2014, with 500+ sold in the first seven months. "Wear your wits."</p>
+    <p><a href="/cv/">Read the CV</a> · <a href="/">Watch the film</a></p>
+  </article>
+
+  <script type="module" src="/src/skills/main.js"></script>
+</body>
+</html>

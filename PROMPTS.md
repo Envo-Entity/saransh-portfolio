@@ -1,6 +1,6 @@
-# Batch image prompts (B to F)
+# Batch image prompts (B to F, H, I)
 
-Paste each block into ChatGPT as its own message, and attach the finished hero image (A1) to each one. Save every result under `assets/`, using the file names in [PLAN.md](PLAN.md).
+Paste each block into ChatGPT as its own message, and attach the finished hero image (A1, `assets/a-people/hero.png`) to each one. Save every result under `assets/`, using the file names in [PLAN.md](PLAN.md) for B to F and the tables in each batch for H and I.
 
 If a background comes back as a fake checkerboard or white instead of truly transparent, remove it (for example with remove.bg). The gears (D2, D3) and the crank (D4) must be perfectly round, face the camera flat, and be centred; if one comes back tilted, regenerate it with "perfectly flat, top-down, orthographic".
 
@@ -104,4 +104,65 @@ Generate one image.
 - No text, no letters, no logos, no watermark.
 
 1. Tiny CRT icon. A small, cute beige vintage CRT computer monitor, chunky and toy-like, front three-quarter view, with a single orange blinking-cursor glow on its otherwise dark, empty screen. It will be used very small, so keep the shapes bold and simple.
+```
+
+## H: CV page → `assets/h-cv/`
+
+| ID | Save as |
+|---|---|
+| H1 | `h-cv/printer.png` |
+
+```text
+Generate one image.
+
+- Reference: match the lighting, colour grading and painterly finish of the attached image exactly. Use it for style only; do not include the person.
+- Style: hyperreal editorial still life, like a painted photograph: crisp photographic detail with a soft oil-painting finish. Soft, even studio key light from the upper left with gentle fill, no harsh highlights. Matte surfaces, slightly muted warm colour grading, very fine film grain. 85mm lens, minimal perspective distortion.
+- Size: landscape 1536x1024.
+- Background: fully transparent PNG (alpha channel), clean edges, no cast shadow, no floor, no backdrop.
+- No text, no letters, no numbers, no logos, no watermark anywhere.
+
+1. Dot-matrix printer. A beige early-1990s dot-matrix printer in the same aged beige plastic as a vintage CRT computer: a wide, low, boxy body; along the top at the back, a long horizontal paper slot with a sprocket tractor wheel at each end (small pins on a rubber belt); a smoked-brown translucent dust lid tilted open behind the slot; on the front right, a small row of three round grey buttons and one tiny glowing orange indicator light. The paper slot is EMPTY: no paper anywhere. Straight front view, very slightly from above, minimal perspective, so the paper slot runs perfectly horizontal. Whole printer visible, a few tiny scuffs.
+```
+
+## I: Skills page → `assets/i-skills/`
+
+| ID | Save as | Used in |
+|---|---|---|
+| I1 | `i-skills/phone-base.png` | Make the call |
+| I2 | `i-skills/phone-receiver.png` | Make the call |
+| I3 | `i-skills/magnet.png` | Find the signal |
+| I4 | `i-skills/smartphone.png` | Ship it |
+| I5 | `i-skills/radio.png` | Tune in |
+| I6 | `i-skills/radio-knob.png` | Tune in |
+| I7 | `i-skills/mugs.png` | Ask why |
+| I8 | `i-skills/tshirt-hanger.png` | Wear your wits |
+
+I1 and I2 must match: same angle, same lighting, same scale, because the receiver is lifted off the base in code. Generate them in the same chat, one after the other. If the smartphone (I4) or the knob (I6) comes back tilted, regenerate it with "perfectly flat, front-on, orthographic".
+
+```text
+Generate a separate image for each numbered prompt below.
+
+SHARED FOR ALL IMAGES IN THIS BATCH
+- Reference: match the lighting, colour grading and painterly finish of the attached image exactly. Use it for style only; do not include the person.
+- Style: hyperreal editorial still life, like a painted photograph: crisp photographic detail with a soft oil-painting finish. Soft, even studio key light from the upper left with gentle fill, no harsh highlights. Matte surfaces, slightly muted warm colour grading, very fine film grain. Minimal perspective distortion.
+- Materials family: cream enamel and cream bakelite, polished brass with light patina, pale oak, one orange accent (#FF5A1F), one mint-blue accent (#9FD8DC).
+- Background: fully transparent PNG (alpha channel), clean edges, no cast shadow, no floor, no backdrop.
+- No text, no letters, no numbers, no logos, no watermark anywhere.
+- Items marked FRONT-ON must be perfectly flat to the camera with zero perspective and centred in the frame.
+
+1. Desk telephone, base only (landscape 1536x1024). A 1970s desk telephone body in cream plastic with a rotary dial: the finger wheel is orange (#FF5A1F), the dial holes and the centre disc are completely blank (no numbers, no letters). The handset cradle on top is EMPTY: the handset is NOT on the phone, and there is no handset cord. Straight front view at eye level, slightly from above, whole phone visible.
+
+2. Desk telephone handset only (landscape 1536x1024). The matching handset for the telephone in the previous image: the same cream plastic, the same lighting, the same scale and the same straight front view. Lying horizontally exactly as it would rest on the cradle: earpiece on the left, mouthpiece on the right. No cord.
+
+3. Horseshoe magnet (square 1024x1024). A classic U-shaped horseshoe magnet painted glossy orange (#FF5A1F), with polished silver steel pole tips, the open end pointing straight down. Straight front view, centred, slight wear on the paint at the bend.
+
+4. Smartphone (portrait 1024x1536, FRONT-ON). A generic modern smartphone with rounded corners, a thin uniform black bezel and a satin cream-coloured metal frame. Perfectly upright, perfectly flat to the camera, centred. The screen is completely black and EMPTY: no notch, no camera cut-out, no icons, no reflections, no interface. No buttons visible on the front, no brand.
+
+5. Tabletop radio, no knob (landscape 1536x1024). A 1950s tabletop valve radio with a rounded cream bakelite case. The left half is a speaker grille covered in woven mint-blue (#9FD8DC) cloth behind thin brass bars. The right half has a rectangular tuning window with a blank pale-cream dial face: no markings, no numbers, no needle. Below the window there is a small empty round recess where the tuning knob would go; the knob itself is NOT included. Straight front view at eye level, whole radio visible.
+
+6. Radio tuning knob (square 1024x1024, FRONT-ON). A single round tuning knob for that radio: cream bakelite with a finely knurled edge and a small polished brass centre cap, with one short orange (#FF5A1F) line marker pointing straight up at 12 o'clock. Perfectly circular, centred, seen straight on so it can be rotated around its centre.
+
+7. Two coffee mugs (landscape 1536x1024). Two ceramic coffee mugs facing each other with a small gap between them, handles pointing outward (the left mug's handle on its left, the right mug's handle on its right). The left mug is cream with a thin orange (#FF5A1F) rim; the right mug is mint-blue (#9FD8DC). Both are half full of black coffee. No steam. Seen at eye level, slightly from above, so a sliver of the coffee surface shows in each.
+
+8. T-shirt on a hanger (portrait 1024x1536). A plain white cotton crew-neck t-shirt hanging on a pale-oak wooden coat hanger with a brass hook. Completely blank: no print, no graphic, no visible label. Gentle natural folds at the sides and hem, but the chest area is flat and evenly lit (a print will be laid over it in code). Perfectly straight front view, centred and symmetrical.
 ```

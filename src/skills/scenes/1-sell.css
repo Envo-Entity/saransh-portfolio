@@ -1,0 +1,141 @@
+/* Station 01: selling. All selectors start with .scene--sell.
+   Positions and sizes of the phone, bell and call panel are written in px by 1-sell.js (layout()). */
+
+/* ---------- the rig: phone, cord, bell ---------- */
+.scene--sell .se-rig,
+.scene--sell .se-shake { position: absolute; inset: 0; pointer-events: none; }
+.scene--sell .se-rig { will-change: transform, opacity; z-index: 3; }
+
+.scene--sell .se-cord { position: absolute; overflow: visible; z-index: 1; opacity: 0; }
+.scene--sell .se-cord path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene--sell .se-cord__shadow {
+  stroke: rgb(6 26 18 / .3); stroke-width: calc(var(--cw) * 1.3);
+  transform: translate(3px, 6px); filter: blur(2.5px);
+}
+.scene--sell .se-cord__back { stroke: rgb(116 92 56); stroke-width: calc(var(--cw) * 1.55); }
+.scene--sell .se-cord__front { stroke: rgb(207 178 124); stroke-width: var(--cw); }
+
+/* soft contact shadows where things meet the floor */
+.scene--sell .se-contact,
+.scene--sell .se-bell__contact {
+  position: absolute; z-index: 1; opacity: 0;
+  background: radial-gradient(closest-side, rgb(24 18 8 / .5), rgb(24 18 8 / .22) 55%, rgb(24 18 8 / 0));
+  filter: blur(2px);
+}
+.scene--sell .se-base { z-index: 2; opacity: 0; will-change: transform; }
+.scene--sell .se-dial {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  will-change: transform; pointer-events: none;
+}
+
+.scene--sell .se-hs-pop { position: absolute; z-index: 4; opacity: 0; will-change: transform; }
+.scene--sell .se-hs { will-change: transform; }
+.scene--sell .se-hs .cut-shadow--wall { will-change: transform; }
+.scene--sell .se-hs__btn {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  position: absolute; left: -2%; right: -2%; top: -14%; bottom: -10%;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+.scene--sell .se-hs__btn:disabled { cursor: default; }
+.scene--sell .se-hs__btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+.scene--sell .se-rings { position: absolute; overflow: visible; z-index: 5; pointer-events: none; }
+.scene--sell .se-rings__arc {
+  fill: none; stroke: var(--cream); stroke-width: var(--sw, 2.5px); stroke-linecap: round; opacity: 0;
+}
+.scene--sell .se-rings--floor .se-rings__arc { stroke: rgb(27 29 28 / .55); }
+
+.scene--sell .se-bell-pos { position: absolute; z-index: 3; opacity: 0; will-change: transform; }
+.scene--sell .se-bell__cpos { position: absolute; inset: 0; }
+.scene--sell .se-bell { opacity: 0; transform-origin: 50% 100%; }
+.scene--sell .se-bell .cut { transform-origin: 50% 100%; }
+.scene--sell .se-ding { position: absolute; overflow: visible; pointer-events: none; }
+.scene--sell .se-ding__arc {
+  fill: none; stroke: var(--cream); stroke-width: 2.5px; stroke-linecap: round; opacity: 0;
+  transform-box: view-box; transform-origin: 50% 100%;
+}
+
+.scene--sell .se-pick { position: absolute; z-index: 6; opacity: 0; translate: -50% -100%; white-space: nowrap; }
+
+/* ---------- the call panel ---------- */
+.scene--sell .se-dlg {
+  position: absolute; z-index: 6;
+  display: flex; flex-direction: column; gap: calc(var(--u) * 1.1);
+  opacity: 0; pointer-events: none;
+}
+.scene--sell .se-dlg:focus { outline: none; }   /* focus only waits here; it is not a control */
+.scene--sell .se-status {
+  margin: 0; min-height: 1.4em;
+  font: 500 max(11px, calc(var(--u) * 1.15)) / 1.4 var(--f-mono);
+  color: var(--mint); letter-spacing: .02em;
+}
+/* the ringing, written out (top is set by layout(); tick pops each word on its ring) */
+.scene--sell .se-brr {
+  position: absolute; left: 0; margin: 0; pointer-events: none; white-space: nowrap;
+  font: italic 400 calc(var(--u) * 4) / .95 var(--f-serif); letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.scene--sell .se-brr__w { display: block; width: max-content; opacity: 0; transform-origin: 10% 85%; will-change: transform, opacity; }
+.scene--sell .se-brr__w:nth-child(2) { margin-left: 1.1em; }
+.scene--sell .se-brr__miss { position: absolute; left: 0; top: .48em; color: rgb(244 236 221 / .9); }
+.scene--sell .se-log { display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
+.scene--sell .se-log:empty { display: none; }
+.scene--sell .se-say { max-width: 92%; align-self: flex-start; transform-origin: 0 100%; }
+.scene--sell .se-say--you { align-self: flex-end; transform-origin: 100% 100%; }
+.scene--sell .se-w { display: inline; }
+.scene--sell .se-line {
+  margin: 0;
+  font: 500 max(12px, calc(var(--u) * 1.2)) / 1.4 var(--f-mono);
+  color: rgb(244 236 221 / .9);
+}
+.scene--sell .se-line--booked { color: var(--mint); }
+/* "*click*" in cream; the orange is the dead line drawn after it */
+.scene--sell .se-line--click { color: var(--cream); }
+.scene--sell .se-line--click::after {
+  content: ''; display: inline-block; vertical-align: .3em;
+  width: 3.6em; height: 2px; margin-left: .7em; border-radius: 2px;
+  background: var(--orange); transform-origin: 0 50%;
+  animation: se-flatline .7s var(--ease-out) .12s both;
+}
+@keyframes se-flatline { from { transform: scaleX(0); } }
+.scene--sell .se-note {
+  margin: 0;
+  font: italic 400 max(19px, calc(var(--u) * 2.3)) / 1.1 var(--f-serif);
+  color: var(--cream);
+}
+.scene--sell .se-acts { display: flex; flex-direction: column; gap: calc(var(--u) * .75); }
+.scene--sell .se-cap {
+  margin: 0 0 calc(var(--u) * .1);
+  font: 500 max(11px, calc(var(--u) * 1.1)) / 1.4 var(--f-mono);
+  color: rgb(244 236 221 / .9);
+}
+.scene--sell .se-cap__gt { color: var(--orange); }
+.scene--sell .se-acts > .st-again { align-self: flex-start; }
+.scene--sell .se-row { display: flex; flex-wrap: wrap; column-gap: 1.6em; }
+.scene--sell .se-dlg .se-ghost { position: absolute; margin: 0; pointer-events: none; }
+
+@media (max-width: 767px) {
+  .scene--sell .se-dlg { gap: 8px; }
+  .scene--sell .se-log { gap: 8px; }
+  .scene--sell .se-acts { gap: 7px; }
+  .scene--sell .se-note { font-size: 19px; }
+  .scene--sell .se-brr { font-size: 34px; }
+  /* the panel's text lines sit on the text block's left edge (the boxed bubbles and chips
+     stand 4px proud of it) */
+  .scene--sell .se-status,
+  .scene--sell .se-line,
+  .scene--sell .se-cap,
+  .scene--sell .se-note,
+  .scene--sell .se-brr,
+  .scene--sell .se-acts > .st-again,
+  .scene--sell .se-row { margin-left: 4px; }
+  /* short phones (set by layout()): t1 drops the caption; t2 also tightens the gaps and, once
+     someone is talking, drops the status line and the bubble labels */
+  .scene--sell .se-dlg--t1 .se-cap { display: none; }
+  .scene--sell .se-dlg--t2,
+  .scene--sell .se-dlg--t2 .se-log,
+  .scene--sell .se-dlg--t2 .se-acts { gap: 6px; }
+  .scene--sell .se-dlg--t2 .st-bubble__who { display: none; }
+  .scene--sell .se-dlg--t2:has(.se-log > *) .se-status { display: none; }
+}

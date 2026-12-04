@@ -1,0 +1,116 @@
+/* Shared station chrome for the skills workshop (see station.js).
+   Stations must not restyle these classes; add your own, prefixed .scene--<id>. */
+
+/* a station's toy only takes input while the station holds the stage */
+.skills .scene.st:not(.is-live) .interactive { pointer-events: none; }
+
+/* ---------- text block ---------- */
+.st-text {
+  position: absolute; z-index: 5;
+  top: max(calc(var(--u) * 9), 96px);
+  width: calc(var(--u) * 40);
+  color: var(--cream);
+  pointer-events: none;
+}
+.st-text--left  { left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 6); }
+.st-text--right { left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 54); }
+.st-text > * { margin: 0; opacity: 0; will-change: transform, opacity; }
+
+.st-kicker {
+  font: 500 max(11px, calc(var(--u) * 1.15)) / 1.3 var(--f-mono);
+  color: var(--mint); letter-spacing: 0.02em;
+}
+.st-kicker span { color: var(--orange); }
+.st-title {
+  margin-top: calc(var(--u) * 1.1);
+  font: 800 calc(var(--u) * 5.2) / 0.95 var(--f-grot);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.st-title em { font-style: normal; color: var(--orange); }
+.st-aside {
+  margin-top: calc(var(--u) * 1.1);
+  font: italic 400 calc(var(--u) * 2.8) / 1.1 var(--f-serif);
+  color: rgb(244 236 221 / .9);
+  text-wrap: pretty;
+}
+.st-proof {
+  margin-top: calc(var(--u) * 2);
+  font: 400 max(11px, calc(var(--u) * 1.2)) / 1.5 var(--f-mono);
+  color: rgb(244 236 221 / .82);
+  text-wrap: pretty;
+}
+.st-proof:empty { display: none; }
+.st-hint {
+  margin-top: calc(var(--u) * 1.4);
+  font: 500 max(12px, calc(var(--u) * 1.2)) / 1.4 var(--f-mono);
+  color: var(--orange);
+}
+.st-hint__cur {
+  display: inline-block; width: .6em; height: 1.05em; margin-left: .25em; vertical-align: -0.18em;
+  background: var(--orange); animation: st-blink 1.05s steps(1) infinite;
+}
+@keyframes st-blink { 50% { opacity: 0; } }
+
+@media (max-width: 767px) {
+  .st-text, .st-text--left, .st-text--right { left: 20px; right: 20px; width: auto; top: 88px; }
+  .st-title { font-size: 30px; margin-top: 8px; }
+  .st-aside { font-size: 19px; margin-top: 6px; }
+  .st-proof { margin-top: 10px; }
+  .st-hint { margin-top: 8px; }
+}
+
+/* ---------- shared controls for toys ---------- */
+.st-btn {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 44px; padding: .8em 1.25em; border-radius: 999px;
+  font: 500 max(12px, calc(var(--u) * 1.1)) / 1 var(--f-mono);
+  color: var(--ink); background: var(--cream);
+  box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .9) rgb(0 0 0 / .22);
+  transition: transform .18s var(--ease-out), box-shadow .18s, background .18s;
+}
+/* hover lift only where there's a real pointer: on touch it would stick after a tap */
+@media (hover: hover) { .st-btn:hover { transform: translateY(-2px); box-shadow: 0 calc(var(--u) * .45) calc(var(--u) * 1.2) rgb(0 0 0 / .26); } }
+.st-btn:active { transform: translateY(1px); }
+.st-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.st-btn--go { background: var(--orange); color: var(--ink); font-weight: 600; }
+.st-btn[disabled], .st-btn[aria-disabled="true"] { opacity: .45; cursor: default; transform: none; }
+
+/* choice card: one of several answers / options */
+.st-chip {
+  all: unset; box-sizing: border-box; cursor: pointer; display: block;
+  padding: .75em 1em; border-radius: 12px; min-height: 44px;
+  font: 600 max(13px, calc(var(--u) * 1.25)) / 1.25 var(--f-grot); letter-spacing: -0.01em;
+  color: var(--ink); background: var(--cream);
+  box-shadow: 0 calc(var(--u) * .2) calc(var(--u) * .7) rgb(0 0 0 / .2);
+  transition: transform .18s var(--ease-out), background .18s, box-shadow .18s;
+}
+.st-chip small { display: block; margin-bottom: .25em; font: 400 .78em/1.2 var(--f-mono); color: rgb(27 29 28 / .6); }
+@media (hover: hover) { .st-chip:hover { transform: translateY(-2px) rotate(-.4deg); } }
+.st-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.st-chip[aria-pressed="true"] { background: var(--mint); }
+
+/* speech bubble (calls, interviews) */
+.st-bubble {
+  position: relative; display: inline-block; max-width: 100%;
+  padding: .8em 1.05em; border-radius: 18px;
+  font: 500 max(14px, calc(var(--u) * 1.45)) / 1.3 var(--f-grot); letter-spacing: -0.01em;
+  color: var(--ink); background: var(--cream);
+  box-shadow: 0 calc(var(--u) * .25) calc(var(--u) * .9) rgb(0 0 0 / .2);
+}
+.st-bubble__who { display: block; margin-bottom: .3em; font: 400 .72em/1.2 var(--f-mono); color: rgb(27 29 28 / .55); }
+.st-bubble--them { background: var(--mint); }
+.st-bubble::after {
+  content: ''; position: absolute; bottom: -7px; left: 22px; width: 16px; height: 16px;
+  background: inherit; transform: rotate(45deg); border-radius: 0 0 4px 0;
+}
+.st-bubble--right::after { left: auto; right: 22px; }
+
+/* small "do it again" link-button */
+.st-again {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px;
+  font: 400 max(12px, calc(var(--u) * 1.1)) / 1 var(--f-mono); color: var(--cream);
+  text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px;
+}
+.st-again:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }

@@ -63,7 +63,7 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
 
 /* ---------- stage ---------- */
 .stage {
-  position: fixed; inset: 0; overflow: hidden;
+  position: fixed; inset: 0; overflow: hidden; overflow: clip; /* clip: scrollIntoView can't shift the stage */
   background: var(--wall);
 }
 .backdrop, .scenes { position: absolute; inset: 0; }
@@ -154,6 +154,17 @@ html.no-film .read h2 { font-family: var(--f-serif); font-style: italic; font-we
 .menu__list button:hover, .menu__list button:focus-visible,
 .menu__text:hover, .menu__text:focus-visible { background: rgb(15 90 69 / .1); }
 .menu__text { font-size: 12px; margin-top: 6px; opacity: .75; }
+.menu__pages {
+  display: flex; flex-wrap: wrap; gap: 2px 4px;
+  margin: 8px 6px 0; padding-top: 10px; border-top: 1px dashed rgb(27 29 28 / .18);
+}
+.menu__page {
+  font-size: 12px; color: var(--ink); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 8px; border-radius: 8px;
+}
+.menu__page[href]:hover, .menu__page[href]:focus-visible { background: rgb(15 90 69 / .1); outline: none; }
+.menu__page.is-here { opacity: .45; }
 .pill:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 html.no-film .read a { color: var(--cream); text-decoration-color: var(--orange); text-underline-offset: 4px; }
 
@@ -176,6 +187,49 @@ html.no-film .read a { color: var(--cream); text-decoration-color: var(--orange)
 .watch:hover span:last-child { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 .watch:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
 @media (max-width: 767px) { .nav__right { gap: 10px; } .watch { font-size: 14px; } }
+/* 320-wide phones: the nav overflowed by ~36px. Smaller brand icon; "watch" keeps its
+   triangle and its aria-label, the word itself is only hidden visually.
+   The same compact nav kicks in up to 420px once the sound button shows (audio files exist).
+   (Selectors repeated rather than shared: :has() in a selector list would void the whole rule
+   in a browser without it.) */
+@media (max-width: 359px) {
+  .nav__brand { gap: 8px; }
+  .nav__icon { width: 36px; height: 36px; }
+  .nav__right { gap: 4px; }
+  .watch { padding: 12px 10px; }
+  .watch [data-watch-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pill { padding: 12px 14px; }
+}
+@media (max-width: 420px) {
+  .nav:has(.sound:not([hidden])) .nav__brand { gap: 8px; }
+  .nav:has(.sound:not([hidden])) .nav__icon { width: 36px; height: 36px; }
+  .nav:has(.sound:not([hidden])) .nav__right { gap: 4px; }
+  .nav:has(.sound:not([hidden])) .watch { padding: 12px 10px; }
+  .nav:has(.sound:not([hidden])) .watch [data-watch-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav:has(.sound:not([hidden])) .pill { padding: 12px 14px; }
+}
+@media (max-width: 340px) {
+  .nav:has(.sound:not([hidden])) .nav__icon { display: none; }
+}
+
+/* ---------- sound toggle (appears only once audio files exist; see core/sound.js) ---------- */
+.sound {
+  all: unset; cursor: pointer; box-sizing: border-box;
+  width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 50%;
+}
+.sound[hidden] { display: none; }
+.sound__icon { position: relative; width: 20px; height: 14px; } /* speaker; the waves show only when sound is on */
+.sound__icon::before {
+  content: ''; position: absolute; left: 0; top: 2px; width: 8px; height: 10px; background: var(--cream);
+  clip-path: polygon(0 25%, 40% 25%, 100% 0, 100% 100%, 40% 75%, 0 75%);
+}
+.sound__icon::after {
+  content: ''; position: absolute; left: 11px; top: -2px; width: 8px; height: 14px;
+  border: 2px solid var(--orange); border-left: 0; border-radius: 0 10px 10px 0; opacity: 0;
+}
+.sound.is-on .sound__icon::after { opacity: 1; }
+.sound:not(.is-on) .sound__icon { opacity: .65; }
+.sound:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 /* the orange dot is a basketball (Saransh's request): one image for every dot on the site */
 :root { --ball: url("/assets/a-people/ball.webp"); }

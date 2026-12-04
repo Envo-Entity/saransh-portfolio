@@ -65,6 +65,19 @@ export function createFilm({ scenes, lengthVh = 12 }) {
     mod.timeline?.(tl, ctx);
     return { mod, node, ctx, tl, range, pad, active: false, last: -1 };
   });
+  // Where each scene takes over the nav crumb. When a scene's range overlaps the one before
+  // it (a handoff), the crumb switches halfway through the overlap rather than at its start,
+  // when the incoming scene is actually on screen. Full-length layers (the skills ball) are
+  // ignored as "the one before".
+  entries.forEach((e, i) => {
+    e.cs = e.range[0];
+    for (let j = i - 1; j >= 0; j--) {
+      const [pa, pb] = entries[j].range;
+      if (pa <= 0 && pb >= 1) continue;
+      if (pb > e.range[0]) e.cs = (e.range[0] + pb) / 2;
+      break;
+    }
+  });
 
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   let g = 0;
@@ -92,9 +105,10 @@ export function createFilm({ scenes, lengthVh = 12 }) {
         if (e.tl.duration() > 0) e.tl.progress(p);
         e.mod.update?.(p, e.ctx, raw);
       }
-      if (g >= a && (g < b || b >= 1)) current = e;
+      if (g >= e.cs && (g < b || b >= 1)) current = e;
     }
-    if (crumb) crumb.textContent = current?.mod.crumb || '';
+    const next = current?.mod.crumb || '';
+    if (crumb && crumb.textContent !== next) crumb.textContent = next;
     if (hud) hud.textContent = `g ${g.toFixed(3)} · ${current ? `${current.mod.id} p ${clamp((g - current.range[0]) / (current.range[1] - current.range[0])).toFixed(3)}` : '—'}`;
   }
 

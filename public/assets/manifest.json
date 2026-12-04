@@ -453,5 +453,152 @@
       "bottom": 7
     },
     "notes": "has transparent background; new photo from Saransh (Nov 20), compressed"
+  },
+  "i-skills/phone-base": {
+    "src": "/assets/i-skills/phone-base.webp",
+    "w": 1144,
+    "h": 967,
+    "aspect": 1.183,
+    "trim": {
+      "left": 189,
+      "top": 29,
+      "right": 203,
+      "bottom": 28
+    },
+    "horns": {
+      "left": 0.284,
+      "right": 0.728,
+      "top": 0.001
+    },
+    "notes": "no handset; horns = x centres of the two cradle horns and their top (fractions); the handset rests across them"
+  },
+  "i-skills/phone-receiver": {
+    "src": "/assets/i-skills/phone-receiver.webp",
+    "w": 1437,
+    "h": 480,
+    "aspect": 2.9937,
+    "trim": {
+      "left": 46,
+      "top": 287,
+      "right": 53,
+      "bottom": 257
+    },
+    "notes": "matches phone-base; earpiece left, mouthpiece right; no cord (draw it in code if wanted)"
+  },
+  "i-skills/magnet": {
+    "src": "/assets/i-skills/magnet.webp",
+    "w": 817,
+    "h": 1101,
+    "aspect": 0.7421,
+    "trim": {
+      "left": 213,
+      "top": 76,
+      "right": 224,
+      "bottom": 77
+    },
+    "notes": "opening points down; pole tips are the silver ends at the bottom"
+  },
+  "i-skills/smartphone": {
+    "src": "/assets/i-skills/smartphone.webp",
+    "w": 700,
+    "h": 1401,
+    "aspect": 0.4996,
+    "trim": {
+      "left": 161,
+      "top": 68,
+      "right": 163,
+      "bottom": 67
+    },
+    "screen": {
+      "x": 0.0229,
+      "y": 0.0114,
+      "w": 0.9514,
+      "h": 0.9779
+    },
+    "notes": "front-on; screen = black area (fractions of the trimmed image); frame is thin cream metal, screen corners are rounded (~11% of width)"
+  },
+  "i-skills/radio": {
+    "src": "/assets/i-skills/radio.webp",
+    "w": 1404,
+    "h": 872,
+    "aspect": 1.6101,
+    "trim": {
+      "left": 61,
+      "top": 96,
+      "right": 71,
+      "bottom": 56
+    },
+    "window": {
+      "x": 0.555,
+      "y": 0.264,
+      "w": 0.33,
+      "h": 0.34
+    },
+    "hole": {
+      "cx": 0.717,
+      "cy": 0.713,
+      "r": 0.028
+    },
+    "notes": "window = blank cream dial face inside the brass frame; hole = empty knob recess (put i-skills/radio-knob here, scaled down)"
+  },
+  "i-skills/radio-knob": {
+    "src": "/assets/i-skills/radio-knob.webp",
+    "w": 975,
+    "h": 976,
+    "aspect": 0.999,
+    "trim": {
+      "left": 134,
+      "top": 141,
+      "right": 145,
+      "bottom": 137
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "transformOrigin": "50% 50%",
+    "notes": "front-on, trimmed to the knob, so it rotates about its centre; orange marker points to 12 o'clock at 0deg"
+  },
+  "i-skills/mugs": {
+    "src": "/assets/i-skills/mugs.webp",
+    "w": 1472,
+    "h": 639,
+    "aspect": 2.3036,
+    "trim": {
+      "left": 31,
+      "top": 219,
+      "right": 33,
+      "bottom": 166
+    },
+    "coffee": [
+      {
+        "cx": 0.308,
+        "cy": 0.15
+      },
+      {
+        "cx": 0.676,
+        "cy": 0.155
+      }
+    ],
+    "notes": "left mug cream/orange rim, right mug mint; coffee = centres of the two coffee surfaces (for code steam)"
+  },
+  "i-skills/tshirt-hanger": {
+    "src": "/assets/i-skills/tshirt-hanger.webp",
+    "w": 1013,
+    "h": 1425,
+    "aspect": 0.7109,
+    "trim": {
+      "left": 5,
+      "top": 57,
+      "right": 6,
+      "bottom": 54
+    },
+    "print": {
+      "x": 0.33,
+      "y": 0.31,
+      "w": 0.34,
+      "h": 0.25
+    },
+    "notes": "blank white tee; print = flat chest area for an HTML/CSS print (use mix-blend-mode: multiply)"
   }
 }

@@ -1,0 +1,708 @@
+/* The CV page: the film's green wall, a CV on continuous dot-matrix paper, and the printer it
+   feeds out of. Every selector is scoped to .cv-page (the <html> of cv/index.html).
+   Layers, back to front: wall (fixed) → printer lid → paper → printer body → nav.
+   The printer is sticky: while you read, its top peeks up from the bottom of the screen and the
+   paper runs into its slot (scrolling down = feeding paper out); at the end it stands on the floor. */
+
+/* ======================================================================================
+   PRINTER GEOMETRY · the one place that says where the paper meets the printer.
+   Fractions are of the printer's own box.
+     --pr-aspect    printer box width / height
+     --pr-slot-y    the slot line (where the paper goes in), from the top of the box
+     --pr-slot-l/r  the slot's usable ends. The paper, plus --pr-pad on each side, spans exactly
+                    this, so the printer's width follows the paper's width.
+     --pr-show      how much of the printer shows below the slot while you read (the rest hangs
+                    below the screen; at the end of the page the whole printer stands on the floor)
+     --pr-tuck      how far the paper runs into the slot once the printer stands on the floor
+   The CSS fallback printer below is drawn in these same fractions. When the asset manifest has
+   h-cv/printer, src/cv/printer.js adds .has-printer-img, sets --pr-img-aspect from the image, and
+   the second block applies: measure the painted printer's slot and put the numbers there.
+   ====================================================================================== */
+.cv-page {
+  --pr-aspect: 4.1;
+  --pr-slot-y: .27;
+  --pr-slot-l: .08;
+  --pr-slot-r: .92;
+  --pr-pad: 14px;
+  --pr-show: 34px;
+  --pr-tuck: 40px;
+}
+.cv-page.has-printer-img {
+  /* TODO when h-cv/printer lands: measure these on the trimmed image (fractions of its w and h).
+     Brief for the painting, so it fits phones and short laptops: the paper slot runs across about
+     90% of the printer's width (the tractor covers at its very ends), and the trimmed printer is
+     wide and low, at least 2.4:1 (3.5 to 4:1, like the fallback, is ideal). The numbers below
+     assume that brief until they're measured. */
+  --pr-aspect: var(--pr-img-aspect, 2.4);
+  --pr-slot-y: .36;
+  --pr-slot-l: .05;
+  --pr-slot-r: .95;
+  --pr-show: 44px;
+  /* The painted printer stays inside the screen: where it would run past the edges, the paper
+     narrows (by up to --sheet-give) to leave --pr-gap of wall each side of it. If that still isn't
+     enough (an off-brief painting), printer.js keeps the CSS printer at that screen size. */
+  --sheet-w: clamp(var(--sheet-max) - var(--sheet-give),
+                   (100vw - 2 * var(--pr-gap)) * (var(--pr-slot-r) - var(--pr-slot-l)) - 2 * var(--pr-pad),
+                   var(--sheet-max));
+  --pr-gap: 20px;
+  --sheet-give: 96px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* tablet: with the desktop slot share the printer would be wider than the screen, so the fallback
+     takes the phone's (its slot spans nearly its full width) and the paper keeps 32px of wall each
+     side: the whole printer, rounded corners and knob, stands inside the screen. */
+  html.cv-page { --pr-pad: 4px; --pr-slot-l: .011; --pr-slot-r: .989; --sheet-max: min(800px, 100vw - 64px); }   /* html: outranks PAPER below */
+}
+@media (max-width: 767px) {
+  /* phone: the fallback's slot spans nearly its full width, so the whole printer (rounded corners,
+     feet, knob) stands inside the screen, about 8px of body each side of the paper. The painted
+     printer keeps its measured slot, and the paper narrows (up to 32px) to fit it 8px in. */
+  .cv-page { --pr-pad: 4px; --pr-slot-l: .011; --pr-slot-r: .989; --pr-show: 20px; --pr-tuck: 26px; }
+  .cv-page.has-printer-img { --pr-show: 24px; --pr-gap: 8px; --sheet-give: 32px; }
+}
+/* derived from the above (don't tune these) */
+.cv-page {
+  --pr-w: calc((var(--sheet-w) + 2 * var(--pr-pad)) / (var(--pr-slot-r) - var(--pr-slot-l)));
+  --pr-h: calc(var(--pr-w) / var(--pr-aspect));
+  --pr-slot: calc(var(--pr-h) * var(--pr-slot-y));       /* px from the printer's top */
+  /* px on screen while reading: everything above the slot (it sits behind the paper and covers no
+     text) plus the strip below it, which is capped so a tall printer never eats the reading space.
+     The slot itself is always on screen, whatever the printer's shape. */
+  --pr-peek: calc(var(--pr-slot) + min(var(--pr-show), 10vh));
+  --pr-shift: calc((.5 - (var(--pr-slot-l) + var(--pr-slot-r)) / 2) * var(--pr-w));
+}
+
+/* ======================================================================================
+   PAPER + PAGE TOKENS
+   ====================================================================================== */
+.cv-page {
+  --paper: color-mix(in srgb, var(--cream) 70%, #fff);
+  --ink-2: color-mix(in srgb, var(--ink) 84%, var(--cream));      /* body copy */
+  --ink-3: color-mix(in srgb, var(--ink) 66%, var(--cream));      /* meta, dates (AA on paper) */
+  --ribbon: color-mix(in srgb, var(--orange) 65%, var(--ink));     /* the red half of the ribbon (AA) */
+  --rule: color-mix(in srgb, var(--ink) 26%, transparent);
+  --perf: color-mix(in srgb, var(--ink) 20%, transparent);
+  --bar: color-mix(in srgb, var(--mint) 14%, transparent);          /* faint "green bar" bands */
+
+  --sheet-max: min(800px, 100vw - 32px);
+  --sheet-w: var(--sheet-max);   /* the painted printer may narrow it (PRINTER GEOMETRY) */
+  --sheet-top: 104px;     /* the paper's top edge, below the nav */
+  --strip: 40px;          /* tractor-feed strip, each side (½ inch at this scale) */
+  --hole: 5.6px;          /* sprocket hole radius */
+  --pitch: 42px;          /* hole spacing (½ inch) */
+  --band: 42px;           /* green-bar band height */
+  --page-h: 924px;        /* fanfold: a perforation across the sheet every 11 inches */
+  --pad-x: 52px;          /* text inset from the strips */
+  --pad-top: 50px;
+  --floor-up: 64px;       /* the floor starts this far above the printer's feet */
+}
+@media (max-width: 767px) {
+  .cv-page {
+    --sheet-top: 84px;
+    --strip: 18px; --hole: 3px; --pitch: 19px; --page-h: 414px;
+    --band: 38px;           /* two holes per band: about a line and a half of text, as on desktop */
+    --bar: color-mix(in srgb, var(--mint) 11%, transparent);
+    --pad-x: 14px; --pad-top: 28px;
+    --floor-up: 30px;
+  }
+}
+
+html.cv-page {
+  background: var(--wall);
+  /* what the browser keeps clear when it scrolls something into view (a #jump, keyboard focus):
+     the nav at the top, and at the bottom the strip of printer below the slot plus the print head
+     parked just above it. src/cv/main.js backs this up for focus. */
+  scroll-padding-top: 96px;
+  scroll-padding-bottom: calc(var(--pr-peek) - var(--pr-slot) + 32px);
+}
+.cv-page body { min-height: 100vh; }
+
+/* ---------- the wall (the same plate as the film's backdrop) ---------- */
+.cv-page .cv-wall {
+  position: fixed; inset: 0; z-index: 0;
+  background: var(--wall) url('/assets/b-room/wall.webp') center / cover no-repeat;
+}
+.cv-page .cv-wall::after {   /* the film's grain, held still: this is a page you read */
+  content: ''; position: absolute; inset: 0; opacity: .13; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Where the paper runs under the nav (anything narrower than 1200px: the brand and the index pill
+   no longer fit in the wall's margins), the nav gets a strip of wall to sit on. */
+@media (max-width: 1199px) {
+  .cv-page .nav::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 100vh; z-index: -1;
+    background: var(--wall) url('/assets/b-room/wall.webp') center / cover no-repeat;
+    -webkit-mask: linear-gradient(to bottom, #000 62px, transparent 84px);
+            mask: linear-gradient(to bottom, #000 62px, transparent 84px);
+    pointer-events: none;
+  }
+}
+
+/* The nav crumb (## experience…) can reach the paper's edge on a laptop: it sits on a small tag
+   of wall so it never vanishes into the cream. */
+.cv-page .nav__crumb {
+  padding: 6px 11px; border-radius: 999px; opacity: 1;
+  color: color-mix(in srgb, var(--cream) 82%, transparent);
+  background: var(--wall-deep);   /* opaque: over the paper's edge, no sprocket hole shows through */
+  box-shadow: 0 0 0 1px rgb(244 236 221 / .07);
+}
+
+/* ======================================================================================
+   THE DESK: paper + printer
+   ====================================================================================== */
+.cv-page .cv-desk {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: var(--sheet-top);
+  overflow: clip;          /* the paper waiting inside the printer mustn't add scroll length */
+}
+
+.cv-page .cv-sheet {
+  position: relative; z-index: 2;
+  width: var(--sheet-w);
+}
+.cv-page .cv-sheet__shadow {   /* the paper's shadow on the wall; light from the upper left */
+  position: absolute; inset: 0;
+  background: rgb(3 28 20 / .12);         /* seen through the sprocket holes */
+  box-shadow: 1px 2px 3px rgb(3 28 20 / .22), 16px 24px 44px -8px rgb(3 28 20 / .42);
+}
+
+/* the paper itself: cream stock, tractor strips with real holes (the wall shows through),
+   micro-perforations, faint green bars, fanfold creases and a little tooth */
+.cv-page .cv-paper {
+  position: absolute; inset: 0;
+  background-color: var(--paper);
+  --ring: radial-gradient(circle at 50% 50%, transparent var(--hole), rgb(70 52 24 / .16) calc(var(--hole) + .2px), rgb(70 52 24 / 0) calc(var(--hole) + 1.8px));
+  background-image:
+    var(--ring), var(--ring),
+    repeating-linear-gradient(to bottom, var(--perf) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(to bottom, var(--perf) 0 3px, transparent 3px 7px),
+    repeating-linear-gradient(to bottom, transparent 0 var(--band), var(--bar) var(--band) calc(var(--band) * 2)),
+    linear-gradient(to bottom,
+      transparent calc(50% - 40px), rgb(60 40 10 / .04) calc(50% - 1px), rgb(255 255 255 / .3) 50%, transparent calc(50% + 22px),
+      transparent calc(100% - 26px), rgb(255 255 255 / .28) calc(100% - 1px), rgb(60 40 10 / .045) 100%),
+    linear-gradient(118deg, rgb(255 255 255 / .4), rgb(255 255 255 / 0) 34%, rgb(60 40 10 / .035) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .26  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-size:
+    var(--strip) var(--pitch), var(--strip) var(--pitch),
+    1px 100%, 1px 100%,
+    calc(100% - 2 * var(--strip)) 100%,
+    100% calc(var(--page-h) * 2),
+    100% 100%,
+    220px 220px;
+  background-position:
+    0 0, 100% 0,
+    var(--strip) 0, calc(100% - var(--strip)) 0,
+    50% 0,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat: repeat-y, repeat-y, no-repeat, no-repeat, no-repeat, repeat-y, no-repeat, repeat;
+  --holes: radial-gradient(circle at 50% 50%, transparent calc(var(--hole) - .6px), #000 calc(var(--hole) + .4px));
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 2 * var(--strip) + 2px) 100% no-repeat,
+    var(--holes) left 0 top 0 / var(--strip) var(--pitch) repeat-y,
+    var(--holes) right 0 top 0 / var(--strip) var(--pitch) repeat-y;
+          mask:
+    linear-gradient(#000 0 0) 50% 0 / calc(100% - 2 * var(--strip) + 2px) 100% no-repeat,
+    var(--holes) left 0 top 0 / var(--strip) var(--pitch) repeat-y,
+    var(--holes) right 0 top 0 / var(--strip) var(--pitch) repeat-y;
+}
+.cv-page .cv-paper::before {   /* the perforation at every fold: through the tractor strips and the
+                                   margins, fading out before the text column so it never strikes a word */
+  content: ''; position: absolute; inset: 0;
+  --edge: calc(var(--strip) + var(--pad-x) * .35);
+  --gone: calc(var(--strip) + var(--pad-x) * .85);
+  --fold: repeating-linear-gradient(to bottom, transparent 0 calc(var(--page-h) - 1px), #000 calc(var(--page-h) - 1px) var(--page-h));
+  --sides: linear-gradient(to right, #000 var(--edge), transparent var(--gone) calc(100% - var(--gone)), #000 calc(100% - var(--edge)));
+  background: repeating-linear-gradient(to right, var(--perf) 0 5px, transparent 5px 9px);
+  -webkit-mask: var(--fold), var(--sides);
+  -webkit-mask-composite: source-in;
+          mask: var(--fold), var(--sides);
+          mask-composite: intersect;
+}
+.cv-page .cv-paper::after {    /* the top edge was torn off along a perforation: a few fibres */
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px;
+  background: repeating-linear-gradient(to right, var(--paper) 0 5px, transparent 5px 6px, var(--paper) 6px 9px);
+  opacity: .9;
+}
+
+/* ======================================================================================
+   THE PRINTOUT: type
+   ====================================================================================== */
+.cv-page .cv-print {
+  position: relative;
+  padding: var(--pad-top) calc(var(--strip) + var(--pad-x)) calc(var(--pr-tuck) + 30px);
+  color: var(--ink);
+  font: 400 16px/1.58 var(--f-grot);
+  letter-spacing: -.003em;
+}
+.cv-page .cv-print p { margin: 0; }
+.cv-page .cv-print .mono { font-family: var(--f-mono); letter-spacing: 0; }
+.cv-page .cv-print a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--ribbon) 45%, transparent); text-underline-offset: 3px;
+  transition: text-decoration-color .15s, background-color .15s; border-radius: 2px; }
+.cv-page .cv-print a:hover { text-decoration-color: var(--ribbon); background: color-mix(in srgb, var(--mint) 30%, transparent); }
+.cv-page .cv-print a:focus-visible { outline: 2px solid var(--ribbon); outline-offset: 3px; text-decoration: none; }
+.cv-page .cv-out { font-size: .85em; margin-left: .15em; color: var(--ribbon); }
+
+/* Touch targets. Standalone links get a 44px-tall box; the negative margins give the space back,
+   so the printout keeps its rhythm. The hover tint stays on the words (content-box) and the focus
+   ring is pulled in to hug them. Links in titles and rows get a smaller lift (they sit 30px+ apart). */
+.cv-page .cv-contact a, .cv-page .cv-try a {
+  display: inline-block; min-height: 44px;
+  padding: 12px 8px; margin: -12px -8px;
+  background-clip: content-box;
+}
+.cv-page .cv-contact a:focus-visible, .cv-page .cv-try a:focus-visible { outline-offset: -6px; border-radius: 8px; }
+.cv-page .cv-product__name a, .cv-page .cv-rows a {
+  display: inline-block; padding-block: 5px; margin-block: -5px; background-clip: content-box;
+}
+
+/* ---------- header ---------- */
+.cv-page .cv-meta {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-size: 12px; color: var(--ink-3);
+  padding-bottom: 12px; margin-bottom: 30px !important;
+  border-bottom: 1px dashed var(--rule);
+}
+.cv-page .cv-name {
+  margin: 0;
+  font: 760 66px/.95 var(--f-grot);
+  letter-spacing: -.045em;
+}
+.cv-page .cv-ball {   /* the basketball is the full stop, as in the film's headlines */
+  display: inline-block; width: .2em; height: .2em; margin-left: .05em;
+  background: var(--ball) center / contain no-repeat;
+}
+.cv-page .cv-head__foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px;
+  margin-top: 20px;
+}
+.cv-page .cv-print .cv-pdf {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px 10px 16px; border-radius: 999px;
+  font-size: 13px; color: var(--ink); text-decoration: none;
+  background: var(--mint);
+  box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 6px 14px -6px rgb(3 28 20 / .35);
+  transition: transform .15s var(--ease-out), box-shadow .15s;
+}
+.cv-page .cv-print .cv-pdf:hover { background: var(--mint); transform: translateY(-1px); box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 10px 18px -8px rgb(3 28 20 / .4); }
+.cv-page .cv-print .cv-pdf:active { transform: translateY(1px); }
+.cv-page .cv-pdf__arrow { color: var(--ribbon); font-weight: 500; }
+.cv-page .cv-tagline {
+  margin-top: 18px !important; max-width: 31em;
+  font-size: 20px; line-height: 1.4; letter-spacing: -.012em; color: var(--ink-2);
+}
+.cv-page .cv-contact {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 28px;
+  font-size: 13px; color: var(--ink-3);
+}
+.cv-page .cv-contact a { color: var(--ink); }
+
+/* ---------- sections ---------- */
+.cv-page .cv-sec { margin-top: 48px; }
+.cv-page .cv-h2 {
+  display: flex; align-items: baseline; gap: 12px;
+  margin: 0 0 20px;
+  font: 700 23px/1.15 var(--f-grot); letter-spacing: -.025em;
+}
+.cv-page .cv-h2::after {   /* a dotted rule, like a printout's column of periods */
+  content: ''; flex: 1 1 24px; min-width: 24px;
+  border-bottom: 2px dotted var(--rule); transform: translateY(-5px);
+}
+.cv-page .cv-h2__n { font-size: 12px; font-weight: 500; color: var(--ribbon); letter-spacing: .04em; }
+
+.cv-page .cv-summary { font-size: 17.5px; line-height: 1.58; color: var(--ink-2); max-width: 36em; }
+
+/* ---------- entries ---------- */
+.cv-page .cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.cv-page .cv-item__top { display: flex; align-items: baseline; gap: 12px; }
+.cv-page .cv-item__top::after {   /* dot leader from the title to the dates */
+  content: ''; order: 1; flex: 1 1 16px; min-width: 16px;
+  border-bottom: 1.5px dotted var(--rule); transform: translateY(-4px);
+}
+.cv-page .cv-item__top .cv-when { order: 2; }
+.cv-page .cv-item__title { margin: 0; font: 400 17.5px/1.3 var(--f-grot); letter-spacing: -.014em; text-wrap: pretty; }
+.cv-page .cv-item__top:not(:has(.cv-when))::after { display: none; }
+/* A title that wraps (main.js sets .is-wrapped) keeps its leader's room but hides the dots: a stub of
+   dots after a half-empty line reads as a mistake. A company name never splits across two lines. */
+.cv-page .cv-item__top.is-wrapped::after { border-bottom-color: transparent; }
+@media (min-width: 768px) { .cv-page .cv-org { white-space: nowrap; } }
+.cv-page .cv-role { font-weight: 650; }
+.cv-page .cv-org { color: var(--ink); }
+.cv-page .cv-when { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.cv-page .cv-where { margin-top: 3px !important; font-size: 12.5px; color: var(--ink-3); }
+.cv-page .cv-desc { margin-top: 7px !important; max-width: 38em; color: var(--ink-2); }
+.cv-page .cv-now { margin-left: 10px; color: var(--ribbon); font-weight: 500; }
+.cv-page .cv-aside {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: 1.14em; letter-spacing: 0; color: var(--ink-2);
+}
+.cv-page .cv-where .cv-aside { margin-left: 10px; font-size: 16px; }
+
+/* ---------- products ---------- */
+.cv-page .cv-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
+.cv-page .cv-product { display: flex; align-items: flex-start; gap: 14px; }
+.cv-page .cv-icon {   /* app icons as little iOS squircles, like stickers on the printout */
+  flex: none; width: 44px; height: 44px; margin-top: 2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C88 0 100 12 100 50S88 100 50 100 0 88 0 50 12 0 50 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C88 0 100 12 100 50S88 100 50 100 0 88 0 50 12 0 50 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.cv-page .cv-iconwrap { flex: none; filter: drop-shadow(1px 2px 2px rgb(40 28 10 / .22)) drop-shadow(0 0 .5px rgb(40 28 10 / .35)); }
+.cv-page .cv-product__name { margin: 0; font: 650 17.5px/1.25 var(--f-grot); letter-spacing: -.015em; }
+.cv-page .cv-product__url { font-size: 12px; color: var(--ink-3); margin-top: 1px !important; }
+.cv-page .cv-product__line { margin-top: 5px !important; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- rows (certifications, press) ---------- */
+.cv-page .cv-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.cv-page .cv-row { display: flex; align-items: baseline; gap: 12px; }
+.cv-page .cv-row::after { content: ''; order: 1; flex: 1 1 16px; min-width: 16px; border-bottom: 1.5px dotted var(--rule); transform: translateY(-4px); }
+.cv-page .cv-row > .cv-when { order: 2; }
+.cv-page .cv-row:has(.cv-when:empty)::after, .cv-page .cv-row > .cv-when:empty { display: none; }
+
+/* ---------- skills ---------- */
+.cv-page .cv-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 9px; }
+.cv-page .cv-skills li {
+  padding: 5px 13px 6px; border: 1.5px solid var(--rule); border-radius: 999px;
+  font-size: 15px; line-height: 1.35; color: var(--ink);
+}
+.cv-page .cv-try { margin-top: 16px !important; font-family: var(--f-mono); font-size: 13.5px; }
+.cv-page .cv-try a { color: var(--ribbon); }
+
+/* ---------- end of the printout ---------- */
+.cv-page .cv-end { margin-top: 64px; text-align: center; }
+.cv-page .cv-eof { font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+.cv-page .cv-tear {
+  display: flex; align-items: center; gap: 14px;
+  margin: 40px calc(-1 * var(--pad-x)) 0 !important;
+}
+.cv-page .cv-tear::before, .cv-page .cv-tear::after { content: ''; flex: 1; border-top: 1.5px dashed var(--perf); }
+.cv-page .cv-tear a {
+  display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 0 10px;
+  text-decoration: none !important; color: var(--ink-2); white-space: nowrap; border-radius: 999px;
+}
+.cv-page .cv-tear a:hover { background: none; }
+.cv-page .cv-tear a:hover .cv-aside { text-decoration: underline; text-decoration-color: var(--ribbon); text-underline-offset: 4px; }
+.cv-page .cv-tear__cut { flex: none; display: block; color: var(--ribbon); margin-right: 2px; }
+.cv-page .cv-tear .mono { font-size: 12px; color: var(--ink-3); }
+
+/* ======================================================================================
+   THE PRINTER
+   Two sticky layers, same box: the lid (behind the paper) and the body (in front).
+   ====================================================================================== */
+.cv-page .cv-printer {
+  position: sticky; bottom: calc(var(--pr-peek) - var(--pr-h));
+  flex: none; width: var(--pr-w); height: var(--pr-h);
+  translate: var(--pr-shift) 0;
+  pointer-events: none;
+}
+.cv-page .cv-printer--front {
+  z-index: 3;
+  margin-top: calc(-1 * (var(--pr-slot) + var(--pr-tuck)));   /* the paper's tail runs into the slot */
+}
+.cv-page .cv-printer--back { z-index: 1; margin-top: calc(-1 * var(--pr-h)); }
+.cv-page .cv-printer__art { position: absolute; inset: 0; }
+.cv-page .cv-printer__slot { position: absolute; left: 0; right: 0; top: calc(var(--pr-slot-y) * 100%); height: 0; }
+
+/* the painted printer (when it exists): the same image twice, the front copy cut at the slot */
+.cv-page .cv-printer__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv-page .cv-printer--front .cv-printer__img { clip-path: inset(calc(var(--pr-slot-y) * 100%) 0 0 0); }
+.cv-page.has-printer-img .cv-printer [class^='pr-'] { display: none; }
+.cv-page:not(.has-printer-img) .cv-printer__img { display: none; }   /* off-brief painting: printer.js fell back */
+
+/* ---------- the CSS fallback printer: aged beige 1990s plastic, lit from the upper left ---------- */
+.cv-page {
+  --pl: #e6dcc7; --pl-2: #d6cab1; --pl-3: #bfb194; --pl-dark: #8d7f63; --charcoal: #3b3a36;
+  --pl-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .33  0 0 0 0 .22  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+/* the printer's shadow on the wall behind it (light from the upper left, as in the film) */
+.cv-page .pr-wallshadow {
+  position: absolute; left: 2%; right: 0; top: 6%; bottom: 8%;
+  border-radius: 3% / 12%;
+  background: rgb(2 24 17 / .34);
+  filter: blur(18px);
+  transform: translate(2.4%, -5%);
+}
+/* top cover: the beige housing behind the slot, a step back from the deck and a shade darker
+   (the paper shades it) */
+.cv-page .pr-lid {
+  position: absolute; left: 1.6%; right: 1.6%; top: 7%;
+  bottom: calc((1 - var(--pr-slot-y)) * 100% + 2px);
+  border-radius: 1.6% 1.6% 0 0 / 14% 14% 0 0;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / .55) 0 1.5px, rgb(255 255 255 / 0) 4px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0) 52%, rgb(64 46 22 / .18)),
+    linear-gradient(to right, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 30% 70%, rgb(60 44 20 / .12)),
+    var(--pl-grain),
+    linear-gradient(to bottom, #ddd2bb, var(--pl-3));
+  box-shadow: inset 0 -1px 0 rgb(80 62 34 / .25);
+}
+.cv-page .pr-knob {   /* the platen knob on the right-hand side */
+  position: absolute; right: -1.4%; width: 2.6%;
+  top: calc(var(--pr-slot-y) * 100% - 13%); height: 16%;
+  border-radius: 35% / 18%;
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / .1) 0 1px, transparent 1px 4px),
+    linear-gradient(to right, #2a2926, #57544d 45%, #2c2b28);
+  box-shadow: 1px 2px 4px rgb(20 14 6 / .35);
+}
+.cv-page .pr-platen {   /* the dark rubber roller the paper wraps round, seen past the paper's edges */
+  position: absolute; left: 5.5%; right: 5.5%;
+  top: calc(var(--pr-slot-y) * 100% - 11%); height: 11%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #4a4843, #1f1e1c 55%, #121210);
+}
+/* deck: the top face of the body, the slot runs along its back edge */
+.cv-page .pr-deck {
+  position: absolute; left: .8%; right: .8%;
+  top: calc(var(--pr-slot-y) * 100% - 1px); height: 12%;
+  border-radius: 1.4% 1.4% 0 0 / 22% 22% 0 0;
+  background:
+    var(--pl-grain),
+    linear-gradient(to bottom, #f6efe1, #efe6d3 22%, var(--pl) 50%, #d9cdb4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), inset 0 3px 4px -2px rgb(255 255 255 / .5);
+}
+.cv-page .pr-deck::before {   /* the slot: a dark gap the paper disappears into */
+  content: ''; position: absolute; left: 5%; right: 5%; top: 0; height: 22%;
+  background: linear-gradient(to bottom, rgb(28 22 14 / .55), rgb(28 22 14 / 0));
+}
+/* the tear bar: a brushed-steel edge the paper runs under (and is torn against) */
+.cv-page .pr-tearbar {
+  position: absolute; z-index: 1;
+  left: calc(50% - var(--sheet-w) / 2 - var(--pr-shift) + var(--strip) * .6);
+  width: calc(var(--sheet-w) - var(--strip) * 1.2);
+  top: calc(var(--pr-slot-y) * 100% - 3px); height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #f4f2ec, #b9b6ad 45%, #8d8a82 60%, #c9c6bd);
+  box-shadow: 0 2px 3px rgb(30 22 10 / .28);
+}
+/* tractor covers: hold the paper's sprocket strips at each end of the slot */
+.cv-page .pr-tractor {
+  --tw: calc(var(--strip) + 14px);
+  position: absolute; z-index: 2; width: var(--tw);
+  top: calc(var(--pr-slot-y) * 100% - var(--strip) * .9); height: calc(var(--strip) * .9 + 9%);
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(to bottom, #827c70, #5a554c 40%, #46423b);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 2px 3px 6px rgb(20 14 6 / .35);
+}
+.cv-page .pr-tractor--l { left: calc(50% - var(--sheet-w) / 2 - 7px - var(--pr-shift)); }
+.cv-page .pr-tractor--r { left: calc(50% + var(--sheet-w) / 2 - var(--tw) + 7px - var(--pr-shift)); }
+.cv-page .pr-tractor::before {   /* a window onto the pin belt */
+  content: ''; position: absolute; left: 32%; right: 32%; top: 18%; bottom: 30%;
+  border-radius: 3px; background: #191816;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / .6);
+}
+/* body: the front face */
+.cv-page .pr-body {
+  position: absolute; left: 0; right: 0;
+  top: calc(var(--pr-slot-y) * 100% + 11%); bottom: 6%;
+  border-radius: 1% 1% 2.4% 2.4% / 6% 6% 14% 14%;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / .38) 0 2px, rgb(255 255 255 / 0) 7px),
+    linear-gradient(to right, rgb(255 255 255 / .16), rgb(255 255 255 / 0) 35%, rgb(70 50 20 / 0) 70%, rgb(70 50 20 / .1)),
+    var(--pl-grain),
+    linear-gradient(to bottom, var(--pl-2), #cfc2a7 55%, var(--pl-3));
+  box-shadow:
+    0 -1px 0 rgb(96 76 44 / .3),                      /* the crease under the deck's lip */
+    0 -5px 6px -3px rgb(96 76 44 / .22),
+    inset 0 -10px 16px -6px rgb(90 70 40 / .3);
+}
+.cv-page .pr-seam { position: absolute; left: 1.5%; right: 1.5%; top: 24%; height: 2px;
+  background: rgb(110 92 60 / .35); box-shadow: 0 1px 0 rgb(255 255 255 / .35); }
+.cv-page .pr-vents {
+  position: absolute; left: 6%; width: 15%; top: 44%; height: 34%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, rgb(70 55 30 / .5) 0 2px, rgb(255 255 255 / .25) 2px 3px, transparent 3px 8px);
+}
+.cv-page .pr-panel {
+  position: absolute; right: 5%; top: 41%; display: flex; align-items: center; gap: 12px;
+  padding: 9px 14px; border-radius: 10px;
+  background: rgb(120 100 64 / .1);
+  box-shadow: inset 1px 2px 3px rgb(80 60 30 / .25), 0 1px 0 rgb(255 255 255 / .4);
+}
+.cv-page .pr-panel i {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c9c6bd, #8f8c84 60%, #6f6c65);
+  box-shadow: 0 1px 1px rgb(255 255 255 / .5), inset 0 -1px 2px rgb(0 0 0 / .25);
+}
+.cv-page .pr-led {
+  width: 6px; height: 6px; border-radius: 50%; margin-left: 6px;
+  background: #8a4a2a; box-shadow: inset 0 0 1px rgb(0 0 0 / .4);
+}
+.cv-page .pr-led.is-on, .cv-page.cv-printed .pr-led {
+  background: radial-gradient(circle at 40% 35%, #ffd2b4, var(--orange) 60%);
+  box-shadow: 0 0 6px 1px rgb(255 90 31 / .6);
+}
+.cv-page .pr-feet { position: absolute; left: 5%; right: 5%; bottom: 0; height: 9%; }
+.cv-page .pr-feet::before, .cv-page .pr-feet::after {
+  content: ''; position: absolute; top: 0; width: 7%; height: 60%;
+  background: #2b2925; border-radius: 0 0 4px 4px;
+}
+.cv-page .pr-feet::before { left: 4%; }
+.cv-page .pr-feet::after { right: 4%; }
+/* contact shadow on the floor */
+.cv-page .cv-printer--front .cv-printer__art::after {
+  content: ''; position: absolute; left: 1%; right: -3%; bottom: -1%; height: 10%; z-index: -1;
+  background: radial-gradient(closest-side, rgb(50 34 12 / .45), rgb(50 34 12 / 0));
+}
+
+/* the print head: a small carriage that rides along the slot, in front of the paper */
+.cv-page .cv-printer__head {
+  position: absolute; z-index: 2;
+  left: calc(50% - var(--sheet-w) / 2 - var(--pr-shift));
+  top: calc(var(--pr-slot-y) * 100% - var(--head-h) + 4px);
+  --head-h: 20px; width: 30px; height: var(--head-h);
+  transform: translateX(calc(var(--sheet-w) * .12)) translateX(-50%);
+  transition: transform .5s var(--ease-out);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(to bottom, #67645c, var(--charcoal) 45%, #23221f);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 2px 3px 5px rgb(20 14 6 / .35);
+}
+.cv-page .cv-printer__head i {   /* the ribbon running under it */
+  position: absolute; left: -6px; right: -6px; bottom: 3px; height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, transparent, var(--ink) 20% 80%, transparent);
+  opacity: .8;
+}
+.cv-page.cv-printing .cv-printer__head { transition: none; will-change: transform; }
+/* With the painted printer the CSS head stays: it rides the slot line from PRINTER GEOMETRY, so it
+   lines up once --pr-slot-y is measured. Retint it here if it clashes with the painting. */
+
+@media (max-width: 767px) {
+  .cv-page .cv-printer__head { --head-h: 12px; width: 18px; border-radius: 3px 3px 1px 1px; }
+  .cv-page .cv-printer__head i { left: -3px; right: -3px; bottom: 2px; height: 2px; }
+  .cv-page .pr-tractor { --tw: calc(var(--strip) + 8px); border-radius: 4px 4px 2px 2px; }
+  .cv-page .pr-tractor--l { left: calc(50% - var(--sheet-w) / 2 - 4px - var(--pr-shift)); }
+  .cv-page .pr-tractor--r { left: calc(50% + var(--sheet-w) / 2 - var(--tw) + 4px - var(--pr-shift)); }
+  .cv-page .pr-panel { right: 12%; gap: 6px; padding: 4px 7px; border-radius: 6px; } .cv-page .pr-panel i { width: 8px; height: 8px; }
+  .cv-page .pr-vents { left: 12%; width: 18%; }
+  .cv-page .pr-tearbar { height: 4px; top: calc(var(--pr-slot-y) * 100% - 2px); }
+  .cv-page .pr-wallshadow { filter: blur(8px); }
+  .cv-page .pr-led { width: 4px; height: 4px; margin-left: 3px; }
+  .cv-page .pr-vents { background: repeating-linear-gradient(to bottom, rgb(70 55 30 / .5) 0 1px, transparent 1px 4px); }
+}
+
+/* ======================================================================================
+   THE FLOOR (end of the page)
+   ====================================================================================== */
+.cv-page .cv-floor {
+  position: relative; z-index: 0;
+  margin-top: calc(-1 * var(--floor-up));
+  min-height: calc(var(--floor-up) + 150px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0 16px 30px;
+  background: var(--floor) url('/assets/b-room/floor.webp') center top / cover no-repeat;
+}
+.cv-page .cv-floor__nav { display: flex; gap: 24px; font-size: 13px; }
+.cv-page .cv-floor__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--ink); text-decoration: none; }
+.cv-page .cv-floor__nav a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.cv-page .cv-floor__nav a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+
+/* ======================================================================================
+   THE PRINT-IN (driven by print-in.js)
+   .cv-feeding  set before first paint: the paper waits inside the printer
+   .cv-printing JS is feeding it out
+   ====================================================================================== */
+.cv-page.cv-feeding .cv-sheet { transform: translateY(110vh); animation: cv-failsafe 0s 3s forwards; }
+@keyframes cv-failsafe { to { transform: none; } }   /* if the script never runs, the CV still shows */
+.cv-page.cv-printing .cv-sheet { will-change: transform; }
+/* The unprinted paper: a one-line window of blank paper over the line being printed (print-in.js).
+   Inside it, a copy of the paper moves the opposite way, so it always matches the paper beneath. */
+.cv-page .cv-blank {
+  position: absolute; left: 0; top: 0; z-index: 1; width: 100%;
+  overflow: hidden; pointer-events: none; will-change: transform;
+}
+.cv-page .cv-blank > .cv-paper { inset: auto; left: 0; top: 0; will-change: transform; }
+
+/* ======================================================================================
+   PHONE
+   ====================================================================================== */
+@media (max-width: 767px) {
+  .cv-page .cv-print { font-size: 15px; line-height: 1.55; }
+  .cv-page .cv-meta { font-size: 11px; margin-bottom: 22px !important; padding-bottom: 10px; }
+  .cv-page .cv-name { font-size: 42px; }
+  .cv-page .cv-tagline { font-size: 17px; margin-top: 12px !important; }
+  .cv-page .cv-contact { font-size: 12px; gap: 6px 26px; }
+  .cv-page .cv-head__foot { margin-top: 14px; gap: 14px; }
+  .cv-page .cv-print .cv-pdf { font-size: 12.5px; padding: 9px 16px 9px 14px; }
+  .cv-page .cv-sec { margin-top: 38px; }
+  .cv-page .cv-h2 { font-size: 20px; margin-bottom: 16px; gap: 10px; }
+  .cv-page .cv-h2__n { font-size: 11px; }
+  .cv-page .cv-summary { font-size: 16px; }
+  .cv-page .cv-list { gap: 20px; }
+  .cv-page .cv-item__top { flex-wrap: wrap; gap: 0 10px; }
+  .cv-page .cv-item__top::after { display: none; }
+  .cv-page .cv-item__title { font-size: 16.5px; flex: 1 1 100%; }
+  .cv-page .cv-item__top .cv-when { order: 0; margin-top: 2px !important; font-size: 12px; }
+  .cv-page .cv-where { font-size: 12px; }
+  .cv-page .cv-products { grid-template-columns: 1fr; gap: 20px; }
+  .cv-page .cv-product__name { font-size: 16.5px; }
+  .cv-page .cv-row { flex-wrap: wrap; gap: 0 10px; }
+  .cv-page .cv-row::after { display: none; }
+  .cv-page .cv-row > .cv-when { order: 0; font-size: 12px; }
+  .cv-page .cv-skills { gap: 7px 6px; }
+  .cv-page .cv-skills li { font-size: 13.5px; padding: 3px 10px 4px; }
+  .cv-page .cv-end { margin-top: 48px; }
+  .cv-page .cv-tear { gap: 8px; margin-top: 30px !important; }
+  .cv-page .cv-floor { min-height: calc(var(--floor-up) + 110px); padding-bottom: 22px; }
+  .cv-page .cv-floor__nav { gap: 12px; font-size: 12px; }
+}
+
+/* ======================================================================================
+   PRINT (and the PDF made by tools/cv-pdf.mjs): plain white paper, ink, no world
+   ====================================================================================== */
+@media print {
+  @page { size: A4; margin: 13mm 15mm 13mm; }
+  html.cv-page, .cv-page body { background: #fff !important; min-height: 0; }
+  .cv-page .nav, .cv-page .menu, .cv-page .cv-wall, .cv-page .cv-printer, .cv-page .cv-floor,
+  .cv-page .cv-paper, .cv-page .cv-sheet__shadow, .cv-page .cv-pdf, .cv-page .cv-ball,
+  .cv-page .cv-tear, .cv-page .cv-try, .cv-page .cv-now { display: none !important; }
+  .cv-page .cv-desk { display: block; padding: 0; overflow: visible; }
+  .cv-page .cv-sheet { width: auto; transform: none !important; animation: none !important; }
+  .cv-page .cv-print {
+    padding: 0; clip-path: none !important;
+    color: #111; font-size: 9.6pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .cv-page .cv-print a { text-decoration: none; color: inherit; }
+  .cv-page .cv-contact a, .cv-page .cv-product__name a, .cv-page .cv-rows a {
+    display: inline; min-height: 0; padding: 0; margin: 0;
+  }
+  .cv-page .cv-blank { display: none !important; }
+  .cv-page .cv-out { color: inherit; }
+  .cv-page .cv-meta { font-size: 7.5pt; margin-bottom: 12pt !important; padding-bottom: 6pt; color: #555; }
+  .cv-page .cv-name { font-size: 30pt; }
+  .cv-page .cv-tagline { font-size: 12pt; margin-top: 7pt !important; max-width: none; color: #222; }
+  .cv-page .cv-contact { font-size: 8.5pt; margin-top: 7pt; color: #444; }
+  .cv-page .cv-contact a { color: #111; }
+  .cv-page .cv-head__foot { margin-top: 8pt; }
+  .cv-page .cv-sec { margin-top: 17pt; }
+  .cv-page .cv-h2 { font-size: 12.5pt; margin-bottom: 8pt; break-after: avoid; }
+  .cv-page .cv-h2__n { font-size: 7.5pt; color: #555; }
+  .cv-page .cv-h2::after, .cv-page .cv-item__top::after, .cv-page .cv-row::after { border-bottom-color: #bbb; }
+  .cv-page .cv-summary { font-size: 10.2pt; max-width: none; color: #222; }
+  .cv-page .cv-list { gap: 9pt; }
+  .cv-page .cv-item, .cv-page .cv-product, .cv-page .cv-row { break-inside: avoid; }
+  .cv-page .cv-item__title, .cv-page .cv-product__name { font-size: 10.4pt; }
+  .cv-page .cv-when, .cv-page .cv-where, .cv-page .cv-product__url { font-size: 8pt; color: #555; }
+  .cv-page .cv-where { margin-top: 1pt !important; }
+  .cv-page .cv-desc { margin-top: 2pt !important; max-width: none; color: #222; }
+  .cv-page .cv-aside { color: #333; }
+  .cv-page .cv-where .cv-aside { font-size: 10pt; }
+  .cv-page .cv-products { gap: 9pt 18pt; }
+  .cv-page .cv-icon { width: 24pt; height: 24pt; }
+  .cv-page .cv-iconwrap { filter: drop-shadow(0 0 .5px rgb(0 0 0 / .5)); }
+  /* a link that prints its address instead of its label: both are real text inside the link (so the
+     PDF keeps it clickable); the address carries [hidden] for the screen and shows only here */
+  .cv-page .cv-screen-only { display: none !important; }
+  .cv-page .cv-print-only { display: inline !important; }
+  .cv-page .cv-product__line { font-size: 9.2pt; margin-top: 2pt !important; color: #222; }
+  .cv-page .cv-rows { gap: 4pt; }
+  .cv-page .cv-skills { gap: 4pt; }
+  .cv-page .cv-skills li { font-size: 9pt; padding: 1.5pt 7pt 2pt; border-width: 1px; border-color: #bbb; }
+  .cv-page .cv-end { margin-top: 18pt; }
+  .cv-page .cv-eof { font-size: 7.5pt; color: #777; }
+}

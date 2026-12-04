@@ -1,18 +1,19 @@
 // Reverse-scroll checks.
-//   node tools/reverse.mjs [--vp desktop|mobile] [--n 60]
+//   node tools/reverse.mjs [--vp desktop|mobile] [--n 60] [--url http://localhost:5180/skills/]
 // 1) Path dependence: for n points across the film, arrive once scrolling DOWN and once
 //    scrolling UP (real wheel events through Lenis), land exactly on the same g, and diff
 //    every element's inline style inside the stage. Pure scenes give zero diffs.
 // 2) Reverse playback timing: scroll the whole film bottom→top at a steady pace and
 //    report frame times per scene (compare with tools/fps.mjs, which plays top→bottom).
 import { chromium } from 'playwright-core';
+import { executablePath } from './chromium.mjs';
 
 const arg = (k, d) => (process.argv.includes(`--${k}`) ? process.argv[process.argv.indexOf(`--${k}`) + 1] : d);
 const vp = arg('vp', 'desktop');
 const N = Number(arg('n', 60));
 const VIEW = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const browser = await chromium.launch({
-  executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell`,
+  executablePath,
 });
 const page = await browser.newPage({ viewport: VIEW[vp], deviceScaleFactor: 1 });
 const errors = [];

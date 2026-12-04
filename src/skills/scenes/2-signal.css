@@ -1,0 +1,208 @@
+/* Station 02: finding the signal. All selectors start with .scene--signal
+   Everything in the toy is positioned in px by 2-signal.js (left:0; top:0 + transforms). */
+
+.scene--signal .sg-layer { position: absolute; inset: 0; pointer-events: none; }
+.scene--signal .sg-slot {            /* clipped at the envelope's mouth: things slide "into" it */
+  position: absolute; left: 0; top: 0; width: 100%;
+  overflow: hidden; pointer-events: none;
+  /* 2-signal.js also cuts it to the envelope's width below the letter's foot (clip-path) */
+}
+
+/* ---------- lead cards: small cream index cards, mono ---------- */
+.scene--signal .sg-card {
+  position: absolute; left: 0; top: 0;
+  box-sizing: border-box;
+  padding: .62em .72em .7em;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 2px;
+  font: 400 var(--sg-fs, 11px) / 1.32 var(--f-mono);
+  letter-spacing: -.015em;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  box-shadow:
+    1px 1px 0 rgb(0 0 0 / .05),
+    calc(var(--sg-k) * .32) calc(var(--sg-k) * .42) calc(var(--sg-k) * .7) rgb(4 22 16 / .32);
+  transition: box-shadow .35s var(--ease-out);
+}
+.scene--signal .sg-card__co {
+  display: block;
+  font-weight: 500;
+  padding-bottom: .22em; margin-bottom: .38em;
+  border-bottom: 1px solid rgb(255 90 31 / .32);   /* the ruled line of an index card */
+}
+.scene--signal .sg-card__line {
+  display: inline;
+  color: rgb(27 29 28 / .66);
+  background: linear-gradient(rgb(255 90 31 / .3), rgb(255 90 31 / .3)) 0 88% / 0% 42% no-repeat;
+  transition: background-size .5s var(--ease-out) .08s, color .3s;
+}
+/* caught: lifted off the wall (bigger shadow), the signal gets an orange marker swipe */
+.scene--signal .sg-card.is-stuck {
+  box-shadow:
+    1px 1px 0 rgb(0 0 0 / .05),
+    calc(var(--sg-k) * .7) calc(var(--sg-k) * .95) calc(var(--sg-k) * 1.3) rgb(4 22 16 / .36);
+}
+.scene--signal .sg-card.is-stuck .sg-card__line,
+.scene--signal .sg-slot .sg-card .sg-card__line { color: var(--ink); background-size: 100% 42%; }
+
+/* ---------- the magnet ---------- */
+.scene--signal .sg-magnet {
+  all: unset;
+  position: absolute; left: 0; top: 0;
+  box-sizing: border-box;
+  cursor: grab;
+  touch-action: none;             /* only the handle stops the page from scrolling, only while dragged */
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 28%;
+  will-change: transform;
+  opacity: 0;
+}
+.scene--signal.is-dragging .sg-magnet { cursor: grabbing; }
+.scene--signal .sg-magnet__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; user-select: none;
+}
+.scene--signal .sg-magnet:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; border-radius: 10px; }
+.scene--signal .sg-magsh {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 50% 28%;
+  will-change: transform;
+  opacity: 0;
+}
+.scene--signal .sg-magsh__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: brightness(0) blur(var(--b));
+  opacity: 0;
+}
+.scene--signal .sg-magsh__img--tight { --b: 3px; }
+.scene--signal .sg-magsh__img--soft { --b: 14px; }
+
+/* field lines: loops from tip to tip, rippling outwards while the magnet moves */
+.scene--signal .sg-lines {
+  position: absolute; left: 0; top: 0; overflow: visible;
+  pointer-events: none; opacity: 0;
+}
+.scene--signal .sg-lines__p {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 1.5 6;
+  vector-effect: non-scaling-stroke;
+  opacity: .35;
+}
+.scene--signal .sg-lines__glow { fill: var(--mint); opacity: 0; filter: blur(6px); }
+.scene--signal.is-humming .sg-lines__p { animation: sg-ripple 1.15s ease-in-out infinite; }
+.scene--signal.is-humming .sg-lines__glow { animation: sg-glow 1.15s ease-in-out infinite; }
+@keyframes sg-ripple { 0%, 100% { opacity: .12; } 35% { opacity: .7; } }
+@keyframes sg-glow { 0%, 100% { opacity: .1; } 40% { opacity: .45; } }
+
+/* ---------- envelope, plane, trail ---------- */
+.scene--signal .sg-env {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.scene--signal .sg-env__img,
+.scene--signal .sg-env__sh { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene--signal .sg-env__sh--floor { transform-origin: 50% 100%; --so: .32; --sb: 8px; }
+.scene--signal .sg-env__sh--wall { --so: .2; --sb: 14px; }
+
+.scene--signal .sg-plane {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.scene--signal .sg-plane__img {
+  position: absolute; opacity: 0;
+  filter: drop-shadow(calc(var(--sg-k) * .5) calc(var(--sg-k) * .7) calc(var(--sg-k) * .5) rgb(0 0 0 / .22));
+}
+.scene--signal .sg-plane-sh {
+  position: absolute; left: 0; top: 0; display: block;
+  background: radial-gradient(closest-side, rgb(0 0 0 / .5), rgb(0 0 0 / 0));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.scene--signal .sg-trail {
+  position: absolute; left: -2.5px; top: -2.5px; display: block;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--cream);
+  opacity: 0;
+}
+
+/* ---------- the letter ---------- */
+.scene--signal .sg-letter {
+  position: absolute; left: 0; top: 0;
+  box-sizing: border-box;
+  padding: calc(var(--sg-k) * .95) calc(var(--sg-k) * 1.05) calc(var(--sg-k) * 3.4);
+  background:
+    linear-gradient(rgb(27 29 28 / .045) 1px, transparent 1px) 0 calc(var(--sg-k) * .95) / 100% 1.5em,
+    var(--cream);
+  color: var(--ink);
+  border-radius: 2px;
+  font: 400 calc(var(--sg-fs) * 1.12) / 1.5 var(--f-mono);
+  letter-spacing: -.015em;
+  box-shadow: 1px 2px 0 rgb(0 0 0 / .05), calc(var(--sg-k) * .5) calc(var(--sg-k) * .7) calc(var(--sg-k) * 1.3) rgb(4 22 16 / .34);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.scene--signal .sg-letter p { margin: 0; }
+.scene--signal .sg-letter__meta {
+  font-size: .8em; color: rgb(27 29 28 / .55);
+  padding-bottom: .45em; margin-bottom: .55em !important;
+  border-bottom: 1px solid rgb(255 90 31 / .32);
+}
+.scene--signal .sg-letter__meta span { color: var(--orange); }
+.scene--signal .sg-letter__meta b { font-weight: 500; color: var(--ink); }
+.scene--signal .sg-letter__to { font-size: .86em; color: rgb(27 29 28 / .6); margin-bottom: .5em !important; }
+.scene--signal .sg-letter__body { display: grid; white-space: pre-line; }
+.scene--signal .sg-letter__body > * { grid-area: 1 / 1; }
+.scene--signal .sg-letter__ghost { visibility: hidden; }
+.scene--signal .sg-letter__cur {
+  display: inline-block; width: .55em; height: 1.05em; margin-left: .08em; vertical-align: -.18em;
+  background: var(--orange);
+}
+.scene--signal .sg-letter.is-done .sg-letter__cur { animation: sg-blink 1.05s steps(1) infinite; }
+@keyframes sg-blink { 50% { opacity: 0; } }
+
+/* ---------- controls on the floor ---------- */
+.scene--signal .sg-ctrl {
+  position: absolute; left: 0; top: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--sg-k) * .55);
+  opacity: 0;
+  pointer-events: none;
+}
+.scene--signal .sg-ctrl__row { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.scene--signal .sg-btn:not([hidden]) { animation: sg-pop .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.scene--signal .sg-btn[hidden] { display: none; }
+@keyframes sg-pop { from { opacity: 0; transform: translateY(6px) scale(.86); } to { opacity: 1; transform: none; } }
+/* ↺ again sits on the wall, its right edge just left of the envelope */
+.scene--signal .sg-again { position: absolute; left: 0; top: 0; translate: -100% -50%; opacity: 0; white-space: nowrap; }
+.scene--signal .sg-status:focus { outline: none; }
+/* details for screen readers only (which leads were caught, the drafted email) */
+.scene--signal .sg-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.scene--signal .sg-status {
+  margin: 0;
+  font: 500 max(11px, calc(var(--u) * .95)) / 1.4 var(--f-mono);
+  color: rgb(27 29 28 / .72);
+  letter-spacing: -.01em;
+}
+
+@media (max-width: 767px) {
+  .scene--signal .sg-card { padding: 5px 7px 6px; line-height: 1.24; }
+  .scene--signal .sg-letter { font-size: 11px; padding: 10px 11px 30px; }
+  .scene--signal .sg-status { font-size: 11px; }
+  .scene--signal .sg-ctrl { gap: 6px; }
+  .scene--signal .sg-magsh__img--soft { --b: 9px; }
+}
+
+.scene--signal .sg-magfloor { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+.scene--signal .sg-magfloor__img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; --so: .4; --sb: 6px; }

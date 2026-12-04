@@ -1,0 +1,304 @@
+/* Station 05: talking to users. All selectors start with .scene--listen
+   Positions (left/top/width/height) are set in px by layout() in 5-listen.js.
+   Light comes from the upper left, like the rest of the film. */
+
+.scene--listen .ls-bench,
+.scene--listen .ls-mug,
+.scene--listen .ls-depth { position: absolute; opacity: 0; will-change: transform, opacity; }
+.scene--listen .ls-ask,
+.scene--listen .ls-talk { position: absolute; }
+.scene--listen img { user-select: none; -webkit-user-drag: none; }
+
+/* ---------- the plank ---------- */
+.scene--listen .ls-bench { z-index: 1; }
+.scene--listen .ls-bench__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* contact shadow on the sand: a tight dark line under the front edge, and a soft spill to
+   the lower right (light from the upper left) */
+.scene--listen .ls-bench__floor {
+  position: absolute; left: 0; right: 0; bottom: -7%; height: 16%;
+  border-radius: 50%;
+  background: rgba(30, 24, 14, .5);
+  filter: blur(3px);
+}
+.scene--listen .ls-bench__floor::after {
+  content: ''; position: absolute; left: 3%; right: -7%; top: 20%; height: 260%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 24, 14, .3), rgba(30, 24, 14, 0));
+  filter: blur(8px);
+}
+/* where the plank's back edge meets the wall */
+.scene--listen .ls-bench__gap {
+  position: absolute; left: 1%; right: -3%; top: -10%; height: 24%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .32), rgba(0, 0, 0, 0));
+  filter: blur(6px);
+}
+
+/* ---------- the mugs (each one a half of mugs.webp, clipped in the gap) ---------- */
+.scene--listen .ls-mug { z-index: 2; }
+.scene--listen .ls-mug--them { z-index: 3; }
+.scene--listen .ls-mug__shades,
+.scene--listen .ls-mug__shade,
+.scene--listen .ls-mug__drop,
+.scene--listen .ls-mug__pose { position: absolute; inset: 0; will-change: transform; }
+.scene--listen .ls-mug__shades { opacity: 0; }
+.scene--listen .ls-mug img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* soft shadow on the wall behind (the clip is on the image, the blur on its parent: soft edges) */
+.scene--listen .ls-mug__wall {
+  position: absolute; inset: 0;
+  filter: brightness(0) blur(var(--wb, 10px)); opacity: .2;
+  translate: 4.5% -3%;
+}
+/* flattened shadow on the plank, skewed to the lower right */
+.scene--listen .ls-mug__cast {
+  position: absolute; inset: 0;
+  filter: brightness(0) blur(5px); opacity: .32;
+  transform-origin: 50% 99%;
+  transform: translate(2%, 0) skewX(-55deg) scaleY(.1);
+}
+/* dark contact right under the base */
+.scene--listen .ls-mug__contact {
+  position: absolute; bottom: -2.2%; width: 25%; height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(45, 28, 12, .6), rgba(45, 28, 12, .22) 55%, rgba(45, 28, 12, 0));
+  filter: blur(1.5px);
+}
+.scene--listen .ls-mug--me .ls-mug__contact { left: 19%; }
+.scene--listen .ls-mug--them .ls-mug__contact { left: 55.7%; }
+
+/* the "tink": three short strokes where the rims touch */
+.scene--listen .ls-tink {
+  position: absolute; z-index: 4; aspect-ratio: 1;
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.scene--listen .ls-tink i {
+  position: absolute; left: calc(50% - 1.5px); bottom: 18%; width: 3px; height: 38%;
+  border-radius: 3px; background: var(--cream);
+  transform-origin: 50% 160%;
+}
+.scene--listen .ls-tink i:nth-child(1) { rotate: -42deg; }
+.scene--listen .ls-tink i:nth-child(3) { rotate: 42deg; }
+
+/* ---------- steam: S-curves rising off each coffee (transform/opacity only) ---------- */
+.scene--listen .ls-steam {
+  position: absolute; width: 22%; height: 150%;
+  translate: -50% -100%;
+  opacity: 0; pointer-events: none;
+}
+.scene--listen .ls-heat,
+.scene--listen .ls-heat__more { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.scene--listen .ls-wisp {
+  position: absolute; bottom: 0; left: var(--x); width: 46%; height: 70%; margin-left: -23%;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: ls-wisp var(--d, 4s) linear var(--delay, 0s) infinite;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 26%, #000 55%, transparent);
+  mask-image: linear-gradient(to top, transparent, #000 26%, #000 55%, transparent);
+  will-change: transform, opacity;
+}
+.scene--listen .ls-wisp svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  transform: scaleX(var(--flip, 1));
+  filter: blur(calc(var(--sw, 3px) * .7));
+}
+.scene--listen .ls-wisp path { fill: none; stroke: var(--cream); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scene--listen .ls-wisp__glow { stroke-width: calc(var(--sw, 3px) * 4.6); opacity: .2; }
+.scene--listen .ls-wisp__core { stroke-width: var(--sw, 3px); opacity: .8; }
+@keyframes ls-wisp {
+  0%   { transform: translate3d(0, 16%, 0) scale(.55, .45) skewX(0deg); opacity: 0; }
+  22%  { opacity: 1; }
+  55%  { transform: translate3d(var(--sx), -22%, 0) scale(.95, .9) skewX(var(--sk)); opacity: .85; }
+  100% { transform: translate3d(calc(var(--sx) * -.6), -60%, 0) scale(1.35, 1.15) skewX(calc(var(--sk) * -1)); opacity: 0; }
+}
+.scene--listen:not(.is-active) .ls-wisp { animation-play-state: paused; }
+
+/* ---------- what they say ---------- */
+.scene--listen .ls-talk { z-index: 4; height: 0; }
+.scene--listen .ls-talk__pop {
+  position: absolute; right: 0; bottom: 0; width: 100%;
+  text-align: right;
+  opacity: 0;
+  transform-origin: calc(100% - 30px) 100%;
+  will-change: transform, opacity;
+}
+.scene--listen .ls-bubble { text-align: left; transform-origin: calc(100% - 30px) 100%; }
+.scene--listen .ls-bubble__txt { display: block; text-wrap: pretty; }   /* no one-word last lines */
+/* the real problem: as narrow as it can be without adding a line, so its lines come out even
+   (width measured by layout()) */
+.scene--listen .ls-bubble.is-final { max-width: var(--ls-final-w, 100%); }
+
+/* ---------- what you ask ---------- */
+.scene--listen .ls-ask { z-index: 4; }
+.scene--listen .ls-slotwrap,
+.scene--listen .ls-q,
+.scene--listen .ls-done { opacity: 0; will-change: transform, opacity; }
+.scene--listen .ls-slot {
+  position: relative;
+  height: calc(var(--u) * 2.6);
+  margin-bottom: calc(var(--u) * .9);
+}
+.scene--listen .ls-slot__ask {
+  position: absolute; left: 0; bottom: .25em;
+  font: 500 max(11px, calc(var(--u) * 1.1)) / 1.2 var(--f-mono);
+  color: var(--mint);
+}
+.scene--listen .ls-slot__note {
+  position: absolute; left: 0; bottom: 0;
+  white-space: nowrap;
+  font: italic 400 calc(var(--u) * 2.05) / 1.1 var(--f-serif);
+  color: var(--cream);
+  transform-origin: 0 100%;
+}
+.scene--listen .ls-qs { position: relative; }
+.scene--listen .ls-list {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: calc(var(--u) * .8);
+}
+.scene--listen .ls-q { max-width: calc(100% - var(--u) * 1.8); }
+/* picked: mint while they answer; tried: dimmed, no lift (still in the tab order) */
+.scene--listen .ls-q .st-chip.is-picked { background: var(--mint); }
+.scene--listen .ls-q .st-chip[aria-disabled="true"] { cursor: default; transform: none; }
+/* dealt by hand: a little crooked */
+.scene--listen .ls-q:nth-child(1) { rotate: -.7deg; }
+.scene--listen .ls-q:nth-child(2) { rotate: .5deg; translate: calc(var(--u) * 1.6) 0; }
+.scene--listen .ls-q:nth-child(3) { rotate: -.35deg; translate: calc(var(--u) * .6) 0; }
+
+/* ---------- the end: the real problem is the product ---------- */
+.scene--listen .ls-done {
+  /* the card takes the slot's place too (the slot hides when the toy is done) */
+  position: absolute; left: 0; width: 100%;
+  top: calc(var(--u) * -3.5);
+}
+.scene--listen .ls-card {
+  display: grid; grid-template-columns: auto 1fr; align-items: center;
+  gap: calc(var(--u) * 1.4);
+  width: max-content; max-width: 100%; box-sizing: border-box;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2.2) calc(var(--u) * 1.5) calc(var(--u) * 1.5);
+  border-radius: 16px;
+  color: var(--ink); background: var(--cream);
+  box-shadow:
+    0 calc(var(--u) * .3) calc(var(--u) * .9) rgb(0 0 0 / .2),
+    calc(var(--u) * .6) calc(var(--u) * 1.2) calc(var(--u) * 2.4) rgb(0 0 0 / .18);
+  transform-origin: 18% 0;
+  rotate: 0deg;
+}
+.scene--listen .ls-card__icon {
+  display: block; width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2);
+  border-radius: 23%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .22);
+}
+.scene--listen .ls-card__body > p { margin: 0; }
+.scene--listen .ls-card__body > .ls-card__kick {
+  font: 400 max(10px, calc(var(--u) * 1)) / 1.2 var(--f-mono);
+  color: rgb(27 29 28 / .55);
+}
+.scene--listen .ls-card__body > .ls-card__title {
+  margin-top: .3em;
+  font: 800 calc(var(--u) * 3) / 1 var(--f-grot);
+  letter-spacing: -0.035em;
+}
+.scene--listen .ls-card__body > .ls-card__line {
+  margin-top: .65em;
+  font: 500 max(12px, calc(var(--u) * 1.2)) / 1.3 var(--f-mono);
+}
+.scene--listen .ls-card__line b { color: var(--orange); font-weight: 500; }
+.scene--listen .ls-done__row {
+  display: flex; align-items: center; gap: calc(var(--u) * 2.4);
+  margin-top: calc(var(--u) * .8); padding-left: calc(var(--u) * .4);
+}
+.scene--listen .ls-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 400 max(12px, calc(var(--u) * 1.1)) / 1 var(--f-mono);
+  color: var(--cream);
+  text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px;
+}
+.scene--listen .ls-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+/* the link row came down onto the sand (very short screens; set by layout()): ink, like the
+   depth line, with the same orange underline */
+.scene--listen.ls--row-sand .ls-link,
+.scene--listen.ls--row-sand .st-again { color: var(--ink); }
+
+/* ---------- depth, on the floor ---------- */
+.scene--listen .ls-depth {
+  z-index: 2; margin: 0;
+  display: flex; align-items: center; gap: .55em;
+  white-space: nowrap;
+  font: 500 max(11px, calc(var(--u) * 1.05)) / 1 var(--f-mono);
+  color: rgb(27 29 28 / .6);
+}
+.scene--listen .ls-depth span { margin-right: .15em; }
+.scene--listen .ls-pip {
+  display: inline-block; box-sizing: border-box;
+  width: .75em; height: .75em; border-radius: 50%;
+  border: 1.5px solid currentColor;
+  transition: background-color .2s, border-color .2s;
+}
+.scene--listen .ls-pip.is-on { background: var(--orange); border-color: var(--orange); }
+
+/* hidden copy that layout() measures (never seen, never focused) */
+.scene--listen .ls-meas {
+  position: absolute; left: 0; top: 0; z-index: -1;
+  visibility: hidden; pointer-events: none;
+}
+.scene--listen .ls-meas .ls-ask { position: relative; }
+.scene--listen .ls-meas__talk { text-align: right; }
+
+/* screen readers only */
+.scene--listen .ls-sr {
+  position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  /* the note sits on the hint's line in the text column (set by layout()); the hint
+     already says "ask the next question", so no slot label here */
+  .scene--listen .ls-slot {
+    position: absolute; left: 0; right: 0; margin: 0;
+    top: var(--ls-slot-top, -30px); height: var(--ls-slot-h, 22px);
+  }
+  .scene--listen .ls-slot__ask { display: none; }
+  .scene--listen .ls-done { top: calc(var(--ls-slot-top, -30px) + 14px); }   /* clear of the proof line */
+  .scene--listen.ls--tight .ls-done { top: calc(var(--ls-slot-top, -30px) + 8px); }
+  .scene--listen .ls-slot__note { font-size: 17px; }
+  .scene--listen .ls-list { gap: 7px; }
+  .scene--listen .ls-q { max-width: calc(100% - 8px); }
+  .scene--listen .ls-q:nth-child(2) { translate: 6px 0; }
+  .scene--listen .ls-q:nth-child(3) { translate: 2px 0; }
+  .scene--listen .ls-card { gap: 12px; padding: 12px 18px 12px 12px; border-radius: 14px; }
+  .scene--listen .ls-card__icon { width: 46px; height: 46px; }
+  .scene--listen .ls-card__body > .ls-card__title { font-size: 25px; }
+  .scene--listen .ls-done__row { gap: 20px; margin-top: 6px; }
+  .scene--listen .ls-mug__wall { --wb: 6px; }
+  /* smallest phones (set by layout() only when nothing else makes room) */
+  .scene--listen.ls--tight .ls-list { gap: 3px; }
+  /* the depth line stamped on the plank's front edge, so the plank can stand at the very
+     front of the floor (layout() centres it on the face) */
+  .scene--listen.ls--stamp .ls-depth {
+    translate: 0 -50%;
+    font-size: 10.5px;
+    color: rgb(48 28 10 / .78);
+    text-shadow: 0 1px 0 rgb(255 226 180 / .28);   /* pressed into the wood: lit lower lip */
+  }
+  .scene--listen.ls--stamp .ls-pip { border-width: 1.25px; }
+  /* the bubble beside the mugs (set by layout() on the smallest phones): its tail comes out of
+     its right side, level with the rims, and it pops from there */
+  .scene--listen.ls--side .ls-bubble::after {
+    left: auto; right: -7px;
+    bottom: clamp(6px, var(--ls-tail-b, 12px), calc(100% - 26px));
+    transform: rotate(-45deg);
+  }
+  /* the smallest phones: the bubble keeps less air around its words */
+  .scene--listen.ls--side .ls-bubble,
+  .scene--listen.ls--tight .ls-bubble { padding: 8px 12px; line-height: 1.25; }
+  .scene--listen.ls--side .ls-talk__pop,
+  .scene--listen.ls--side .ls-bubble { transform-origin: 100% 70%; }
+}
+/* the narrowest phones: a slimmer card, so "that's the product." and its line stay on one line
+   each and the link row stays up on the green */
+@media (max-width: 339px) {
+  .scene--listen .ls-card { gap: 10px; padding: 12px 14px 12px 10px; }
+  .scene--listen .ls-card__icon { width: 38px; height: 38px; }
+  .scene--listen .ls-card__body > .ls-card__title { font-size: 23.5px; }
+}

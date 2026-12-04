@@ -1,0 +1,480 @@
+/* Station 03: shipping with a team. All selectors start with .scene--ship
+   --k  : the toy's unit in px (desktop = 1u)   --ck : the brief cards' unit in px
+   Light comes from the upper left, as in the film: wall shadows fall right and a little up. */
+
+/* the layer is full-stage; clip it so cards falling off-stage never add scrollable overflow */
+.scene--ship { overflow: clip; }
+
+.scene--ship .sh-plank,
+.scene--ship .sh-dock,
+.scene--ship .sh-phone,
+.scene--ship .sh-note,
+.scene--ship .sh-ctrl { position: absolute; opacity: 0; will-change: transform, opacity; }
+
+/* ---------- the plank: a low oak bench pushed against the wall ---------- */
+.scene--ship .sh-plank { z-index: 1; }
+.scene--ship .sh-plank__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene--ship .sh-plank__floor {      /* its shadow on the sand */
+  position: absolute; left: 1.5%; right: -2.5%; top: 72%; height: 62%;
+  background: radial-gradient(closest-side, rgb(40 28 12 / .42), rgb(40 28 12 / .18) 55%, transparent);
+  filter: blur(5px);
+}
+.scene--ship .sh-plank__wall {       /* and on the wall behind its back edge */
+  position: absolute; left: 1%; right: -1.5%; top: -46%; height: 60%;
+  background: linear-gradient(to top, rgb(4 22 16 / .38), rgb(4 22 16 / .12) 45%, transparent);
+  filter: blur(4px);
+  transform: translateX(calc(var(--k) * .6));
+}
+/* contact shadows where things stand on the top face */
+.scene--ship .sh-contact {
+  position: absolute; opacity: 0;
+  background: radial-gradient(closest-side, rgb(30 18 6 / .5), rgb(30 18 6 / .2) 60%, transparent);
+  filter: blur(2px);
+  transform: translateX(calc(var(--k) * .5));
+}
+
+/* ---------- the dock: an oak block with a slot; the phone stands in it ---------- */
+.scene--ship .sh-dock { background-repeat: no-repeat; }
+.scene--ship .sh-dock--back {
+  z-index: 2;
+  border-radius: calc(var(--k) * .45) calc(var(--k) * .45) 0 0;
+  box-shadow: inset 0 calc(var(--k) * .12) 0 rgb(255 240 210 / .25);
+}
+.scene--ship .sh-dock--front {
+  z-index: 4;
+  border-radius: 0 0 calc(var(--k) * .3) calc(var(--k) * .3);
+  box-shadow:
+    inset calc(var(--k) * .5) 0 calc(var(--k) * .5) calc(var(--k) * -.3) rgb(60 34 10 / .35),
+    inset calc(var(--k) * -.5) 0 calc(var(--k) * .5) calc(var(--k) * -.3) rgb(60 34 10 / .35);
+}
+.scene--ship .sh-dock--front::before {   /* the slot's shadow, right where the phone goes in */
+  content: ''; position: absolute; top: calc(var(--k) * -.12); height: calc(var(--k) * .7);
+  left: var(--slot-x, 10%); right: calc(var(--slot-x, 10%) - var(--k) * .6);
+  background: radial-gradient(60% 100% at 50% 0, rgb(40 20 4 / .5), rgb(40 20 4 / 0) 100%);
+  filter: blur(1.5px);
+}
+
+/* ---------- the phone ---------- */
+.scene--ship .sh-phone { z-index: 3; transform-origin: 50% 100%; }
+.scene--ship .sh-phone__body { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.scene--ship .sh-screen {
+  position: absolute; overflow: hidden; isolation: isolate;
+  background: var(--ink);
+  font-family: var(--f-grot); line-height: 1.2; color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.scene--ship .sh-glass {               /* a faint sheen on the glass */
+  position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background: linear-gradient(118deg, rgb(255 255 255 / .13) 0%, rgb(255 255 255 / .04) 26%, transparent 38%);
+}
+.scene--ship .sh-berry {
+  position: absolute; z-index: 2; pointer-events: none;
+  transform-origin: 50% 92%; opacity: 0;
+  will-change: transform, opacity;
+}
+.scene--ship .sh-berry__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: drop-shadow(0 .35em .45em rgb(27 29 28 / .28));
+  will-change: transform;
+}
+
+/* install overlay: the app icon fills up like an App Store update */
+.scene--ship .sh-inst {
+  position: absolute; inset: 0; z-index: 8; opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4em;
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
+}
+.scene--ship .sh-inst__icon {
+  position: relative; width: 6.4em; height: 6.4em; border-radius: 1.5em; overflow: hidden;
+  box-shadow: 0 .5em 1.4em rgb(0 0 0 / .45);
+}
+.scene--ship .sh-inst__icon img { width: 100%; height: 100%; }
+.scene--ship .sh-inst__pie {
+  position: absolute; inset: 0;
+  background: conic-gradient(transparent calc(var(--pr, 0) * 360deg), rgb(10 12 11 / .6) 0);
+}
+.scene--ship .sh-inst__t { font: 500 .85em/1 var(--f-mono); color: rgb(244 236 221 / .7); letter-spacing: .02em; }
+
+/* ---------- the pile of briefs ---------- */
+.scene--ship .sh-stack { position: absolute; z-index: 6; }
+.scene--ship .sh-cardwrap { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform, opacity; }
+.scene--ship .sh-card {
+  position: absolute; inset: 0;
+  padding: calc(var(--ck) * 1.05) calc(var(--ck) * 1.2) 0;
+  border-radius: calc(var(--ck) * .3);
+  color: var(--ink);
+  background:
+    linear-gradient(170deg, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 55%),
+    color-mix(in srgb, var(--cream) 78%, white);
+  box-shadow:
+    0 0 0 .5px rgb(60 40 20 / .12),
+    calc(var(--ck) * .85) calc(var(--ck) * -.3) calc(var(--ck) * 1.3) rgb(4 22 16 / .3),
+    calc(var(--ck) * .15) calc(var(--ck) * .15) calc(var(--ck) * .25) rgb(4 22 16 / .18);
+  transform-origin: 50% 70%;
+  will-change: transform, opacity;
+}
+.scene--ship .sh-card > p { margin: 0; }
+.scene--ship .sh-card__h {
+  display: flex; justify-content: space-between;
+  padding-bottom: calc(var(--ck) * .5);
+  border-bottom: 1.5px solid rgb(255 90 31 / .55);       /* an index card's red rule */
+  font: 500 max(8px, calc(var(--ck) * .82)) / 1.2 var(--f-mono);
+  color: rgb(27 29 28 / .55);
+}
+.scene--ship .sh-card__l {
+  margin-top: calc(var(--ck) * .78) !important;
+  font: 500 max(7.5px, calc(var(--ck) * .68)) / 1 var(--f-mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--orange);
+}
+.scene--ship .sh-card__m {
+  margin-top: calc(var(--ck) * .3) !important;
+  font: 650 calc(var(--ck) * 1.42) / 1.06 var(--f-grot); letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.scene--ship .sh-card__r {
+  margin-top: calc(var(--ck) * .3) !important;
+  font: 400 max(8.5px, calc(var(--ck) * .9)) / 1.38 var(--f-mono);
+  color: rgb(27 29 28 / .78);
+  text-wrap: pretty;
+}
+/* the stamp: double-ruled, inked unevenly. It has its own zone: the bare paper in the card's
+   bottom-right corner, under the research note, so the ink never lands on his words */
+.scene--ship .sh-stamp {
+  position: absolute; right: calc(var(--ck) * 1.1); bottom: calc(var(--ck) * .85);
+  padding: calc(var(--ck) * .38) calc(var(--ck) * .62) calc(var(--ck) * .32);
+  border: calc(var(--ck) * .16) solid var(--orange);
+  border-radius: calc(var(--ck) * .35);
+  box-shadow: inset 0 0 0 calc(var(--ck) * .12) color-mix(in srgb, var(--cream) 78%, white), inset 0 0 0 calc(var(--ck) * .22) var(--orange);
+  color: var(--orange); text-align: center;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(100deg, #000 50%, rgb(0 0 0 / .62));
+          mask-image: linear-gradient(100deg, #000 50%, rgb(0 0 0 / .62));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.scene--ship .sh-stamp b { display: block; font: 800 calc(var(--ck) * 1.3) / 1 var(--f-grot); letter-spacing: .1em; text-transform: uppercase; }
+.scene--ship .sh-stamp span { display: block; margin-top: calc(var(--ck) * .2); font: 500 max(7px, calc(var(--ck) * .66)) / 1 var(--f-mono); letter-spacing: .05em; }
+
+/* ---------- what's new (on the wall) ---------- */
+.scene--ship .sh-note { z-index: 3; color: var(--cream); pointer-events: none; }
+.scene--ship .sh-note > p { margin: 0; }
+.scene--ship .sh-note__k {
+  font: 500 max(11px, calc(var(--k) * 1.1)) / 1.3 var(--f-mono); color: var(--mint); letter-spacing: .02em;
+}
+.scene--ship .sh-note__hash { color: var(--orange); }
+.scene--ship .sh-note__k em { display: inline-block; font-style: normal; color: rgb(244 236 221 / .75); }
+.scene--ship .sh-note__v {
+  margin-top: calc(var(--k) * .35) !important;
+  font: 800 calc(var(--k) * 3.3) / 1 var(--f-grot); letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.scene--ship .sh-note__n { display: inline-block; color: var(--orange); will-change: transform; }
+.scene--ship .sh-note__t {
+  margin-top: calc(var(--k) * .7) !important;
+  font: italic 400 calc(var(--k) * 2.05) / 1.08 var(--f-serif);
+  color: rgb(244 236 221 / .92);
+  text-wrap: balance;
+}
+/* short phones: the release line folds away (still in the DOM for screen readers); on the very
+   shortest, the '## what's new' line too, and only the version stays */
+.scene--ship .sh-note.is-short .sh-note__t,
+.scene--ship .sh-note.is-tiny .sh-note__k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scene--ship .sh-note.is-tiny .sh-note__v { margin-top: 0 !important; }
+
+/* ---------- controls ---------- */
+.scene--ship .sh-ctrl { z-index: 7; display: flex; align-items: center; gap: calc(var(--k) * 1.2); }
+.scene--ship .sh-ctrl [hidden] { display: none; }
+/* "↺ again" fades in as the briefs come back, dimmed until they've landed */
+.scene--ship .sh-again { transition: opacity .35s var(--ease-out); }
+.scene--ship .sh-again[aria-disabled="true"] { opacity: .45; cursor: default; }
+@starting-style { .scene--ship .sh-again[aria-disabled] { opacity: 0; } }   /* as specific as the rule above */
+.scene--ship .sh-count { font: 500 max(11px, calc(var(--k) * 1.05)) / 1.2 var(--f-mono); color: rgb(244 236 221 / .72); white-space: nowrap; }
+.scene--ship .sh-sr,
+.scene--ship .sh-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* =============================================================================================
+   The app. The screen is 24em wide; every size inside is in em. Blocks are placed by top.
+   ============================================================================================= */
+.scene--ship .sp { position: absolute; inset: 0; display: none; overflow: hidden; }
+.scene--ship .sp.is-on { display: block; }
+.scene--ship .sp > * { position: absolute; margin: 0; will-change: transform, opacity; }
+.scene--ship .sp p { margin: 0; }
+.scene--ship .sp :where(small, b, span) { display: block; }
+
+/* status bar */
+.scene--ship .sp-sb {
+  left: 0; right: 0; top: 0; height: 3.3em;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .35em 2.2em 0 2.5em; color: var(--ink);
+}
+.scene--ship .sp-sb b { font: 600 1em/1 var(--f-grot); letter-spacing: -.01em; }
+.scene--ship .sp-isl { position: absolute; left: 50%; top: .7em; width: 6.6em; height: 1.95em; margin-left: -3.3em; border-radius: 1em; background: black; }
+.scene--ship .sp-bat { position: relative; width: 1.8em; height: .88em; border: .1em solid currentColor; border-radius: .3em; opacity: .85; }
+.scene--ship .sp-bat i { position: absolute; left: .1em; top: .1em; bottom: .1em; width: 62%; border-radius: .12em; background: currentColor; }
+.scene--ship .sp-ver { left: 0; right: 0; bottom: 2.4em; text-align: center; }
+.scene--ship .sp-ver span { font: 400 .62em/1 var(--f-mono); color: rgb(27 29 28 / .4); }
+
+/* camera corner brackets (shared) */
+.scene--ship .sp-c { position: absolute; width: 1.6em; height: 1.6em; border: 0 solid currentColor; }
+.scene--ship .sp-c--tl { left: 1em; top: 1em; border-width: .22em 0 0 .22em; border-top-left-radius: .5em; }
+.scene--ship .sp-c--tr { right: 1em; top: 1em; border-width: .22em .22em 0 0; border-top-right-radius: .5em; }
+.scene--ship .sp-c--bl { left: 1em; bottom: 1em; border-width: 0 0 .22em .22em; border-bottom-left-radius: .5em; }
+.scene--ship .sp-c--br { right: 1em; bottom: 1em; border-width: 0 .22em .22em 0; border-bottom-right-radius: .5em; }
+
+/* ---------- 0.0.9: first build. raw, cramped, mono, works ---------- */
+.scene--ship .sp--0 { background: color-mix(in srgb, var(--cream) 14%, white); font-family: var(--f-mono); }
+.scene--ship .s0-head {
+  left: 0; right: 0; top: 3.3em; height: 3em; padding: 0 1em;
+  display: flex; align-items: center; justify-content: space-between;
+  background: color-mix(in srgb, var(--ink) 9%, white);
+  border-bottom: .09em solid color-mix(in srgb, var(--ink) 32%, white);
+}
+.scene--ship .s0-head b { font: 500 1.05em/1 var(--f-mono); letter-spacing: .01em; }
+.scene--ship .s0-head u { font-size: .78em; color: color-mix(in srgb, var(--ink) 70%, white); }
+.scene--ship .s0-cam {
+  left: .9em; right: .9em; top: 6.9em; height: 14em;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--ink) 92%, black);
+  color: color-mix(in srgb, var(--cream) 60%, transparent);
+}
+.scene--ship .s0-cam > span { font-size: .72em; }
+.scene--ship .s0-res { left: .9em; right: .9em; top: 21.6em; }
+.scene--ship .s0-res b { font: 500 1.12em/1.25 var(--f-mono); }
+.scene--ship .s0-res > span { font-size: .85em; margin-top: .2em; }
+.scene--ship .s0-res small { margin-top: .45em; font-size: .68em; line-height: 1.3; color: color-mix(in srgb, var(--ink) 58%, white); }
+.scene--ship .s0-btn {
+  left: .9em; right: .9em; top: 31.4em; height: 3.1em;
+  display: grid; place-items: center;
+  background: var(--ink); color: white;
+}
+.scene--ship .s0-btn span { font: 500 .95em/1 var(--f-mono); letter-spacing: .24em; }
+
+/* ---------- 0.0.13: free scans + promo codes (a little tidier) ---------- */
+.scene--ship .s1-free {
+  left: 0; right: 0; top: 6.3em; height: 2.5em; padding: 0 1em;
+  display: flex; align-items: center; justify-content: space-between;
+  background: color-mix(in srgb, var(--mint) 75%, white);
+}
+.scene--ship .s1-free b { font: 500 .74em/1 var(--f-mono); }
+.scene--ship .s1-free u { font-size: .66em; }
+.scene--ship .s1-cam { top: 9.6em; height: 12em; border-radius: .5em; color: color-mix(in srgb, var(--mint) 85%, transparent); }
+.scene--ship .s1-cam > span { color: color-mix(in srgb, var(--cream) 60%, transparent); }
+.scene--ship .s1-res { top: 22.6em; }
+.scene--ship .s1-res b { font-size: 1.3em; }
+.scene--ship .s1-btn { top: 31.4em; border-radius: .45em; }
+
+/* ---------- 0.0.16–0.0.17: designed. a real hierarchy ---------- */
+.scene--ship .sp--2 { background: color-mix(in srgb, var(--cream) 42%, white); }
+.scene--ship .s2-head {
+  left: 1.4em; right: 1.4em; top: 3.7em; height: 2.6em;
+  display: flex; align-items: center; gap: .6em;
+}
+.scene--ship .s2-head b { font: 750 1.32em/1 var(--f-grot); letter-spacing: -.03em; margin-right: auto; }
+.scene--ship .s2-av {
+  width: 2.2em; height: 2.2em; border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--ink) 25%, white) 0 .42em, transparent .45em),
+              radial-gradient(circle at 50% 118%, color-mix(in srgb, var(--ink) 25%, white) 0 .9em, transparent .93em),
+              color-mix(in srgb, var(--mint) 70%, white);
+}
+.scene--ship .s2-cam {
+  left: 1.4em; right: 1.4em; top: 7em; height: 13.4em; border-radius: 1.6em; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 45%, color-mix(in srgb, var(--wall) 30%, var(--ink)), var(--ink));
+  color: var(--cream);
+}
+.scene--ship .s2-cam .sp-c { opacity: .9; }
+.scene--ship .s2-line {
+  position: absolute; left: 2.6em; right: 2.6em; top: 30%; height: .18em; border-radius: .1em;
+  background: var(--orange); box-shadow: 0 0 .7em .1em rgb(255 90 31 / .55);
+  animation: sh-scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes sh-scan { to { transform: translateY(5.6em); } }
+.scene--ship .s2-cam small { position: absolute; left: 0; right: 0; bottom: 1.3em; text-align: center; font: 500 .7em/1 var(--f-grot); color: rgb(244 236 221 / .7); }
+.scene--ship .s2-card {
+  left: 1.4em; right: 1.4em; top: 21.5em; height: 6.4em; padding: 0 1.1em; border-radius: 1.3em;
+  display: flex; align-items: center; gap: 1em;
+  background: white; box-shadow: 0 .35em 1.1em rgb(27 29 28 / .08);
+}
+.scene--ship .s2-ring {
+  position: relative; flex: none; width: 4.4em; height: 4.4em; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(var(--orange) 0 64%, color-mix(in srgb, var(--ink) 9%, white) 0);
+}
+.scene--ship .s2-ring::before { content: ''; position: absolute; inset: .42em; border-radius: 50%; background: white; }
+.scene--ship .s2-ring b { position: relative; font: 800 1.45em/1 var(--f-grot); letter-spacing: -.04em; }
+.scene--ship .s2-info b { font: 700 1.15em/1.1 var(--f-grot); letter-spacing: -.02em; }
+.scene--ship .s2-info small { margin-top: .3em; font: 500 .74em/1.2 var(--f-grot); color: rgb(27 29 28 / .58); }
+.scene--ship .s2-chips { left: 1.4em; right: 1.4em; top: 28.7em; display: flex; gap: .4em; }
+.scene--ship .s2-chips span { padding: .5em .72em; border-radius: 1em; font: 600 .66em/1 var(--f-grot); }
+.scene--ship .s2-chips .is-hi { background: color-mix(in srgb, var(--orange) 14%, white); color: color-mix(in srgb, var(--orange) 80%, var(--ink)); }
+.scene--ship .s2-chips .is-ok { background: color-mix(in srgb, var(--mint) 55%, white); color: var(--wall-deep); }
+.scene--ship .s2-btn {
+  left: 1.4em; right: 1.4em; top: 32.6em; height: 3.7em; border-radius: 2em;
+  display: grid; place-items: center;
+  background: var(--wall); color: var(--cream);
+  box-shadow: 0 .5em 1.2em rgb(15 90 69 / .3);
+}
+.scene--ship .s2-btn span { font: 700 .98em/1 var(--f-grot); letter-spacing: -.01em; }
+.scene--ship .s2-free { left: 0; right: 0; top: 37.5em; text-align: center; }
+.scene--ship .s2-free span { font: 500 .7em/1 var(--f-grot); color: rgb(27 29 28 / .5); }
+.scene--ship .s2-toast {
+  left: 2.4em; right: 2.4em; top: 3.8em; height: 2.7em; border-radius: 1.4em; z-index: 3;
+  display: flex; align-items: center; justify-content: center; gap: .5em;
+  background: var(--ink); color: var(--cream);
+  box-shadow: 0 .6em 1.4em rgb(0 0 0 / .25);
+  opacity: 0;
+}
+.scene--ship .s2-toast span { font: 600 .76em/1 var(--f-grot); }
+.scene--ship .s2-toast i { font-style: normal; color: var(--mint); margin-right: .25em; }
+
+/* ---------- 0.0.18: it asks before tracking ---------- */
+.scene--ship .s3-priv {
+  padding: .45em .65em; border-radius: 1em;
+  font: 500 .6em/1 var(--f-mono); letter-spacing: .03em;
+  background: color-mix(in srgb, var(--mint) 55%, white); color: var(--wall-deep);
+  opacity: 0;
+}
+.scene--ship .s3-att {
+  inset: 0; z-index: 4; display: grid; place-items: center;
+  background: rgb(27 29 28 / .42);
+  opacity: 0;
+}
+.scene--ship .s3-alert {
+  position: relative; width: 17.4em; overflow: hidden; border-radius: 1.3em;
+  background: color-mix(in srgb, var(--cream) 30%, white);
+  text-align: center;
+  box-shadow: 0 1em 2.4em rgb(0 0 0 / .25);
+}
+.scene--ship .s3-alert b { padding: 1.4em 1.4em 0; font: 700 .84em/1.25 var(--f-grot); letter-spacing: -.01em; }
+.scene--ship .s3-alert small { padding: .55em 1.4em 1.1em; font: 400 .7em/1.3 var(--f-grot); color: rgb(27 29 28 / .6); }
+.scene--ship .s3-alert > span {
+  position: relative; padding: .95em 0;
+  border-top: .06em solid rgb(27 29 28 / .16);
+  font: 500 .84em/1 var(--f-grot); color: var(--wall);
+}
+.scene--ship .s3-no { font-weight: 700 !important; }
+.scene--ship .s3-no i { position: absolute; inset: 0; background: rgb(27 29 28 / .09); opacity: 0; }
+
+/* ---------- 0.0.20: a homepage that explains itself ---------- */
+.scene--ship .sp--4 {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mint) 32%, white) 0, color-mix(in srgb, var(--cream) 42%, white) 18em);
+}
+.scene--ship .s4-hello { left: 1.5em; right: 1.5em; top: 7.5em; }
+.scene--ship .s4-hello small { font: 500 .68em/1 var(--f-mono); color: rgb(27 29 28 / .55); letter-spacing: .02em; }
+.scene--ship .s4-hello b { margin-top: .45em; font: 800 2.15em/1.02 var(--f-grot); letter-spacing: -.045em; }
+.scene--ship .s4-tiles { left: 1.4em; right: 1.4em; top: 14.9em; height: 7.2em; display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+.scene--ship .s4-tiles > span { position: relative; padding: 1em; border-radius: 1.3em; display: flex; flex-direction: column; justify-content: flex-end; }
+.scene--ship .s4-tiles i { position: absolute; right: .9em; top: .9em; width: 1.6em; height: 1.6em; border-radius: 50%; }
+.scene--ship .s4-food { background: color-mix(in srgb, var(--mint) 62%, white); }
+.scene--ship .s4-food i { background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--orange) 70%, white), var(--orange)); }
+.scene--ship .s4-skin { background: color-mix(in srgb, var(--orange) 15%, var(--cream)); }
+.scene--ship .s4-skin i { border-radius: .45em; background: linear-gradient(white, color-mix(in srgb, var(--mint) 60%, white)); box-shadow: inset 0 0 0 .12em rgb(27 29 28 / .12); }
+.scene--ship .s4-tiles b { font: 750 1.08em/1 var(--f-grot); letter-spacing: -.02em; }
+.scene--ship .s4-tiles small { margin-top: .3em; font: 500 .64em/1 var(--f-grot); color: rgb(27 29 28 / .58); }
+.scene--ship .s4-scan {
+  left: 0; right: 0; top: 23.5em; width: 9.4em; height: 9.4em; margin: 0 auto; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--wall); color: var(--cream);
+  box-shadow: 0 0 0 .6em color-mix(in srgb, var(--wall) 14%, white), 0 .9em 1.8em rgb(15 90 69 / .32);
+}
+.scene--ship .s4-scan span { font: 750 1.12em/1 var(--f-grot); letter-spacing: -.02em; }
+.scene--ship .s4-recent { left: 1.4em; right: 1.4em; top: 35.1em; }
+.scene--ship .s4-recent small { margin: 0 0 .5em .2em; font: 500 .66em/1 var(--f-mono); color: rgb(27 29 28 / .5); }
+.scene--ship .s4-recent p {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 2.7em; padding: 0 .6em 0 1em; margin-top: .45em; border-radius: 1em;
+  background: white; box-shadow: 0 .2em .7em rgb(27 29 28 / .05);
+}
+.scene--ship .s4-recent b { font: 600 .84em/1 var(--f-grot); }
+.scene--ship .s4-recent i { font: normal 800 .74em/1 var(--f-grot); padding: .45em .7em; border-radius: 1em; }
+.scene--ship .s4-recent .is-mid { background: color-mix(in srgb, var(--orange) 15%, white); color: color-mix(in srgb, var(--orange) 80%, var(--ink)); }
+.scene--ship .s4-recent .is-ok { background: color-mix(in srgb, var(--mint) 55%, white); color: var(--wall-deep); }
+
+/* ---------- 0.0.24: password reset (+ a tab bar) ---------- */
+.scene--ship .sp--5 .sp-ver { display: none; }
+.scene--ship .s5-tabs, .scene--ship .s6-tabs {
+  left: 0; right: 0; bottom: 0; height: 7em; padding: .85em 1.5em 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: rgb(255 255 255 / .92); border-top: .06em solid rgb(27 29 28 / .09);
+}
+.scene--ship .s5-tabs span, .scene--ship .s6-tabs span {
+  display: flex; flex-direction: column; align-items: center; gap: .45em;
+  font: 600 .6em/1 var(--f-grot); color: rgb(27 29 28 / .45);
+}
+.scene--ship .s5-tabs i, .scene--ship .s6-tabs i { width: 1.9em; height: 1.9em; border-radius: .6em; border: .2em solid currentColor; }
+.scene--ship .s5-tabs .is-on, .scene--ship .s6-tabs .is-on { color: var(--wall); }
+.scene--ship .s5-tabs .is-on i, .scene--ship .s6-tabs .is-on i { background: currentColor; }
+.scene--ship .s5-over { inset: 0; z-index: 5; opacity: 0; }
+.scene--ship .s5-dim { position: absolute; inset: 0; background: rgb(27 29 28 / .35); }
+.scene--ship .s5-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 17.5em; padding: 1.1em 1.7em 0;
+  border-radius: 1.7em 1.7em 0 0;
+  background: white; box-shadow: 0 -.4em 2em rgb(27 29 28 / .2);
+}
+.scene--ship .s5-grab { display: block; width: 3.4em; height: .35em; margin: 0 auto 1.6em; border-radius: 1em; background: rgb(27 29 28 / .16); }
+.scene--ship .s5-sheet > b { font: 800 1.45em/1.05 var(--f-grot); letter-spacing: -.035em; }
+.scene--ship .s5-msg { display: grid !important; margin-top: .7em; font: 500 .8em/1.3 var(--f-grot); color: rgb(27 29 28 / .62); }
+.scene--ship .s5-msg > span, .scene--ship .s5-btn > span { grid-area: 1 / 1; }
+.scene--ship .s5-msg .s5-b { color: var(--wall); font-weight: 700; opacity: 0; }
+.scene--ship .s5-btn {
+  display: grid !important; place-items: center; margin-top: 1.6em; height: 3.5em; border-radius: 2em;
+  background: var(--wall); color: var(--cream); font: 700 .92em/1 var(--f-grot);
+}
+.scene--ship .s5-btn .s5-b { opacity: 0; }
+
+/* ---------- 0.0.25: a fresh look. fewer things, more room, a face ---------- */
+.scene--ship .sp--6 { background: var(--cream); }
+.scene--ship .sp--6 .sp-sb { color: var(--ink); }
+.scene--ship .s6-head { left: 1.6em; right: 1.6em; top: 3.8em; height: 2.6em; display: flex; align-items: center; gap: .6em; }
+.scene--ship .s6-head img { width: 2.2em; height: 2.2em; border-radius: .6em; }
+.scene--ship .s6-head b { font: 750 1.08em/1 var(--f-grot); letter-spacing: -.025em; margin-right: auto; }
+.scene--ship .s6-hero { left: 1.6em; width: 14.5em; top: 8.2em; }
+.scene--ship .s6-hero b { font: 800 2.3em/.98 var(--f-grot); letter-spacing: -.05em; }
+.scene--ship .s6-hero em { font: italic 400 1.12em/1 var(--f-serif); letter-spacing: -.01em; color: var(--wall); }
+.scene--ship .s6-card {
+  left: 1.4em; right: 1.4em; top: 15.4em; height: 14.4em; padding: 1.4em 1.5em; border-radius: 1.7em;
+  background: white; box-shadow: 0 .9em 2.2em rgb(27 29 28 / .08), 0 .1em .3em rgb(27 29 28 / .05);
+}
+.scene--ship .s6-card small { font: 500 .64em/1 var(--f-mono); color: rgb(27 29 28 / .5); letter-spacing: .02em; }
+.scene--ship .s6-name { margin-top: .4em; font: 700 1.2em/1 var(--f-grot); letter-spacing: -.02em; }
+.scene--ship .s6-score { display: flex !important; align-items: center; gap: .55em; margin-top: .6em; }
+.scene--ship .s6-score b { font: 800 4.4em/.9 var(--f-grot); letter-spacing: -.06em; }
+.scene--ship .s6-score span {
+  padding: .5em .8em; border-radius: 1em; font: 700 .74em/1 var(--f-grot);
+  background: color-mix(in srgb, var(--orange) 15%, white); color: color-mix(in srgb, var(--orange) 80%, var(--ink));
+}
+.scene--ship .s6-card p { margin-top: .8em; font: 500 .82em/1.3 var(--f-grot); color: rgb(27 29 28 / .62); }
+.scene--ship .s6-share {
+  position: absolute; left: 2em; bottom: 1.9em; padding: .62em 1em; border-radius: 2em;
+  font: 700 .74em/1 var(--f-grot); color: var(--wall);
+  box-shadow: inset 0 0 0 .14em color-mix(in srgb, var(--wall) 30%, white);
+}
+.scene--ship .s6-scan {
+  left: 1.4em; right: 1.4em; top: 31.6em; height: 3.9em; border-radius: 2em;
+  display: flex; align-items: center; justify-content: center; gap: .6em;
+  background: var(--wall); color: var(--cream);
+  box-shadow: 0 .6em 1.4em rgb(15 90 69 / .28);
+}
+.scene--ship .s6-scan span { font: 700 1em/1 var(--f-grot); letter-spacing: -.01em; }
+.scene--ship .s6-scan i { width: .6em; height: .6em; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 .22em rgb(255 90 31 / .3); }
+.scene--ship .s6-tabs { background: rgb(255 255 255 / .55); }
+
+/* nothing loops while the station is off stage */
+.scene--ship:not(.is-active) .s2-line { animation-play-state: paused; }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .scene--ship .sh-note__k { font-size: 11px; }
+  .scene--ship .sh-note__v { font-size: 27px; margin-top: 3px !important; }
+  .scene--ship .sh-note__t { font-size: 15px; margin-top: 5px !important; line-height: 1.1; }
+  /* the controls stand on the sand in front of the plank: dark ink, like the other stations' floor lines */
+  .scene--ship .sh-ctrl { gap: 14px; }
+  .scene--ship .sh-count { font-size: 11px; color: rgb(27 29 28 / .72); }
+  .scene--ship .sh-again { color: var(--ink); }
+  .scene--ship .sh-inst__t { display: none; }
+  /* the briefs are his words: readable small print at arm's length */
+  .scene--ship .sh-card__h { font-size: 9px; }
+  .scene--ship .sh-card__l { font-size: 9px; }
+  .scene--ship .sh-card__r { font-size: 10px; color: rgb(27 29 28 / .82); }
+  .scene--ship .sh-stamp span { font-size: 8px; }
+  .scene--ship .sh-plank__floor { filter: blur(3px); }
+}

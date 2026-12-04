@@ -9,6 +9,7 @@
 //   which catches bugs that only appear while scrolling (not on a direct jump).
 
 import { chromium } from 'playwright-core';
+import { executablePath } from './chromium.mjs';
 import { mkdirSync } from 'node:fs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => {
@@ -29,7 +30,7 @@ const VIEW = {
 
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
-  executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell`,
+  executablePath,
 });
 let errors = 0;
 for (const vp of vps) {

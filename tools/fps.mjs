@@ -1,20 +1,22 @@
 // Plays the whole film with the Watch button and reports frame timing per scene.
-//   node tools/fps.mjs [--vp desktop|mobile] [--gpu]
+//   node tools/fps.mjs [--vp desktop|mobile] [--gpu] [--url http://localhost:5180/skills/]
 // Headless Chromium renders in software unless --gpu works on this machine, so absolute
 // numbers are pessimistic; use it to find which scene is heaviest, then compare runs.
 import { chromium } from 'playwright-core';
+import { executablePath } from './chromium.mjs';
 
 const vp = process.argv.includes('--vp') ? process.argv[process.argv.indexOf('--vp') + 1] : 'desktop';
 const VIEW = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const browser = await chromium.launch({
-  executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell`,
+  executablePath,
   args: process.argv.includes('--gpu') ? ['--enable-gpu', '--use-angle=metal', '--enable-unsafe-swiftshader=false'] : [],
 });
 const page = await browser.newPage({ viewport: VIEW[vp], deviceScaleFactor: vp === 'mobile' ? 2 : 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-await page.goto('http://localhost:5180/?film', { waitUntil: 'networkidle' });
+const url = process.argv.includes('--url') ? process.argv[process.argv.indexOf('--url') + 1] : 'http://localhost:5180/';
+await page.goto(`${url}?film`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 await page.evaluate(() => {
   window.__frames = [];
