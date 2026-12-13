@@ -3,8 +3,55 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SARAN.sh — Saransh Hasija</title>
-  <meta name="description" content="Saransh Hasija. Founder. Builds software companies. Indore → Dublin → London." />
+  <title>Saransh Hasija · Founder</title>
+  <meta name="description" content="Saransh Hasija is a founder who builds software companies: No Stress Agents, Gud For Us, Envo Climate and Dyuknow. Indore → Dubai → Dublin → London." />
+  <link rel="canonical" href="https://www.saransh.art/" />
+  <!-- link previews (LinkedIn, WhatsApp, X, Slack…); the card is rendered by tools/og.mjs -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Saransh Hasija" />
+  <meta property="og:url" content="https://www.saransh.art/" />
+  <meta property="og:title" content="Saransh Hasija · Founder" />
+  <meta property="og:description" content="Saransh Hasija is a founder who builds software companies: No Stress Agents, Gud For Us, Envo Climate and Dyuknow. Indore → Dubai → Dublin → London." />
+  <meta property="og:image" content="https://www.saransh.art/og/saransh-hasija.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Saransh Hasija standing against a bottle-green wall next to the SARAN.sh wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SaranshHasija" />
+  <meta name="twitter:creator" content="@SaranshHasija" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.saransh.art/#website",
+        "url": "https://www.saransh.art/",
+        "name": "Saransh Hasija",
+        "alternateName": "SARAN.sh"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.saransh.art/#person",
+        "name": "Saransh Hasija",
+        "url": "https://www.saransh.art/",
+        "image": "https://www.saransh.art/og/saransh-hasija.jpg",
+        "jobTitle": "Founder",
+        "description": "Founder who builds software companies.",
+        "email": "mailto:info@envo.club",
+        "homeLocation": [{ "@type": "Place", "name": "London" }, { "@type": "Place", "name": "Dublin" }],
+        "worksFor": [
+          { "@type": "Organization", "name": "No Stress Agents", "url": "https://nostressagents.com" },
+          { "@type": "Organization", "name": "Envo Climate", "url": "https://envo.club" }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/saransh-hasija-23011996/",
+          "https://x.com/SaranshHasija"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
   <!-- page changes: a view transition (src/styles/transition.css); the nav pill's entrance plays once a visit -->
   <link rel="stylesheet" href="/src/styles/transition.css" />
@@ -24,7 +71,7 @@
       <a class="tabs__link" href="/cv/">CV</a>
     </nav>
     <div class="nav__right">
-      <span class="nav__crumb mono" data-crumb></span>
+      <span class="nav__crumb mono" data-crumb data-nosnippet></span>
       <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="reach" aria-label="Open menu">
         <span class="burger__line" aria-hidden="true"></span><span class="burger__line" aria-hidden="true"></span>
       </button>
@@ -32,7 +79,7 @@
   </header>
 
   <!-- The film: a fixed stage. Scenes are absolutely positioned layers inside it. -->
-  <div class="stage" aria-hidden="true">
+  <div class="stage" aria-hidden="true" data-nosnippet>
     <div class="backdrop">
       <div class="backdrop__wall"></div>
       <div class="backdrop__floor"></div>
@@ -65,8 +112,8 @@
     <p><a href="/skills/">Try the skills</a> · <a href="/cv/">Read the CV</a></p>
     <p>
       <a href="https://www.linkedin.com/in/saransh-hasija-23011996/">LinkedIn</a> ·
-      <a href="https://x.com/"><!-- TODO: his X handle -->X</a> ·
-      <a href="mailto:hello@example.com"><!-- TODO: his email -->Email</a>
+      <a href="https://x.com/SaranshHasija">X</a> ·
+      <a href="mailto:info@envo.club">Email</a>
     </p>
   </article>
 

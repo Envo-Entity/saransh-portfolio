@@ -78,6 +78,7 @@ function reach(here, film) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-label', 'Menu');
+  panel.setAttribute('data-nosnippet', '');   // its terminal line stays out of search snippets
   const list = panel.querySelector('.reach__list');
   PAGES.forEach((p, i) => {
     const isHere = norm(p.href) === here;

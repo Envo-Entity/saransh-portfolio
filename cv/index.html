@@ -3,12 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CV — Saransh Hasija</title>
+  <title>CV · Saransh Hasija</title>
   <meta name="description" content="Saransh Hasija's CV. Founder of No Stress Agents and Envo Climate. He builds software products with a small team: product, design, sales and marketing. London · Dublin." />
+  <link rel="canonical" href="https://www.saransh.art/cv/" />
+  <!-- link previews (LinkedIn, WhatsApp, X, Slack…); the card is rendered by tools/og.mjs -->
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="CV — Saransh Hasija" />
+  <meta property="og:site_name" content="Saransh Hasija" />
+  <meta property="og:url" content="https://www.saransh.art/cv/" />
+  <meta property="og:title" content="CV · Saransh Hasija" />
   <meta property="og:description" content="Founder. I build software products with a small team: product, design, sales and marketing." />
-  <!-- TODO: <link rel="canonical"> and og:url once the site's domain is confirmed. -->
+  <meta property="og:image" content="https://www.saransh.art/og/saransh-hasija.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Saransh Hasija standing against a bottle-green wall next to the SARAN.sh wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SaranshHasija" />
+  <meta name="twitter:creator" content="@SaranshHasija" />
   <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
   <script>
     // Before first paint: decide whether the sheet will feed out of the printer (src/cv/print-in.js
@@ -48,7 +58,8 @@
       { "@type": "CollegeOrUniversity", "name": "Trinity College Dublin" },
       { "@type": "CollegeOrUniversity", "name": "Dublin City University" }
     ],
-    "sameAs": ["https://www.linkedin.com/in/saransh-hasija-23011996/"]
+    "url": "https://www.saransh.art/",
+    "sameAs": ["https://www.linkedin.com/in/saransh-hasija-23011996/", "https://x.com/SaranshHasija"]
   }
   </script>
   <!-- page changes: a view transition (src/styles/transition.css); the nav pill's entrance plays once a visit -->
@@ -69,7 +80,7 @@
       <a class="tabs__link" href="/cv/" aria-current="page">CV</a>
     </nav>
     <div class="nav__right">
-      <span class="nav__crumb mono" data-crumb></span>
+      <span class="nav__crumb mono" data-crumb data-nosnippet></span>
       <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
         <span class="sound__icon" aria-hidden="true"></span>
       </button>
@@ -91,7 +102,7 @@
 
       <div class="cv-print">
         <header class="cv-head">
-          <p class="cv-meta mono"><span>$ cat cv.txt</span><span>updated dec 2026</span></p>
+          <p class="cv-meta mono" data-nosnippet><span>$ cat cv.txt</span><span>updated dec 2026</span></p>
           <h1 class="cv-name">Saransh Hasija<span class="cv-ball" aria-hidden="true"></span></h1>
           <p class="cv-tagline">Founder. I build software products with a small team: product, design, sales and marketing.</p>
           <div class="cv-head__foot">
@@ -99,9 +110,9 @@
               <li>London · Dublin</li>
               <li><a href="/">SARAN.sh</a></li>
               <li><a href="https://www.linkedin.com/in/saransh-hasija-23011996/" target="_blank" rel="noopener"><span class="cv-screen-only">LinkedIn<span class="cv-out" aria-hidden="true">↗</span></span><span class="cv-print-only" hidden>linkedin.com/in/saransh-hasija-23011996</span></a></li>
-              <!-- TODO: email (not confirmed yet) -->
+              <!-- TODO: email confirmed (info@envo.club) but not on the CV sheet yet; the PDF would need re-printing -->
               <!-- TODO: phone (not confirmed yet) -->
-              <!-- TODO: X handle (not confirmed yet) -->
+              <!-- TODO: X handle confirmed (https://x.com/SaranshHasija) but not on the CV sheet yet; the PDF would need re-printing -->
             </ul>
             <a class="cv-pdf mono" href="/cv/saransh-hasija-cv.pdf" download data-pdf>
               <span class="cv-pdf__arrow" aria-hidden="true">↓</span> download pdf

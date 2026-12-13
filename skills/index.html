@@ -3,8 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Skills — SARAN.sh</title>
+  <title>Skills · Saransh Hasija</title>
   <meta name="description" content="What Saransh Hasija is good at, as six small toys you can play with: selling, finding the signal, shipping with a team, marketing, talking to users and taste." />
+  <link rel="canonical" href="https://www.saransh.art/skills/" />
+  <!-- link previews (LinkedIn, WhatsApp, X, Slack…); the card is rendered by tools/og.mjs -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Saransh Hasija" />
+  <meta property="og:url" content="https://www.saransh.art/skills/" />
+  <meta property="og:title" content="Skills · Saransh Hasija" />
+  <meta property="og:description" content="What Saransh Hasija is good at, as six small toys you can play with: selling, finding the signal, shipping with a team, marketing, talking to users and taste." />
+  <meta property="og:image" content="https://www.saransh.art/og/saransh-hasija.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Saransh Hasija standing against a bottle-green wall next to the SARAN.sh wordmark." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SaranshHasija" />
+  <meta name="twitter:creator" content="@SaranshHasija" />
   <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
   <!-- page changes: a view transition (src/styles/transition.css); the nav pill's entrance plays once a visit -->
   <link rel="stylesheet" href="/src/styles/transition.css" />
@@ -24,7 +38,7 @@
       <a class="tabs__link" href="/cv/">CV</a>
     </nav>
     <div class="nav__right">
-      <span class="nav__crumb mono" data-crumb></span>
+      <span class="nav__crumb mono" data-crumb data-nosnippet></span>
       <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
         <span class="sound__icon" aria-hidden="true"></span>
       </button>
@@ -36,7 +50,7 @@
 
   <!-- The workshop: a fixed stage. Each skill is a station (a scene layer) inside it.
        Stations that aren't on screen are inert, so keyboard focus only reaches the live toy. -->
-  <div class="stage">
+  <div class="stage" data-nosnippet>
     <div class="backdrop" aria-hidden="true">
       <div class="backdrop__wall"></div>
       <div class="backdrop__floor"></div>
