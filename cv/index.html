@@ -51,6 +51,9 @@
     "sameAs": ["https://www.linkedin.com/in/saransh-hasija-23011996/"]
   }
   </script>
+  <!-- page changes: a view transition (src/styles/transition.css); the nav pill's entrance plays once a visit -->
+  <link rel="stylesheet" href="/src/styles/transition.css" />
+  <script>try { if (sessionStorage.getItem('saransh.seen')) document.documentElement.classList.add('is-return'); sessionStorage.setItem('saransh.seen', '1'); } catch (e) {}</script>
 </head>
 <body>
   <!-- Fixed nav: shared across every page -->
@@ -59,13 +62,21 @@
       <img class="nav__icon" src="/assets/f-icons/crt-icon.webp" alt="" width="44" height="44" />
       <span class="wordmark wordmark--sm">SARAN<i class="dot" aria-hidden="true"></i><em>sh</em></span>
     </a>
-    <nav class="nav__right">
+    <nav class="tabs" aria-label="Pages" data-tabs>
+      <span class="tabs__thumb" aria-hidden="true"></span>
+      <a class="tabs__link" href="/">Home</a>
+      <a class="tabs__link" href="/skills/">Skills</a>
+      <a class="tabs__link" href="/cv/" aria-current="page">CV</a>
+    </nav>
+    <div class="nav__right">
       <span class="nav__crumb mono" data-crumb></span>
       <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
         <span class="sound__icon" aria-hidden="true"></span>
       </button>
-      <button class="pill" type="button" data-index-btn>index <span class="pill__lines" aria-hidden="true"></span></button>
-    </nav>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="reach" aria-label="Open menu">
+        <span class="burger__line" aria-hidden="true"></span><span class="burger__line" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <!-- The world: the film's green wall (fixed) and, at the very end, its sand floor -->

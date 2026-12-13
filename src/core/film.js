@@ -144,7 +144,7 @@ export function createFilm({ scenes, lengthVh = 12 }) {
     }
   }
 
-  // index pill → simple jump menu across scenes (phase 3 will design it properly)
+  // handle for tools/ and the nav (pauses lenis while the phone menu is open)
   window.__film = { lenis, jump, maxScroll, setText, get text() { return textMode; }, get viewH() { return viewH; }, get progress() { return g; }, scenes: entries.map((e) => ({ id: e.mod.id, range: e.range })) };
   return window.__film;
 }

@@ -32,14 +32,3 @@ SCENES.unshift({ module: ball, range: [0.000, 1.000], pad: [0, 0] });
 
 export const LENGTH_VH = 26; // total scroll length in viewport heights
 
-// index menu: each entry lands in the middle of that station's hold (local 0.5)
-export const ENTRIES = [
-  { id: 'intro',  n: '00', label: 'try them',           at: 0 },
-  { id: 'sell',   n: '01', label: 'selling',            local: 0.5 },
-  { id: 'signal', n: '02', label: 'finding the signal', local: 0.5 },
-  { id: 'ship',   n: '03', label: 'shipping',           local: 0.5 },
-  { id: 'tune',   n: '04', label: 'marketing',          local: 0.5 },
-  { id: 'listen', n: '05', label: 'talking to users',   local: 0.5 },
-  { id: 'taste',  n: '06', label: 'taste',              local: 0.5 },
-  { id: 'outro',  n: '07', label: 'next',               at: 1 },
-];

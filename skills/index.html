@@ -6,6 +6,9 @@
   <title>Skills — SARAN.sh</title>
   <meta name="description" content="What Saransh Hasija is good at, as six small toys you can play with: selling, finding the signal, shipping with a team, marketing, talking to users and taste." />
   <link rel="icon" href="/assets/f-icons/crt-icon.webp" />
+  <!-- page changes: a view transition (src/styles/transition.css); the nav pill's entrance plays once a visit -->
+  <link rel="stylesheet" href="/src/styles/transition.css" />
+  <script>try { if (sessionStorage.getItem('saransh.seen')) document.documentElement.classList.add('is-return'); sessionStorage.setItem('saransh.seen', '1'); } catch (e) {}</script>
 </head>
 <body>
   <!-- Fixed nav: shared across every page -->
@@ -14,16 +17,21 @@
       <img class="nav__icon" src="/assets/f-icons/crt-icon.webp" alt="" width="44" height="44" />
       <span class="wordmark wordmark--sm">SARAN<i class="dot" aria-hidden="true"></i><em>sh</em></span>
     </a>
-    <nav class="nav__right">
+    <nav class="tabs" aria-label="Pages" data-tabs>
+      <span class="tabs__thumb" aria-hidden="true"></span>
+      <a class="tabs__link" href="/">Home</a>
+      <a class="tabs__link" href="/skills/" aria-current="page">Skills</a>
+      <a class="tabs__link" href="/cv/">CV</a>
+    </nav>
+    <div class="nav__right">
       <span class="nav__crumb mono" data-crumb></span>
       <button class="sound" type="button" data-sound-btn aria-pressed="false" aria-label="Sound off: turn it on" hidden>
         <span class="sound__icon" aria-hidden="true"></span>
       </button>
-      <button class="watch" type="button" data-watch-btn aria-pressed="false" aria-label="Watch: auto-play the workshop">
-        <span class="watch__icon" aria-hidden="true"></span><span data-watch-label>watch</span>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="reach" aria-label="Open menu">
+        <span class="burger__line" aria-hidden="true"></span><span class="burger__line" aria-hidden="true"></span>
       </button>
-      <button class="pill" type="button" data-index-btn>index <span class="pill__lines" aria-hidden="true"></span></button>
-    </nav>
+    </div>
   </header>
 
   <!-- The workshop: a fixed stage. Each skill is a station (a scene layer) inside it.
