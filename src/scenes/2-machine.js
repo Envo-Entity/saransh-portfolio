@@ -102,13 +102,21 @@ function derive(c, asset) {
 // ---------------------------------------------------------------------------------------------
 const T = {
   bench: [0.02, 0.07], cab: [0.03, 0.08], gears: [0.045, 0.095], hand: [0.06, 0.105],
-  title: [0.04, 0.085], aside: [0.285, 0.325],
+  // headline timings: HEADS below
   drop0: 0.095, dropLen: 0.025,
   travel: [[0.125, 0.2], [0.27, 0.35], [0.42, 0.5], [0.57, 0.65]],
   hits: [0.205, 0.355, 0.505, 0.655],
   glow: [0.7, 0.735], fold1: 0.735, fold2: 0.75, fly: [0.76, 0.835],
   copyOut: [0.86, 0.9], exit: [0.885, 0.965],
 };
+// The headline changes with the belt: Envo first (where it started), then everything since.
+// lines: one per desktop line (on phones they wrap freely). in/aside/out are local-p ranges.
+const HEADS = [
+  { lines: ['I started with something', 'bigger than me'], aside: '…a meaningful one: climate.',
+    in: [0.04, 0.085], asideIn: [0.11, 0.15], out: [0.255, 0.27] },
+  { lines: ['Then I kept making products,', 'apps and services'], aside: '…and then I go out and sell them.',
+    in: [0.272, 0.31], asideIn: [0.39, 0.43], out: T.copyOut },
+];
 const dropStart = (i) => (i === 0 ? T.drop0 : T.hits[i - 1] + 0.03);
 
 export default {
@@ -116,7 +124,7 @@ export default {
   crumb: '## what i make',
 
   mount(ctx) {
-    const { el, splitWords } = ctx.utils;
+    const { el } = ctx.utils;
     const r = ctx.root;
     const s = (ctx.m = { cache: new Map() });
     const img = (cls, src) => { const n = el('img', cls); n.src = src; n.alt = ''; n.decoding = 'async'; n.draggable = false; return n; };
@@ -124,14 +132,28 @@ export default {
 
     // ---- copy (top-left) ----
     s.copy = el('div', 'm-copy');
-    s.title = el('h2', 'm-title', 'I make products<span class="m-title__dot" aria-label="."></span>');
-    s.copy.appendChild(s.title);
-    const dot = s.title.querySelector('.m-title__dot');
-    dot.remove();
-    s.words = splitWords(s.title);
-    s.words[s.words.length - 1].appendChild(dot);
-    s.aside = el('p', 'm-aside', '…and then I go out and sell them.');
-    s.copy.appendChild(s.aside);
+    s.heads = HEADS.map((h) => {
+      const box = el('div', 'm-head');
+      const title = el('h2', 'm-title');
+      const words = [];
+      h.lines.forEach((line, li) => {
+        if (li) title.append(' ', el('br', 'm-br'));
+        line.split(' ').forEach((w, wi) => {
+          if (wi) title.append(' ');
+          const n = el('span', 'w');
+          n.textContent = w;
+          n.style.display = 'inline-block';
+          title.appendChild(n);
+          words.push(n);
+        });
+      });
+      words[words.length - 1].appendChild(el('span', 'm-title__dot'));
+      const aside = el('p', 'm-aside');
+      aside.textContent = h.aside;
+      box.append(title, aside);
+      s.copy.appendChild(box);
+      return { ...h, words, aside };
+    });
     r.appendChild(s.copy);
 
     s.cardsBox = el('div', 'm-cards');
@@ -363,15 +385,18 @@ export default {
 
     // ---------- copy ----------
     const copyOut = steps(seg(p, ...T.copyOut), 4);
-    s.words.forEach((w, i) => {
-      const t = seg(p, T.title[0] + i * 0.008, T.title[1] + i * 0.008);
-      const k = steppedSpring(t, 8);
-      show(w, t > 0 ? clamp(1 - copyOut) : false);
-      set(w, 'transform', `translateY(${((1 - k) * 0.6 + copyOut * -0.3).toFixed(3)}em)`);
+    s.heads.forEach((h) => {
+      const out = steps(seg(p, ...h.out), 4);
+      h.words.forEach((w, i) => {
+        const t = seg(p, h.in[0] + i * 0.006, h.in[1] + i * 0.006);
+        const k = steppedSpring(t, 8);
+        show(w, t > 0 ? clamp(1 - out) : false);
+        set(w, 'transform', `translateY(${((1 - k) * 0.6 + out * -0.3).toFixed(3)}em)`);
+      });
+      const at = seg(p, ...h.asideIn);
+      show(h.aside, at > 0 ? clamp(steps(at, 4) * 1.4) * (1 - out) : false);
+      set(h.aside, 'transform', `translateY(${((1 - steppedSpring(at, 8)) * 0.8 + out * -0.3).toFixed(3)}em)`);
     });
-    const at = seg(p, ...T.aside);
-    show(s.aside, at > 0 ? clamp(steps(at, 4) * 1.4) * (1 - copyOut) : false);
-    set(s.aside, 'transform', `translateY(${((1 - steppedSpring(at, 8)) * 0.8).toFixed(3)}em)`);
 
     s.cards.forEach((c, i) => {
       const h = T.hits[i];

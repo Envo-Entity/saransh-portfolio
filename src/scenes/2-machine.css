@@ -14,9 +14,10 @@
   top: calc(var(--u) * 7.2);
   color: var(--cream);
 }
+.scene--machine .m-head { position: absolute; left: 0; top: 0; }
 .scene--machine .m-title {
   margin: 0;
-  font: 800 calc(var(--u) * 6) / 0.95 var(--f-grot);
+  font: 800 calc(var(--u) * 4) / 0.95 var(--f-grot);
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
@@ -38,7 +39,7 @@
 .scene--machine .m-cards {
   position: absolute; z-index: 20;
   left: calc(var(--rig-left) + var(--u) * 4);
-  top: calc(var(--u) * 18.4);
+  top: calc(var(--u) * 20.4);
   width: calc(var(--u) * 33);
   font: 400 calc(var(--u) * 1.22) / 1.45 var(--f-mono);
   color: var(--cream);
@@ -167,7 +168,9 @@
 @media (max-width: 767px) {
   .scene--machine { --mu: 1vw; --rig-left: 0px; --hy: 168.8; }
   .scene--machine .m-copy { left: 20px; top: 92px; }
-  .scene--machine .m-title { font-size: 31px; }
+  .scene--machine .m-head { width: calc(100vw - 40px); }
+  .scene--machine .m-title { font-size: 31px; white-space: normal; text-wrap: balance; }
+  .scene--machine .m-br { display: none; }
   .scene--machine .m-aside { font-size: 20px; margin-top: 6px; }
   .scene--machine .m-cards {
     left: 20px; right: 20px; width: auto; top: auto;
@@ -178,6 +181,13 @@
   .scene--machine .m-card__name { font-size: 2.3em; }
   .scene--machine .m-card__stamp { top: 0.1em; } /* level with the name, clear of the longer lines */
   .scene--machine .m-cab__shadow { filter: brightness(0) blur(8px); }
+}
+
+/* short phones (SE and smaller): the product card rides high, so the two-line headline shrinks to fit above it */
+@media (max-width: 767px) and (max-height: 720px) {
+  .scene--machine .m-copy { top: 76px; }
+  .scene--machine .m-title { font-size: 21px; }
+  .scene--machine .m-aside { font-size: 16px; margin-top: 4px; }
 }
 
 /* links inside cards (Saransh's fix #3: beVisioneers fellow) */
