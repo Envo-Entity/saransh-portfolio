@@ -1,0 +1,37 @@
+/* Moving between pages (Home, Skills, CV): a cross-document view transition instead of a hard
+   reload. The nav (brand, pill, menu button) holds still while the page under it dissolves into
+   the next one. Linked render-blocking from every page's <head>, so the new page has opted in by
+   its first frame. Browsers without view transitions just navigate as before. */
+
+@view-transition { navigation: auto; }
+
+.nav__brand { view-transition-name: nav-brand; }
+.tabs { view-transition-name: nav-tabs; }
+.burger { view-transition-name: nav-burger; }
+
+/* the page itself: the old one sinks back and fades, the new one rises in */
+::view-transition-old(root) {
+  animation: vt-out .32s cubic-bezier(.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: vt-in .62s cubic-bezier(.2, .8, .2, 1) .1s both;
+}
+@keyframes vt-out { to { opacity: 0; scale: .985; filter: blur(6px); } }
+@keyframes vt-in { from { opacity: 0; scale: 1.015; filter: blur(6px); } }
+
+/* the nav pieces simply stay where they are (a phone menu that was open glides back up) */
+::view-transition-group(nav-brand),
+::view-transition-group(nav-tabs),
+::view-transition-group(nav-burger) {
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+}
+::view-transition-old(nav-tabs), ::view-transition-new(nav-tabs) { animation: none; }
+::view-transition-old(nav-tabs) { display: none; }
+
+/* the pill's entrance plays on the first page of a visit, not on every page change */
+html.is-return .tabs { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

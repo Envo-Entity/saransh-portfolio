@@ -22,10 +22,8 @@ const HEAD_LINES = ['Most good ideas', 'look wrong', 'at first.'];
 const TYPED = "> next: whatever's worth building.";
 const LINKS = [
   ['linkedin', 'https://www.linkedin.com/in/saransh-hasija-23011996/'],
-  // TODO: replace with Saransh's real X handle
-  ['x', 'https://x.com/'],
-  // TODO: replace with Saransh's real email address
-  ['email', 'mailto:hello@example.com'],
+  ['x', 'https://x.com/SaranshHasija'],
+  ['email', 'mailto:info@envo.club'],
 ];
 
 // keyframes for t in 0..1, smoothly interpolated between frames (60fps, no stepping)

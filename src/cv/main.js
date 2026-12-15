@@ -1,8 +1,7 @@
 // CV page: the CV printed on continuous dot-matrix paper, feeding out of a printer on the
 // film's green wall. The CV itself is plain HTML in cv/index.html (works without JS, prints,
 // indexes); this file adds the printer, the print-in, the nav crumb, the dot leaders, the sound
-// cues, and keeps keyboard focus clear of the printer and out of the page while the index menu
-// is open.
+// cues, and keeps keyboard focus clear of the printer.
 //
 // Sound cues: 'cv-print' (loop, while the sheet prints in), 'cv-tear' (one-shot, download pdf).
 import '@fontsource-variable/bricolage-grotesque';
@@ -12,15 +11,14 @@ import '@fontsource/jetbrains-mono/500.css';
 import '../styles/base.css';
 import './cv.css';
 
-import { createMenu } from '../core/menu.js';
+import { createNav } from '../core/nav.js';
 import { createSoundToggle, sound } from '../core/sound.js';
 import { mountPrinter } from './printer.js';
 import { printIn } from './print-in.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-createMenu(null, { head: '$ cat cv.txt' });
-menuInert();
+createNav();
 createSoundToggle();
 sound.preload(['cv-print', 'cv-tear']);
 crumbs();
@@ -98,7 +96,7 @@ function keepFocusClear(printer) {
   const html = document.documentElement;
   document.addEventListener('focusin', (e) => {
     const el = e.target;
-    if (!(el instanceof Element) || el.closest('.nav, .menu')) return;
+    if (!(el instanceof Element) || el.closest('.nav, .reach')) return;
     requestAnimationFrame(() => {
       const r = el.getBoundingClientRect();
       const slot = printer.slot.getBoundingClientRect().top;
@@ -111,16 +109,3 @@ function keepFocusClear(printer) {
   });
 }
 
-/**
- * While the index menu is open, the page behind it is out of reach, so Tab stays in the menu
- * (its toggle, the index pill, stays reachable to close it). Escape still closes it (menu.js).
- */
-function menuInert() {
-  const menu = document.querySelector('.menu');
-  if (!menu) return;
-  const behind = document.querySelectorAll('.cv-desk, .cv-floor, .nav__brand');
-  new MutationObserver(() => {
-    const open = menu.classList.contains('is-open');
-    for (const el of behind) el.inert = open;
-  }).observe(menu, { attributes: true, attributeFilter: ['class'] });
-}

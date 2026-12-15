@@ -26,20 +26,9 @@ export const SCENES = [
 // ~12 screens of scroll: about 1.8 per skill, 3.5 for taste.
 export const LENGTH_VH = 13;
 
-// Where each skill reads best (local p): the index menu jumps there.
-const BEST = { story: 0.78, sell: 0.8, judge: 0.8, gtm: 0.7, taste: 0.8 };
-
-// One stop per skill: its range (the timeline's ball rests under it from local 0.15 to 0.85)
-// and the index menu target.
+// One stop per skill: its range (the timeline's ball rests under it from local 0.15 to 0.85).
 export const SKILLS = SCENES.slice(2, 7).map(({ module: m, range: [a, b] }, i) => ({
   id: m.id, n: `0${i + 1}`, label: m.crumb.replace('## ', ''), range: [a, b],
-  at: a + (b - a) * (BEST[m.id] ?? 0.5),
 }));
 
 timeline.stops = SKILLS;   // the timeline puts a year mark under each skill
-
-export const ENTRIES = [
-  { id: 'intro', n: '00', label: 'twelve years', at: 0 },
-  ...SKILLS,
-  { id: 'outro', n: '06', label: 'next', at: 1 },
-];

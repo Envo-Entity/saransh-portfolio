@@ -9,21 +9,17 @@ import '../styles/base.css';
 
 import { loadManifest } from '../core/assets.js';
 import { createFilm } from '../core/film.js';
-import { createMenu } from '../core/menu.js';
-import { createWatch } from '../core/watch.js';
-import { SCENES, LENGTH_VH, ENTRIES } from './scenes/index.js';
+import { createNav } from '../core/nav.js';
+import { SCENES, LENGTH_VH } from './scenes/index.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   && !new URLSearchParams(location.search).has('film');
-const HEAD = '$ ./skills.sh';
 
 if (reduced) {
   document.documentElement.classList.add('no-film');
-  document.querySelector('[data-watch-btn]')?.remove();
-  createMenu(null, { head: HEAD });
+  createNav();
 } else {
   await loadManifest();
   const film = createFilm({ scenes: SCENES, lengthVh: LENGTH_VH });
-  createMenu(film, { entries: ENTRIES, head: HEAD });
-  createWatch(film, { secPerScreen: 1.3 });   // the whole page in ~14 s
+  createNav(film);
 }
