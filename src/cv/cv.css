@@ -356,7 +356,7 @@ html.cv-page {
 .cv-page .cv-product__url { font-size: 12px; color: var(--ink-3); margin-top: 1px !important; }
 .cv-page .cv-product__line { margin-top: 5px !important; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 
-/* ---------- rows (certifications, press) ---------- */
+/* ---------- rows (funding, press) ---------- */
 .cv-page .cv-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
 .cv-page .cv-row { display: flex; align-items: baseline; gap: 12px; }
 .cv-page .cv-row::after { content: ''; order: 1; flex: 1 1 16px; min-width: 16px; border-bottom: 1.5px dotted var(--rule); transform: translateY(-4px); }
@@ -374,7 +374,6 @@ html.cv-page {
 
 /* ---------- end of the printout ---------- */
 .cv-page .cv-end { margin-top: 64px; text-align: center; }
-.cv-page .cv-eof { font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
 .cv-page .cv-tear {
   display: flex; align-items: center; gap: 14px;
   margin: 40px calc(-1 * var(--pad-x)) 0 !important;
@@ -704,5 +703,4 @@ html.cv-page {
   .cv-page .cv-skills { gap: 4pt; }
   .cv-page .cv-skills li { font-size: 9pt; padding: 1.5pt 7pt 2pt; border-width: 1px; border-color: #bbb; }
   .cv-page .cv-end { margin-top: 18pt; }
-  .cv-page .cv-eof { font-size: 7.5pt; color: #777; }
 }
