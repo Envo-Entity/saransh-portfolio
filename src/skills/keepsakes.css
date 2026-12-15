@@ -1,0 +1,40 @@
+/* Keepsakes (see keepsakes.js). Sized by --kh (height in u) times --ks (a per-place scale). */
+.ks {
+  position: absolute; bottom: 0;
+  height: calc(var(--u) * var(--kh) * var(--ks, 1));
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.ks:not(.ks--tag) { width: 0; }   /* the image hangs centred on the node's left edge */
+.ks-img {
+  display: block; height: 100%; width: auto;
+  translate: -50% 0;
+  filter: drop-shadow(calc(var(--u) * .45) calc(var(--u) * -.05) calc(var(--u) * .5) rgb(0 0 0 / .3));
+}
+/* the magnifier lies on its side */
+.ks--lie .ks-img { rotate: -36deg; transform-origin: 50% 70%; translate: -50% 12%; }
+
+/* the kraft tag, standing as if propped up */
+.ks--tag { width: calc(var(--u) * var(--kh) * var(--ks, 1) * .62); translate: -50% 0; }
+.ks-card {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 78%;
+  clip-path: polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / .12), transparent 45%),
+    repeating-linear-gradient(17deg, rgb(90 60 30 / .05) 0 1px, transparent 1px 3px),
+    linear-gradient(170deg, #c9a173, #b28555);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 18%; gap: 4%;
+  filter: drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .3) rgb(0 0 0 / .3));
+  color: #3a2a1a;
+}
+.ks-hole {
+  position: absolute; top: 9%; left: 50%; width: 16%; aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; background: #1b1d1c;
+  box-shadow: 0 0 0 calc(var(--u) * .18) #c8a45a;
+}
+.ks-card b { font: 700 calc(var(--u) * var(--kh) * var(--ks, 1) * .17) / 1 var(--f-mono); letter-spacing: -.03em; }   /* "4000+" fits the card (the year is on the timeline below) */
+.ks-cord {
+  position: absolute; left: 50%; top: 0; width: 30%; height: 34%; translate: -50% 0;
+  border: calc(var(--u) * .14) solid #b89a6a; border-bottom: 0; border-radius: 50% 50% 0 0;
+}

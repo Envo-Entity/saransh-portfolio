@@ -126,18 +126,18 @@ Generate one image.
 
 ## I: Skills page → `assets/i-skills/`
 
-| ID | Save as | Used in |
-|---|---|---|
-| I1 | `i-skills/phone-base.png` | Make the call |
-| I2 | `i-skills/phone-receiver.png` | Make the call |
-| I3 | `i-skills/magnet.png` | Find the signal |
-| I4 | `i-skills/smartphone.png` | Ship it |
-| I5 | `i-skills/radio.png` | Tune in |
-| I6 | `i-skills/radio-knob.png` | Tune in |
-| I7 | `i-skills/mugs.png` | Ask why |
-| I8 | `i-skills/tshirt-hanger.png` | Wear your wits |
+The skills page plays five scenes as you scroll, mostly type and motion. It reuses paintings already in the project (the headset, the magnifier, the envelope and paper planes, *The Kiss*, the wall shelf, the folded tee). These paintings replace pieces that were drawn in code.
 
-I1 and I2 must match: same angle, same lighting, same scale, because the receiver is lifted off the base in code. Generate them in the same chat, one after the other. If the smartphone (I4) or the knob (I6) comes back tilted, regenerate it with "perfectly flat, front-on, orthographic".
+| ID | Save as | Scene | Status |
+|---|---|---|---|
+| I1 | `i-skills/flap-board.png` | Selling & persuasion (the split-flap board) | wanted: the board is drawn in code until then |
+| I2 | `i-skills/swing-tag.png` | Storytelling | optional: the code-drawn tag holds up |
+| I3 | `i-skills/note-cream.png` | Good judgement | in use |
+| I4 | `i-skills/note-mint.png` | Good judgement | optional: cream and orange are enough |
+| I5 | `i-skills/note-orange.png` | Good judgement (the survivor) | in use |
+| I6 | `i-skills/outbound-machine.png` | GTM engineering | in use |
+
+After saving, run `python3 tools/prep-assets.py i-skills/<name>` for each one. I1 and I6 must be perfectly flat to the camera, because code draws inside them. If one comes back tilted, regenerate it with "perfectly flat, front-on, orthographic".
 
 ```text
 Generate a separate image for each numbered prompt below.
@@ -145,24 +145,19 @@ Generate a separate image for each numbered prompt below.
 SHARED FOR ALL IMAGES IN THIS BATCH
 - Reference: match the lighting, colour grading and painterly finish of the attached image exactly. Use it for style only; do not include the person.
 - Style: hyperreal editorial still life, like a painted photograph: crisp photographic detail with a soft oil-painting finish. Soft, even studio key light from the upper left with gentle fill, no harsh highlights. Matte surfaces, slightly muted warm colour grading, very fine film grain. Minimal perspective distortion.
-- Materials family: cream enamel and cream bakelite, polished brass with light patina, pale oak, one orange accent (#FF5A1F), one mint-blue accent (#9FD8DC).
+- Materials family: warm cream enamel, polished brass with light patina, pale oak, charcoal metal, one orange accent (#FF5A1F), one mint-blue accent (#9FD8DC).
 - Background: fully transparent PNG (alpha channel), clean edges, no cast shadow, no floor, no backdrop.
 - No text, no letters, no numbers, no logos, no watermark anywhere.
-- Items marked FRONT-ON must be perfectly flat to the camera with zero perspective and centred in the frame.
 
-1. Desk telephone, base only (landscape 1536x1024). A 1970s desk telephone body in cream plastic with a rotary dial: the finger wheel is orange (#FF5A1F), the dial holes and the centre disc are completely blank (no numbers, no letters). The handset cradle on top is EMPTY: the handset is NOT on the phone, and there is no handset cord. Straight front view at eye level, slightly from above, whole phone visible.
+1. Split-flap board (landscape 1536x1024, perfectly flat front-on, orthographic, zero perspective). A vintage airport split-flap departure board unit: a wide, shallow charcoal-grey metal housing with softly rounded corners, a thin brass trim around the edge and a small brass screw in each corner. In its face, one long horizontal window, recessed and completely EMPTY: flat matte black inside, no flaps, no characters, no dividers. A small brass hook on the top-right corner of the housing. Centred, whole unit visible.
 
-2. Desk telephone handset only (landscape 1536x1024). The matching handset for the telephone in the previous image: the same cream plastic, the same lighting, the same scale and the same straight front view. Lying horizontally exactly as it would rest on the cradle: earpiece on the left, mouthpiece on the right. No cord.
+2. Swing tag (portrait 1024x1536). A blank rectangular kraft-paper swing tag with its two top corners clipped off, a punched hole near the top reinforced with a small brass eyelet, and a loop of thin jute twine threaded through the hole and rising out of the top of the frame. Faint paper fibres, one soft crease. Hanging perfectly straight, front-on, completely blank.
 
-3. Horseshoe magnet (square 1024x1024). A classic U-shaped horseshoe magnet painted glossy orange (#FF5A1F), with polished silver steel pole tips, the open end pointing straight down. Straight front view, centred, slight wear on the paint at the bend.
+3. Sticky note, cream (square 1024x1024). A single square sticky note in warm cream paper, pinned to the wall at top centre by a pushpin with a brass needle and a round orange (#FF5A1F) head. The bottom-right corner curls up very slightly. Front-on, centred, completely blank.
 
-4. Smartphone (portrait 1024x1536, FRONT-ON). A generic modern smartphone with rounded corners, a thin uniform black bezel and a satin cream-coloured metal frame. Perfectly upright, perfectly flat to the camera, centred. The screen is completely black and EMPTY: no notch, no camera cut-out, no icons, no reflections, no interface. No buttons visible on the front, no brand.
+4. Sticky note, mint (square 1024x1024). Exactly the same as the previous image, same angle, size, light and pushpin, but the paper is pale mint-blue (#9FD8DC).
 
-5. Tabletop radio, no knob (landscape 1536x1024). A 1950s tabletop valve radio with a rounded cream bakelite case. The left half is a speaker grille covered in woven mint-blue (#9FD8DC) cloth behind thin brass bars. The right half has a rectangular tuning window with a blank pale-cream dial face: no markings, no numbers, no needle. Below the window there is a small empty round recess where the tuning knob would go; the knob itself is NOT included. Straight front view at eye level, whole radio visible.
+5. Sticky note, orange (square 1024x1024). Exactly the same again, but the paper is pale orange (a soft tint of #FF5A1F), and the pushpin head is cream instead of orange.
 
-6. Radio tuning knob (square 1024x1024, FRONT-ON). A single round tuning knob for that radio: cream bakelite with a finely knurled edge and a small polished brass centre cap, with one short orange (#FF5A1F) line marker pointing straight up at 12 o'clock. Perfectly circular, centred, seen straight on so it can be rotated around its centre.
-
-7. Two coffee mugs (landscape 1536x1024). Two ceramic coffee mugs facing each other with a small gap between them, handles pointing outward (the left mug's handle on its left, the right mug's handle on its right). The left mug is cream with a thin orange (#FF5A1F) rim; the right mug is mint-blue (#9FD8DC). Both are half full of black coffee. No steam. Seen at eye level, slightly from above, so a sliver of the coffee surface shows in each.
-
-8. T-shirt on a hanger (portrait 1024x1536). A plain white cotton crew-neck t-shirt hanging on a pale-oak wooden coat hanger with a brass hook. Completely blank: no print, no graphic, no visible label. Gentle natural folds at the sides and hem, but the chest area is flat and evenly lit (a print will be laid over it in code). Perfectly straight front view, centred and symmetrical.
+6. Outbound machine (landscape 1536x1024, perfectly flat front elevation, orthographic, zero perspective). A slim, low, mid-century machine about four times as wide as it is tall, in cream enamel sheet metal with brass trim and rivets, on four short pale-oak feet. Along its front, three square bays side by side, evenly spaced, each one open, dark inside and EMPTY. A thin dark rubber conveyor belt runs straight through all three bays and sticks out a little at both ends. On top of the first bay, a small brass lamp head pointing down. On top of the third bay, a small brass chute angled up and to the right. Centred, whole machine visible.
 ```

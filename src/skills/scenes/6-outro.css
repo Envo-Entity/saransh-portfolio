@@ -1,0 +1,64 @@
+/* Outro. Every selector starts with .scene--outro */
+.scene--outro .ou-box {
+  position: absolute; left: 0; right: 0;
+  top: max(calc(var(--u) * 8.5), 90px);
+  padding: 0 24px;
+  text-align: center; color: var(--cream);
+}
+.scene--outro .ou-box > * { margin: 0; opacity: 0; will-change: transform, opacity; }
+.scene--outro .ou-kicker {
+  font: 500 max(11px, calc(var(--u) * 1.15)) / 1.3 var(--f-mono); color: var(--mint);
+}
+.scene--outro .ou-kicker b { color: var(--orange); font-weight: 600; }
+.scene--outro .ou-title {
+  margin-top: calc(var(--u) * 1.2);
+  font: 800 calc(var(--u) * 6.4) / .95 var(--f-grot); letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.scene--outro .ou-title i { font-style: normal; color: var(--orange); }
+.scene--outro .ou-line {
+  margin-top: calc(var(--u) * 1.2);
+  font: italic 400 calc(var(--u) * 2.8) / 1.1 var(--f-serif); color: rgb(244 236 221 / .9);
+}
+.scene--outro .ou-actions {
+  margin-top: calc(var(--u) * 2.4);
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.scene--outro .ou-btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  font: 600 max(12px, calc(var(--u) * 1.05)) / 1 var(--f-mono); letter-spacing: .01em;
+  color: var(--ink); background: var(--cream); text-decoration: none;
+  box-shadow: 0 2px 0 rgb(0 0 0 / .18);
+  transition: transform .2s var(--ease-out);
+}
+.scene--outro .ou-btn--go { background: var(--orange); color: var(--ink); }
+.scene--outro .ou-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (hover: hover) { .scene--outro .ou-btn:hover { transform: translateY(-2px); } }
+
+/* the shelf on the wall, a little wider than the timeline below it; the keepsakes stand on it,
+   each straight above its year mark (the row is the same box as timeline.css .tl) */
+.scene--outro .ou-board {
+  position: absolute; display: block; height: auto; opacity: 0; will-change: transform, opacity;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 4);
+  width: calc(var(--u) * 92);
+  top: calc(var(--horizon) - var(--u) * 10);
+}
+.scene--outro .ou-row {
+  position: absolute; height: 0;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 9);
+  width: calc(var(--u) * 82);
+  top: calc(var(--horizon) - var(--u) * 10 + var(--u) * 92 / 10.32 * .18);
+}
+.scene--outro .ks { opacity: 0; }
+
+@media (max-width: 767px) {
+  .scene--outro .ou-box { top: 96px; padding: 0 20px; }
+  .scene--outro .ou-title { font-size: 40px; margin-top: 10px; }
+  .scene--outro .ou-line { font-size: 21px; margin-top: 8px; }
+  .scene--outro .ou-actions { margin-top: 20px; }
+  .scene--outro .ou-board { left: 12px; width: calc(100vw - 24px); top: calc(var(--horizon) - 34vw); }
+  .scene--outro .ou-row {
+    left: 34px; width: calc(100vw - 68px); --ks: 2.2;
+    top: calc(var(--horizon) - 34vw + (100vw - 24px) / 10.32 * .18);
+  }
+}

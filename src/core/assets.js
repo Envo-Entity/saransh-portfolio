@@ -18,6 +18,9 @@ export function asset(id) {
   return { src: `/assets/${id}.webp`, w: 1000, h: 1000, aspect: 1 };
 }
 
+/** True when the manifest lists this id (so a painted asset can replace a stand-in). */
+export const hasAsset = (id) => id in manifest;
+
 /** Preload a list of asset ids. Resolves when all have loaded (or failed). */
 export function preload(ids) {
   return Promise.all(ids.map((id) => new Promise((res) => {

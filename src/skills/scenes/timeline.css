@@ -1,0 +1,63 @@
+/* The year timeline along the bottom of the floor. Every selector starts with .scene--timeline */
+.scene--timeline .tl {
+  position: absolute;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 9);
+  width: calc(var(--u) * 82);
+  bottom: max(46px, 6vh);
+  height: 0;
+}
+.scene--timeline .tl-rail {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; margin-top: -1px;
+  background:
+    repeating-linear-gradient(90deg, rgb(27 29 28 / .3) 0 1px, transparent 1px calc(var(--u) * 2.05)) 0 -5px / 100% 6px no-repeat,
+    rgb(27 29 28 / .4);
+}
+.scene--timeline .tl-mark { position: absolute; top: 0; width: 0; }
+.scene--timeline .tl-mark i {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--floor); box-shadow: inset 0 0 0 2px rgb(27 29 28 / .6);
+  transition: background .2s, box-shadow .2s, transform .45s cubic-bezier(.3, 1.9, .5, 1);
+}
+.scene--timeline .tl-mark b,
+.scene--timeline .tl-mark span {
+  position: absolute; left: 0; white-space: nowrap; transform: translateX(-50%);
+  transition: color .2s;
+}
+.scene--timeline .tl-mark b {
+  top: max(13px, calc(var(--u) * 1.05));
+  font: 600 max(12px, calc(var(--u) * 1)) / 1 var(--f-mono); letter-spacing: .02em;
+  color: rgb(27 29 28 / .8);
+}
+.scene--timeline .tl-mark span {
+  top: max(30px, calc(var(--u) * 2.35));
+  font: 500 max(11px, calc(var(--u) * .85)) / 1 var(--f-mono);
+  color: rgb(27 29 28 / .65);
+}
+/* the ball lands: the dot pops orange */
+.scene--timeline .tl-mark.is-on i { background: var(--orange); box-shadow: inset 0 0 0 2px var(--orange); transform: scale(1.45); }
+.scene--timeline .tl-mark.is-on b { color: var(--ink); }
+.scene--timeline .tl-mark.is-on span { color: var(--ink); }
+
+/* the basketball rolls on the rail */
+.scene--timeline .tl-ball {
+  position: absolute; left: 0; bottom: 1px;
+  width: max(24px, calc(var(--u) * 2.4)); aspect-ratio: 1;
+  margin-left: calc(max(24px, calc(var(--u) * 2.4)) / -2);
+  will-change: transform; z-index: 2;
+}
+.scene--timeline .tl-ball__spin {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--ball) center / contain no-repeat;
+  will-change: transform;
+}
+.scene--timeline .tl-ball__shadow {
+  position: absolute; left: -10%; right: -10%; bottom: -12%; height: 24%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(27 29 28 / .6), rgb(27 29 28 / .2) 60%, transparent);
+  filter: blur(1.5px);
+}
+
+@media (max-width: 767px) {
+  .scene--timeline .tl { left: 34px; width: calc(100vw - 68px); bottom: 34px; }
+  .scene--timeline .tl-mark span { display: none; }
+  .scene--timeline .tl-mark b { top: 12px; font-size: 11px; }
+}

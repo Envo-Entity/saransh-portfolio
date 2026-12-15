@@ -1,45 +1,45 @@
-// Skills workshop: station order and timing. Owned by the lead (not by station agents).
-// range: [start, end] as fractions of total scroll. pad: how long the layer stays
-// visible before/after its range, so one station steps out while the next pops in.
-// Each station starts 0.014 before the last one ends (signal 0.018: its first prop arrives
-// late): a station has cleared the stage by about its local 0.93 and the next needs a few
-// hundredths to show anything, so the overlap keeps the wall from sitting empty at every
-// handoff. The nav crumb switches halfway through each overlap (see core/film.js).
+// The skills page: twelve years, several acquired skills. Five skill scenes, in the order Saransh
+// picked them up, between an intro and an outro. Nothing to click: the scroll plays it.
+// The year timeline (lead-owned) runs the whole length along the floor.
+import timeline from './timeline.js';
 import intro from './0-intro.js';
-import sell from './1-sell.js';
-import signal from './2-signal.js';
-import ship from './3-ship.js';
-import tune from './4-tune.js';
-import listen from './5-listen.js';
-import taste from './6-taste.js';
-import outro from './7-outro.js';
-import ball from './ball.js';   // reads SCENES (below) in mount(), after this module has run
+import story from './1-story.js';
+import sell from './2-sell.js';
+import judge from './3-judge.js';
+import gtm from './4-gtm.js';
+import taste from './5-taste.js';
+import outro from './6-outro.js';
 
+// Each skill scene starts 0.01 before the last one ends, so the wall is never empty at a handoff.
+// Taste, the payoff, gets the most room: the 90s page, The Kiss, then the products.
 export const SCENES = [
-  { module: intro,  range: [0.000, 0.070], pad: [0, 0.01] },
-  { module: sell,   range: [0.056, 0.208], pad: [0.01, 0.01] },
-  { module: signal, range: [0.190, 0.346], pad: [0.01, 0.01] },
-  { module: ship,   range: [0.332, 0.485], pad: [0.01, 0.01] },
-  { module: tune,   range: [0.471, 0.623], pad: [0.01, 0.01] },
-  { module: listen, range: [0.609, 0.762], pad: [0.01, 0.01] },
-  { module: taste,  range: [0.748, 0.900], pad: [0.01, 0.01] },
-  { module: outro,  range: [0.886, 1.000], pad: [0.01, 0] },
+  { module: timeline, range: [0.000, 1.000], pad: [0, 0] },
+  { module: intro,    range: [0.000, 0.060], pad: [0, 0.01] },
+  { module: story,    range: [0.046, 0.197], pad: [0.01, 0.01] },
+  { module: sell,     range: [0.188, 0.339], pad: [0.01, 0.01] },
+  { module: judge,    range: [0.330, 0.481], pad: [0.01, 0.01] },
+  { module: gtm,      range: [0.472, 0.623], pad: [0.01, 0.01] },
+  { module: taste,    range: [0.614, 0.904], pad: [0.01, 0.01] },   // (5-taste.js QK depends on this)
+  { module: outro,    range: [0.885, 1.000], pad: [0.01, 0] },   // builds while taste's words leave
 ];
-// The basketball rolls between stations. It goes FIRST so the nav crumb comes from the
-// station on screen (the engine keeps the last matching scene), and lifts itself above
-// every station with its own z-index. It never takes input.
-SCENES.unshift({ module: ball, range: [0.000, 1.000], pad: [0, 0] });
 
-export const LENGTH_VH = 26; // total scroll length in viewport heights
+// ~12 screens of scroll: about 1.8 per skill, 3.5 for taste.
+export const LENGTH_VH = 13;
 
-// index menu: each entry lands in the middle of that station's hold (local 0.5)
+// Where each skill reads best (local p): the index menu jumps there.
+const BEST = { story: 0.78, sell: 0.8, judge: 0.8, gtm: 0.7, taste: 0.8 };
+
+// One stop per skill: its range (the timeline's ball rests under it from local 0.15 to 0.85)
+// and the index menu target.
+export const SKILLS = SCENES.slice(2, 7).map(({ module: m, range: [a, b] }, i) => ({
+  id: m.id, n: `0${i + 1}`, label: m.crumb.replace('## ', ''), range: [a, b],
+  at: a + (b - a) * (BEST[m.id] ?? 0.5),
+}));
+
+timeline.stops = SKILLS;   // the timeline puts a year mark under each skill
+
 export const ENTRIES = [
-  { id: 'intro',  n: '00', label: 'try them',           at: 0 },
-  { id: 'sell',   n: '01', label: 'selling',            local: 0.5 },
-  { id: 'signal', n: '02', label: 'finding the signal', local: 0.5 },
-  { id: 'ship',   n: '03', label: 'shipping',           local: 0.5 },
-  { id: 'tune',   n: '04', label: 'marketing',          local: 0.5 },
-  { id: 'listen', n: '05', label: 'talking to users',   local: 0.5 },
-  { id: 'taste',  n: '06', label: 'taste',              local: 0.5 },
-  { id: 'outro',  n: '07', label: 'next',               at: 1 },
+  { id: 'intro', n: '00', label: 'twelve years', at: 0 },
+  ...SKILLS,
+  { id: 'outro', n: '06', label: 'next', at: 1 },
 ];

@@ -53,7 +53,7 @@ export default {
       <h2 class="rt-say rt-say--dub">Dublin, 2018. Back to school.</h2>
       <h2 class="rt-say rt-say--3">Then five years selling other people's software.</h2>
       <h2 class="rt-say rt-say--5">2024: quit to build.</h2>
-      <p class="rt-tag rt-tag--1">witty vogue · indore · 2014 · 500+ sold in 7 months</p>
+      <p class="rt-tag rt-tag--1">witty vogue · indore · 2014 · 4000+ sold in 6 months</p>
       <p class="rt-tag rt-tag--dxb">→ dubai · e-commerce startup</p>
       <p class="rt-tag rt-tag--dub">→ dublin · 2018 · msc digital marketing, dcu</p>
       <p class="rt-tag rt-tag--3">spotify &amp; channel 4 ads · salesforce at abbvie</p>

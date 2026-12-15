@@ -1,0 +1,324 @@
+/* Skill scene 5: taste. Every selector starts with .scene--taste
+   Positions and sizes are written in px by 5-taste.js (layout()). The 90s page deliberately
+   uses colours and fonts outside the tokens: that's the joke, and every one of them is fixed. */
+
+.scene--taste:not(.is-active) * { animation-play-state: paused !important; }
+
+/* ================= the words (my copy of the shared block) =================
+   The final state must match .sk-text / .sk-kicker / .sk-title / .sk-line / .sk-proof in
+   src/skills/shared.css exactly: same box, same type, same breaks. */
+.scene--taste .tst-copy {
+  position: absolute; z-index: 3;
+  top: max(calc(var(--u) * 9), 96px);
+  left: calc((100vw - var(--frame-w)) / 2 + var(--u) * 6);
+  width: calc(var(--u) * 40);
+  color: var(--cream);
+}
+.scene--taste .tst-l { margin: 0; position: relative; }
+.scene--taste .tst-w { display: inline-block; transform-origin: 50% 55%; will-change: transform; }
+.scene--taste .tst-k {
+  font: 500 max(11px, calc(var(--u) * 1.15)) / 1.3 var(--f-mono);
+  color: var(--mint); letter-spacing: 0.02em;
+}
+.scene--taste .tst-k .tst-n { color: var(--orange); font-weight: 600; margin-right: .5em; }
+.scene--taste .tst-t {
+  margin-top: calc(var(--u) * 1.1);
+  font: 800 calc(var(--u) * 5.6) / 0.95 var(--f-grot);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.scene--taste .tst-dot { font-style: normal; color: var(--orange); }
+.scene--taste .tst-i {
+  margin-top: calc(var(--u) * 1.2);
+  font: italic 400 calc(var(--u) * 2.8) / 1.1 var(--f-serif);
+  color: rgb(244 236 221 / .9);
+  text-wrap: pretty;
+}
+.scene--taste .tst-p {
+  margin-top: calc(var(--u) * 2);
+  font: 400 max(11px, calc(var(--u) * 1.2)) / 1.5 var(--f-mono);
+  color: rgb(244 236 221 / .82);
+  text-wrap: pretty;
+}
+.scene--taste .tst-p .tst-gt { color: var(--orange); font-weight: 500; }
+@media (max-width: 767px) {
+  .scene--taste .tst-copy { left: 20px; right: 20px; width: auto; top: 84px; }
+  .scene--taste .tst-t { font-size: 34px; margin-top: 8px; }
+  .scene--taste .tst-i { font-size: 20px; margin-top: 6px; }
+  .scene--taste .tst-p { margin-top: 10px; font-size: 11px; }
+}
+
+/* ---- before "three colours": what a white page did to them ---- */
+.scene--taste .tst-k .tst-w:not(.is-pal) { color: #800080; text-decoration: underline; }   /* visited-link purple */
+.scene--taste .tst-t .tst-w:not(.is-pal),
+.scene--taste .tst-t .tst-w:not(.is-pal) .tst-dot:not(.is-hot) { color: #000; }
+.scene--taste .tst-i .tst-w:not(.is-pal) .tst-c { color: var(--c); }                      /* rainbow */
+.scene--taste .tst-p .tst-w:not(.is-pal) { color: #000; }
+.scene--taste .tst-p .tst-w:not(.is-pal) .tst-lk {
+  color: #0000ee;
+  background: linear-gradient(currentColor, currentColor) 0 92% / 100% max(1px, .07em) no-repeat;
+}
+
+/* ---- before "fix the type" ---- */
+.scene--taste .tst-l.is-ugly { font-family: 'Times New Roman', Times, serif; font-style: normal; letter-spacing: 0; }
+.scene--taste .tst-k.is-ugly { font-size: max(15px, calc(var(--u) * 1.5)); font-weight: 400; }
+.scene--taste .tst-k.is-ugly .tst-n { font-weight: 700; margin-right: 0; }
+.scene--taste .tst-t.is-ugly { font-weight: 700; font-size: calc(var(--u) * 6.4); line-height: 1; }
+.scene--taste .tst-t.is-ugly .tst-w { text-shadow: .045em .045em 0 #b9b9b9; }
+.scene--taste .tst-i.is-ugly { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', 'Marker Felt', cursive; font-size: calc(var(--u) * 3.1); }
+.scene--taste .tst-p.is-ugly { font-size: max(15px, calc(var(--u) * 1.75)); line-height: 1.3; }
+.scene--taste .tst-p.is-ugly .tst-gt { font-weight: 400; }
+@media (max-width: 767px) {
+  .scene--taste .tst-k.is-ugly { font-size: 15px; }
+  .scene--taste .tst-t.is-ugly { font-size: 46px; }
+  .scene--taste .tst-i.is-ugly { font-size: 23px; }
+  .scene--taste .tst-p.is-ugly { font-size: 16px; }
+}
+
+/* ---- measuring only: the centred 90s layout ---- */
+.scene--taste .tst-copy.is-center { left: 0; right: auto; top: 0; width: 100vw; }
+.scene--taste .tst-copy.is-center .tst-l {
+  position: absolute; left: 0; width: 100%; top: var(--ct); margin: 0; text-align: center;
+}
+.scene--taste .tst-copy.is-center .tst-p { left: calc(50% - var(--pw) / 2); width: var(--pw); }
+
+/* the selection a line gets just before its new type, and the ping as the period turns orange */
+.scene--taste .tst-sel {
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; z-index: -1;
+  transform-origin: 0 0; background: rgb(51 144 255 / .34); opacity: 0;
+  will-change: transform, opacity;
+}
+.scene--taste .tst-ping {
+  position: absolute; left: -.6em; top: -.6em; width: 1.2em; height: 1.2em; border-radius: 50%;
+  font-size: calc(var(--u) * 3); box-shadow: 0 0 0 2px var(--orange);
+  opacity: 0; will-change: transform, opacity;
+}
+@media (max-width: 767px) { .scene--taste .tst-ping { font-size: 22px; } }
+.scene--taste .tst-dot.is-hot { color: var(--orange); }
+
+/* ================= the 90s page ================= */
+.scene--taste .tst-panel {
+  position: absolute; left: 0; top: 0; width: 100%; z-index: 6;   /* over the shared words */
+  background: #fff; overflow: hidden; visibility: hidden;
+  will-change: transform;
+}
+/* a starry top frame: the nav sits on it */
+.scene--taste .tst-band {
+  position: absolute; left: 0; right: 0; top: 0;
+  background:
+    radial-gradient(1.3px 1.3px at 22px 9px, rgb(255 255 255 / .85) 98%, transparent),
+    radial-gradient(1px 1px at 131px 68px, rgb(255 255 238 / .7) 98%, transparent),
+    radial-gradient(1px 1px at 197px 14px, rgb(204 204 255 / .7) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 88px 74px, rgb(255 255 255 / .75) 98%, transparent),
+    #000080;
+  background-size: 230px 86px;
+  border-bottom: 4px ridge #8080ff;
+}
+.scene--taste .tst-foot { top: auto; bottom: 0; border-bottom: 0; border-top: 4px ridge #8080ff; }
+.scene--taste .tst-flood { position: absolute; inset: 0; background: var(--wall); clip-path: circle(0 at 50% 50%); }
+.scene--taste .tst-cl { position: absolute; z-index: 1; will-change: transform; }
+.scene--taste .tst-burst { z-index: 4; }
+
+/* <hr> */
+.scene--taste .tst-hr { height: 0; border-top: 1px solid #8a8a8a; border-bottom: 1px solid #e4e4e4; }
+.scene--taste .tst-hr.is-pal { border-top-color: rgb(244 236 221 / .45); border-bottom-color: rgb(0 0 0 / .12); }
+
+/* a grey bevelled button */
+.scene--taste .tst-btn {
+  display: grid; place-items: center;
+  font: 400 15px/1 Arial, Helvetica, sans-serif; color: #000;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+.scene--taste .tst-btn span { outline: 1px dotted #000; outline-offset: 3px; padding: 0 2px; }
+.scene--taste .tst-btn.is-pal {
+  color: var(--cream); background: var(--wall-deep);
+  box-shadow: inset -1px -1px rgb(0 0 0 / .45), inset 1px 1px rgb(244 236 221 / .6), inset -2px -2px rgb(0 0 0 / .25), inset 2px 2px rgb(244 236 221 / .25);
+}
+.scene--taste .tst-btn.is-pal span { outline-color: rgb(244 236 221 / .7); }
+
+/* <marquee> */
+.scene--taste .tst-marq {
+  overflow: hidden; background: #ffff00; color: #ff0000;
+  border: 2px inset #c0c0c0;
+  font-family: 'Times New Roman', Times, serif; font-weight: 700;
+  display: flex; align-items: center; white-space: nowrap;
+}
+.scene--taste .tst-marq__in { display: flex; width: max-content; animation: tst-marq 9s linear infinite; }
+@keyframes tst-marq { to { transform: translateX(-50%); } }
+.scene--taste .tst-marq.is-pal { background: var(--orange); color: var(--wall); border-color: var(--wall-deep); }
+
+/* "under construction": hazard stripes and a blinking beacon */
+.scene--taste .tst-uc .tst-load {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: repeating-linear-gradient(-45deg, #ffd400 0 14px, #111 14px 28px);
+  border: 2px solid #111;
+}
+.scene--taste .tst-uc b {
+  font: 900 1em/1 'Arial Black', Arial, sans-serif; letter-spacing: .02em;
+  background: #ffd400; color: #111; padding: .35em .6em;
+}
+.scene--taste .tst-uc i {
+  position: absolute; left: -10px; top: -10px; width: 18px; height: 18px; border-radius: 50%;
+  background: #ff3b00; box-shadow: 0 0 0 2px #111;
+  animation: tst-beacon .6s steps(1) infinite;
+}
+@keyframes tst-beacon { 50% { background: #ffd400; } }
+.scene--taste .tst-uc.is-pal .tst-load { background: repeating-linear-gradient(-45deg, var(--orange) 0 14px, var(--wall-deep) 14px 28px); border-color: var(--wall-deep); }
+.scene--taste .tst-uc.is-pal b { background: var(--cream); color: var(--wall); }
+.scene--taste .tst-uc.is-pal i { background: var(--orange); box-shadow: 0 0 0 2px var(--wall-deep); animation: none; }
+
+/* small print */
+.scene--taste .tst-best {
+  text-align: center; color: #5a5a5a;
+  font: italic 400 13px/1.2 'Times New Roman', Times, serif;
+}
+.scene--taste .tst-best.is-pal { color: rgb(244 236 221 / .6); }
+
+/* a hit counter */
+.scene--taste .tst-count {
+  display: flex; align-items: center; justify-content: center; gap: .5em;
+  font: 400 1em/1 'Times New Roman', Times, serif; color: #000;
+}
+.scene--taste .tst-count b { display: flex; gap: 2px; padding: 2px; background: #000; }
+.scene--taste .tst-count i {
+  font: 700 1.15em/1 'Courier New', Courier, monospace; font-style: normal;
+  color: #3dff3d; padding: .2em .25em;
+  background: linear-gradient(#1a1a1a, #000 50%, #1a1a1a);
+}
+.scene--taste .tst-count.is-pal { color: rgb(244 236 221 / .6); }
+.scene--taste .tst-count.is-pal b { background: var(--wall-deep); }
+.scene--taste .tst-count.is-pal i { color: var(--cream); background: var(--wall-deep); }
+
+/* a NEW! starburst, two GIF frames */
+.scene--taste .tst-burst .tst-load { position: absolute; inset: 0; }
+.scene--taste .tst-burst__gif { position: absolute; inset: 0; animation: tst-gif .5s steps(1) infinite; }
+@keyframes tst-gif { 50% { transform: scale(1.1) rotate(8deg); } }
+.scene--taste .tst-burst__out, .scene--taste .tst-burst__in { position: absolute; inset: 0; }
+.scene--taste .tst-burst__out { background: #e00000; }
+.scene--taste .tst-burst__in { background: radial-gradient(circle, #ffff66, #ffd000 70%); }
+.scene--taste .tst-burst b {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 900 1em/1 'Arial Black', Impact, Arial, sans-serif; color: #e00000;
+  transform: rotate(-14deg); letter-spacing: -.02em;
+}
+.scene--taste .tst-burst.is-pal .tst-burst__out { background: var(--cream); }
+.scene--taste .tst-burst.is-pal .tst-burst__in { background: var(--orange); }
+.scene--taste .tst-burst.is-pal b { color: var(--wall); }
+
+/* the log of decisions */
+.scene--taste .tst-log {
+  position: absolute; z-index: 5;
+  min-width: 25.5em; padding: .9em 1.25em 1em;
+  background: var(--ink); color: var(--cream); border-radius: 8px;
+  font-weight: 500; line-height: 1.65;
+  box-shadow: 0 2px 0 rgb(0 0 0 / .25);
+  opacity: 0; will-change: transform, opacity;
+}
+.scene--taste .tst-log p { margin: 0; white-space: pre; opacity: 0; }
+.scene--taste .tst-log b { color: var(--orange); font-weight: 500; }
+.scene--taste .tst-log em { font-style: normal; color: var(--mint); opacity: 0; }
+.scene--taste .tst-cur {
+  display: inline-block; width: .6em; height: 1.1em; margin-left: .12em; vertical-align: -0.2em;
+  background: var(--orange); opacity: 0;
+  animation: tst-blink 1.05s steps(1) infinite;
+}
+@keyframes tst-blink { 50% { background-color: transparent; } }
+@media (max-width: 767px) { .scene--taste .tst-log { min-width: 0; width: calc(100vw - 32px); } }
+
+/* ================= the layout grid ================= */
+.scene--taste .tst-grid { position: absolute; inset: 0; z-index: 2; }
+.scene--taste .tst-col {
+  position: absolute; top: 0; height: 100%;
+  background: rgb(255 90 31 / .085);
+  box-shadow: inset 1px 0 rgb(255 90 31 / .3), inset -1px 0 rgb(255 90 31 / .3);
+  transform-origin: 50% 0; transform: scaleY(0);
+  will-change: transform, opacity;
+}
+.scene--taste .tst-vguide, .scene--taste .tst-hguide {
+  position: absolute; background: var(--orange); transform: scale(0);
+  will-change: transform, opacity;
+}
+.scene--taste .tst-vguide { top: 0; height: 100%; width: 1px; margin-left: -.5px; transform-origin: 50% 0; }
+.scene--taste .tst-hguide { left: 0; width: 100%; height: 1px; margin-top: -.5px; transform-origin: 0 50%; }
+
+/* ================= the peel ================= */
+.scene--taste .tst-flapwrap {
+  position: absolute; inset: 0; z-index: 7; visibility: hidden;
+  filter: drop-shadow(var(--sx, 4px) var(--sy, 4px) calc(var(--u) * 1) rgb(0 0 0 / .32));
+}
+.scene--taste .tst-flap { position: absolute; inset: 0; }
+
+/* ================= after: The Kiss ================= */
+.scene--taste .tst-kiss { opacity: 0; will-change: transform, opacity; }
+.scene--taste .tst-kiss .cut { transform-origin: 50% 100%; }
+.scene--taste .tst-glow {
+  position: absolute; z-index: 1; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 226 170 / .2), rgb(255 226 170 / .07) 55%, transparent);
+  will-change: opacity;
+}
+.scene--taste .tst-kiss .cut-shadow { will-change: opacity; }
+.scene--taste .tst-label {
+  position: absolute; z-index: 2;
+  padding: .9em 1em .95em;
+  background: var(--cream); color: var(--ink);
+  /* printed card, flat on the wall: a hard 1–2px edge and a short contact shadow */
+  box-shadow: 1px 1px 0 rgb(4 22 16 / .3), 2px 3px 3px rgb(4 22 16 / .22);
+  opacity: 0; transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.scene--taste .tst-label p { margin: 0; }
+.scene--taste .tst-label__t { font: italic 400 1.75em/1 var(--f-serif); }
+.scene--taste .tst-label__m { margin-top: .35em !important; font-size: .85em; line-height: 1.3; opacity: .6; }
+.scene--taste .tst-label__c {
+  margin-top: .8em !important; padding-top: .7em; border-top: 1px solid rgb(27 29 28 / .18);
+  font-size: 1em; line-height: 1.45; min-height: 4.35em;   /* room for the caption's 3 lines */
+}
+.scene--taste .tst-label__c b { color: var(--orange); font-weight: 500; }
+
+/* ================= after The Kiss: the products ================= */
+.scene--taste .tst-prod { position: absolute; inset: 0; z-index: 3; visibility: hidden; }
+.scene--taste .tst-prod > * { position: absolute; opacity: 0; will-change: transform, opacity; }
+/* a browser window pinned flat to the wall: a cream title bar, the page under it */
+.scene--taste .tst-win {
+  box-sizing: border-box; overflow: hidden;
+  border-radius: max(5px, calc(var(--bar) * .3));
+  background: var(--cream);
+  box-shadow: 0 0 0 1px rgb(4 22 16 / .35), 1px 2px 0 rgb(4 22 16 / .28), calc(var(--u) * .5) calc(var(--u) * 1) calc(var(--u) * 1.6) rgb(2 26 18 / .38);
+  transform-origin: 30% 100%;
+}
+.scene--taste .tst-win__bar {
+  height: var(--bar); box-sizing: border-box;
+  display: flex; align-items: center; gap: calc(var(--bar) * .17);
+  padding: 0 calc(var(--bar) * .45);
+  border-bottom: 1px solid rgb(27 29 28 / .14);
+}
+.scene--taste .tst-win__bar i { width: calc(var(--bar) * .28); height: calc(var(--bar) * .28); border-radius: 50%; background: rgb(27 29 28 / .2); }
+.scene--taste .tst-win__bar i:first-child { background: var(--orange); }
+.scene--taste .tst-win__bar span {
+  margin-left: calc(var(--bar) * .3); flex: 1; min-width: 0;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  padding: calc(var(--bar) * .09) calc(var(--bar) * .4);
+  border-radius: 999px; background: rgb(27 29 28 / .07);
+  font-size: max(9px, calc(var(--bar) * .45)); line-height: 1.2; color: rgb(27 29 28 / .7);
+}
+.scene--taste .tst-win__view { position: absolute; left: 0; right: 0; top: var(--bar); bottom: 0; overflow: hidden; }
+.scene--taste .tst-win__view img { display: block; width: 100%; height: auto; will-change: transform; }
+/* the phones are cut out already: a soft wall shadow */
+.scene--taste .tst-phone {
+  display: block; transform-origin: 50% 100%;
+  filter: drop-shadow(calc(var(--u) * .45) calc(var(--u) * .9) calc(var(--u) * .8) rgb(2 26 18 / .45));
+}
+.scene--taste .tst-chip {
+  margin: 0; white-space: nowrap;
+  padding: .45em .8em; border-radius: 999px;
+  background: var(--ink); color: var(--cream); font-weight: 500;
+}
+.scene--taste .tst-chip b { color: var(--orange); font-weight: 500; }
+
+/* the products' label: The Kiss's label, a little wider */
+.scene--taste .tst-note .tst-label__c { min-height: 0; }
+.scene--taste .tst-note--compact { padding: .75em .9em .8em; }
+.scene--taste .tst-note--compact .tst-label__t,
+.scene--taste .tst-note--compact .tst-label__m { display: none; }
+.scene--taste .tst-note--compact .tst-label__c { margin-top: 0 !important; padding-top: 0; border-top: 0; }

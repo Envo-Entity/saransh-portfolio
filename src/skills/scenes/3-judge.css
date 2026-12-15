@@ -1,0 +1,157 @@
+/* Skill scene 3: judgement. Every selector starts with .scene--judge
+   Positions and sizes of the set are written in px by 3-judge.js (layout()), so the lens
+   copy lines up exactly. Notes are sized from --jd-N (width) and --jd-H (height) in px. */
+
+/* ---------- the set (stage copy and lens copy share these rules) ---------- */
+.scene--judge .jd-world {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+}
+.scene--judge .jd-world:not(.jd-world--clone) { z-index: 2; }
+.scene--judge .jd-bd { position: absolute; left: 0; width: 100%; }
+.scene--judge .jd-bd--wall {
+  top: 0; height: var(--horizon);
+  background: var(--wall) url('/assets/b-room/wall.webp') center / cover no-repeat;
+}
+.scene--judge .jd-bd--floor {
+  top: var(--horizon); bottom: 0;
+  background: var(--floor) url('/assets/b-room/floor.webp') center / cover no-repeat;
+}
+
+/* ---------- sticky notes: Saransh's paintings, words set in HTML on top ---------- */
+.scene--judge .jd-note {
+  position: absolute; left: 0; top: 0;
+  width: var(--jd-N); height: var(--jd-H);
+  transform-origin: 49.6% 3.6%;     /* the pushpin: it hangs, turns and grows from there */
+  opacity: 0;
+}
+.scene--judge .jd-note__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block;
+}
+.scene--judge .jd-note__img--alt { opacity: 0; }
+/* shadows: blurred silhouettes of the painting, baked once (see bakeShadow) */
+.scene--judge .jd-note__sh,
+.scene--judge .jd-note__ct {
+  position: absolute;
+  left: calc(var(--jd-N) * -.16); top: calc(var(--jd-N) * -.16);
+  width: calc(var(--jd-N) * 1.32); height: calc(var(--jd-H) + var(--jd-N) * .32);
+  display: block;
+  opacity: 0;
+}
+.scene--judge .jd-note__ct { transform: translateY(calc(var(--jd-N) * .012)); }
+.scene--judge .jd-note__sh:not([src]),
+.scene--judge .jd-note__ct:not([src]) { visibility: hidden; }
+
+.scene--judge .jd-note__idea {
+  position: absolute; left: 10%; right: 9%; top: 17%;
+  margin: 0;
+  font: italic 400 calc(var(--jd-N) * .136) / 1.02 var(--f-serif);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* the verdict: fine print on the wall, legible only under the glass (the lens copy) */
+.scene--judge .jd-note__fine {   /* top: written by layout(), just under the idea */
+  position: absolute; left: 6%; right: 6%; top: 62%;
+  margin: 0;
+  font: 500 calc(var(--jd-N) * .033) / 1.2 var(--f-mono);
+  color: var(--ink); opacity: .5;
+  text-align: center; white-space: nowrap;
+  transform-origin: 50% 0;
+}
+.scene--judge .jd-world--clone .jd-note__fine {
+  font-size: calc(var(--jd-N) * var(--jd-fine, .058));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: 1;
+}
+.scene--judge .jd-note--win .jd-note__fine { font-weight: 600; }
+
+/* the strike: an orange marker stroke, drawn left to right */
+.scene--judge .jd-note__strike {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: visible;
+}
+.scene--judge .jd-note__strike path {
+  fill: none; stroke: var(--orange);
+  stroke-width: calc(var(--jd-N) * .052);
+  stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  opacity: .93;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- the survivor ---------- */
+.scene--judge .jd-glow {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: calc(var(--jd-N) * 2.6); height: calc(var(--jd-N) * 2.6);
+  margin: calc(var(--jd-N) * -1.3) 0 0 calc(var(--jd-N) * -1.3);
+  background: radial-gradient(closest-side, rgb(255 168 96 / .34), rgb(255 150 80 / .14) 55%, rgb(255 140 70 / 0));
+  opacity: 0;
+  will-change: transform, opacity;   /* a soft gradient: raster it once, at any scale */
+}
+/* the stamp: inked only on the paper (masked to the painting), deep red, half the note wide */
+.scene--judge .jd-stampclip {
+  position: absolute; inset: 0;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.scene--judge .jd-stamp {
+  position: absolute; left: 37%; top: calc(var(--jd-H) * .79 - var(--jd-N) * .25);
+  width: 50%; height: calc(var(--jd-N) * .5);
+  color: #9c1d0e;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.scene--judge .jd-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.scene--judge .jd-stamp__big { font: 800 30px var(--f-grot); letter-spacing: -1.2px; }
+.scene--judge .jd-stamp__small { font: 600 11.5px var(--f-mono); letter-spacing: .4px; }
+/* the knock: a ring that leaves the stamp at impact */
+.scene--judge .jd-stamp__ring {
+  position: absolute; left: 37%; top: calc(var(--jd-H) * .79 - var(--jd-N) * .25);
+  width: 50%; height: calc(var(--jd-N) * .5);
+  border-radius: 50%;
+  border: max(2px, calc(var(--jd-N) * .022)) solid rgb(244 236 221 / .8);
+  opacity: 0;
+}
+
+/* ---------- lens: a circle that clips the magnified copy ---------- */
+.scene--judge .jd-lens {
+  position: absolute; left: 0; top: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  visibility: hidden;
+  will-change: transform;
+  z-index: 3;
+  isolation: isolate;
+}
+.scene--judge .jd-lens__glass {   /* curvature: soft vignette at the rim, a highlight up-left */
+  position: absolute; inset: 0; border-radius: 50%; z-index: 2;
+  background:
+    radial-gradient(60% 45% at 32% 26%, rgb(255 255 255 / .26), rgb(255 255 255 / 0) 70%),
+    radial-gradient(closest-side, rgb(0 0 0 / 0) 74%, rgb(10 20 15 / .24) 95%, rgb(10 20 15 / .42));
+}
+
+/* ---------- the magnifier: brass ring + handle drawn over the lens ---------- */
+.scene--judge .jd-mag {
+  position: absolute; left: 0; top: 0;
+  visibility: hidden;
+  will-change: transform;
+  z-index: 4;
+}
+/* the image has a faint white haze above the ring: keep only the ring and the handle */
+.scene--judge .jd-mag__img,
+.scene--judge .jd-mag__shadow {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 var(--mr), transparent calc(var(--mr) + 1.5px)), linear-gradient(to bottom, transparent 47%, #000 50%);
+          mask-image: radial-gradient(circle at var(--mx) var(--my), #000 var(--mr), transparent calc(var(--mr) + 1.5px)), linear-gradient(to bottom, transparent 47%, #000 50%);
+}
+.scene--judge .jd-mag__shadow {
+  filter: brightness(0) blur(10px); opacity: .26;
+  transform: translate(calc(var(--u) * 2.4), calc(var(--u) * 2));
+}
+
+@media (max-width: 767px) {
+  .scene--judge .jd-mag__shadow { filter: brightness(0) blur(7px); transform: translate(10px, 9px); }
+}

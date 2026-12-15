@@ -7,7 +7,8 @@ import { gsap } from 'gsap';
 const SEC_PER_SCREEN = 4.2;   // ~67s for the whole 16-screen film
 const RAMP_MS = 700;          // ease into full speed instead of lurching
 
-export function createWatch(film) {
+/** @param opts.secPerScreen  pace (default 4.2 s per screen; the skills page plays faster) */
+export function createWatch(film, { secPerScreen = SEC_PER_SCREEN } = {}) {
   const btn = document.querySelector('[data-watch-btn]');
   if (!btn) return null;
   const label = btn.querySelector('[data-watch-label]');
@@ -39,7 +40,7 @@ export function createWatch(film) {
   gsap.ticker.add((_t, dtMs) => {
     if (!playing) return;
     const ramp = Math.min(1, (performance.now() - startedAt) / RAMP_MS);
-    const speed = (film.viewH / SEC_PER_SCREEN) * ramp * ramp;   // px per second
+    const speed = (film.viewH / secPerScreen) * ramp * ramp;   // px per second
     const max = maxScroll();
     pos = Math.min(max, pos + speed * (Math.min(dtMs, 50) / 1000));
     film.lenis.scrollTo(pos, { immediate: true, force: true });
